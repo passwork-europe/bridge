@@ -132,7 +132,7 @@ services:
   # configuration that writes only to /tmp. It listens on 8080 and 8443 inside.
   nginx:
     <<: *hardening
-    image: nginx:1.30.8-alpine-slim@sha256:e9eaa7298465eab06d618c51556fdcf3fb5061f9ff40bd28ee898fbd7ee7f900
+    image: nginx:1.31.0-alpine-slim@sha256:241b0d0fe06250e026e7a35a008d022c9a1d3bec19442d65cc33b84d0b5dd64d
     user: "101:101"
     entrypoint: ["/bin/sh", "/etc/nginx/bridge/start.sh"]
     command: []
@@ -170,7 +170,7 @@ services:
   # Once, before lego: hands the two volumes to uid 101, which lego runs as and nginx reads them as. Nothing else in
   # this file runs as root, and this only with the one capability it needs.
   acme-init:
-    image: nginx:1.30.8-alpine-slim@sha256:e9eaa7298465eab06d618c51556fdcf3fb5061f9ff40bd28ee898fbd7ee7f900
+    image: nginx:1.31.0-alpine-slim@sha256:241b0d0fe06250e026e7a35a008d022c9a1d3bec19442d65cc33b84d0b5dd64d
     profiles: [letsencrypt]
     user: "0:0"
     entrypoint: ["chown", "101:101", "/var/www/acme", "/var/lib/lego"]
