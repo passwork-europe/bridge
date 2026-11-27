@@ -31,7 +31,7 @@ RUN npm ci --ignore-scripts --no-audit --no-fund \
  && npm ci --omit=dev --ignore-scripts --no-audit --no-fund --workspace server \
  && mkdir -m 700 /app/blobs
 
-FROM gcr.io/distroless/nodejs22-debian13:nonroot@sha256:f991e86a080567b6ab7c3392e36f7a0a4f9300639e526b48ee81b92d523af62e
+FROM gcr.io/distroless/nodejs22-debian13:nonroot@sha256:c73ddeb03e1dc2d579aa111c83d6699c6b8b487e35c0c631d4a3a20229fc25ee
 
 ENV NODE_ENV=production \
     BRIDGE_HOST=0.0.0.0 \
