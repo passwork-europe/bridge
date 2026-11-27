@@ -1,0 +1,14 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* App icons: one blue glyph on a pale blue square, the same for every kind — flat, no gradient, no shadow */
+.tile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-size, 44px);
+  height: var(--icon-size, 44px);
+  border-radius: var(--icon-radius, 12px);
+  background: var(--icon-tint, var(--tint-2));
+  color: var(--blue-text);
+}
+.glyph { display: block; width: 60%; height: 60%; }

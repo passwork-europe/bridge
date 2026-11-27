@@ -1,0 +1,16 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.guideSteps { margin: 16px 0 0; padding: 0; list-style: none; }
+
+.guideBody { display: flex; flex-direction: column; gap: 3px; padding-top: 4px; min-width: 0; }
+
+/* a step's words do not end in one lone word where the browser can help it */
+.guideStepText { font-size: 13px; line-height: 18px; color: var(--ink-3); opacity: var(--hint-opacity); text-wrap: pretty; }
+
+/* A live detail under the current step: the upload of a file */
+.guideNote { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; font-size: 13px; line-height: 18px; color: var(--blue-text); font-variant-numeric: tabular-nums; }
+
+.guideNoteBar { display: block; height: 3px; overflow: hidden; border-radius: 2px; background: var(--line-soft); }
+
+.guideNoteBar > span { display: block; height: 100%; border-radius: 2px; background: var(--blue); transition: width 0.2s ease; }
+
+.skeletonStep { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; padding-bottom: 22px; }

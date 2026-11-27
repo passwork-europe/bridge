@@ -1,0 +1,39 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* The offline copy: a square button in the chat's head; its card says what is kept and holds the plain removal button */
+.wrap { display: inline-flex; }
+.card {
+  position: absolute;
+  z-index: 40;
+  inset-block-start: calc(100% + 8px);
+  /* the card hangs from the head's row of buttons (position: relative there) and ends where the row ends */
+  inset-inline-end: 0;
+  width: min(280px, calc(100vw - 32px));
+  padding: 14px 16px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 10px 30px rgb(30 35 57 / 14%), 0 2px 6px rgb(30 35 57 / 6%);
+  color: var(--ink);
+  text-align: start;
+}
+.text { margin: 0; font-size: 14px; line-height: 20px; }
+.waiting { display: block; font-weight: 700; }
+.remove {
+  display: block;
+  min-block-size: 44px;
+  margin-inline-start: -8px;
+  padding-inline: 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--blue-text);
+  font: inherit;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+.remove:hover { text-decoration: underline; }
+.remove:focus-visible { outline: none; box-shadow: var(--focus); }
+/* the button's dot: the screen shows the copy, or messages wait to be sent */
+.wrap > button[data-attention='true'] { position: relative; }
+.wrap > button[data-attention='true']::after { content: ''; position: absolute; inset-block-start: 5px; inset-inline-end: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--blue-text); box-shadow: 0 0 0 2px var(--paper); }

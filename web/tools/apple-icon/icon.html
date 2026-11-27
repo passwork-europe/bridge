@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  The app icon: the Bridge mark in white on graphite (#2c2e33 to #111316) with a semi-matte finish (a soft sheen at the top, a faint edge highlight). Two renders (render.mjs
+  beside this file): the full 1024 square for iOS and iPadOS, which round it themselves, and the macOS set, where the
+  square sits rounded and inset on a clear canvas. Without a query the graphite default is drawn; for trying other
+  looks the query takes top, mid, bot (tile gradient, hex without #), mark=link|key and shade (r,g,b of the shadows).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html, body { margin: 0; background: transparent; }
+      .canvas { position: relative; width: 1024px; height: 1024px; }
+      .tile {
+        position: absolute; inset: 0;
+        background:
+          radial-gradient(120% 60% at 50% -8%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 60%),
+          linear-gradient(180deg, var(--top) 0%, var(--mid) 46%, var(--bot) 100%);
+        box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.07), inset 0 -8px 16px rgba(var(--shade), 0.16);
+      }
+      .mac .tile {
+        inset: 100px; border-radius: 185px;
+        box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.07), inset 0 -8px 16px rgba(var(--shade), 0.16), 0 10px 20px rgba(0, 0, 0, 0.18), 0 1px 2px rgba(0, 0, 0, 0.12);
+      }
+      .mark {
+        position: absolute; top: 50%; left: 50%; width: 54%; height: 54%;
+        transform: translate(-50%, -50%); color: #fff;
+        filter: drop-shadow(0 8px 14px rgba(var(--shade), 0.28)) drop-shadow(0 1px 1px rgba(var(--shade), 0.18));
+      }
+      .key .mark { width: 56%; height: 56%; }
+      .mac .mark { width: 44%; height: 44%; }
+      .mac.key .mark { width: 46%; height: 46%; }
+      .mark svg { width: 100%; height: 100%; display: block; }
+      .key .link, .link-only { display: none; }
+      .canvas:not(.key) .keyg { display: none; }
+    </style>
+  </head>
+  <body>
+    <div class="canvas" id="canvas">
+      <div class="tile"></div>
+      <div class="mark">
+        <svg class="link" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.524" stroke-linecap="butt" stroke-linejoin="round">
+          <path d="M2.191 5.4225 L1.431 4.662 A2.285 2.285 0 0 1 4.662 1.431 L8.8125 5.5805" />
+          <path d="M7.5775 2.1905 L8.3375 1.431 A2.285 2.285 0 0 1 11.5695 4.6625 L7.5775 8.6555" />
+          <path d="M10.8085 7.5775 L11.5685 8.3375 A2.285 2.285 0 0 1 8.3345 11.5695 L4.3425 7.5775" />
+          <path d="M5.422 10.81 L4.662 11.5685 A2.285 2.285 0 0 1 1.431 8.3355 L5.4235 4.3425" />
+        </svg>
+        <svg class="keyg" viewBox="82 79 350 350" fill="currentColor">
+          <path id="keypath" fill-rule="evenodd" d="M305 98 A107 107 0 0 0 210 258 L107 361 L107 398 Q107 405 115 405 L148 405 L182 372 L224 372 Q233 372 233 363 L233 321 L252 302 A107 107 0 1 0 305 98 Z M323 157 A33 33 0 1 0 323 223 A33 33 0 1 0 323 157 Z" />
+        </svg>
+      </div>
+    </div>
+    <script>
+      const q = new URLSearchParams(location.search), c = document.getElementById('canvas');
+      const set = (k, v) => c.style.setProperty('--' + k, v);
+      set('top', '#' + (q.get('top') || '2c2e33')); set('mid', '#' + (q.get('mid') || '1e2024')); set('bot', '#' + (q.get('bot') || '111316'));
+      set('shade', q.get('shade') || '0,0,0');
+      if (q.get('mark') === 'key') c.classList.add('key');
+      if (q.get('mac')) c.classList.add('mac');
+    </script>
+  </body>
+</html>

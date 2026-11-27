@@ -1,0 +1,11 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* The flies about the title of an expired bridge: small, translucent, and never in the way. */
+.host { position: relative; display: inline-block; }
+.fly { position: absolute; top: 50%; inset-inline-start: 50%; display: block; width: 8px; height: 8px; margin: -4px 0 0 -4px; opacity: 0.75; pointer-events: none; will-change: transform; }
+.fly svg { display: block; overflow: visible; }
+.body { fill: var(--fly-body); }
+.wing { fill: var(--fly-wing); stroke: var(--fly-wing-line); stroke-width: 0.35; transform-box: fill-box; transform-origin: center; animation: flutter 0.07s alternate infinite; }
+@keyframes flutter { from { transform: scaleY(1); } to { transform: scaleY(0.5); } }
+@media (prefers-reduced-motion: reduce) {
+  .wing { animation: none; }
+}

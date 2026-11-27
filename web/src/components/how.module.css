@@ -1,0 +1,159 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* “How Bridge works”: a window with the picture and why it is safe */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: max(20px, var(--safe-top)) max(20px, var(--safe-right)) max(20px, var(--safe-bottom)) max(20px, var(--safe-left));
+  background: var(--backdrop);
+  animation: fadeIn 0.15s ease-out;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 780px);
+  max-height: calc(100vh - max(20px, var(--safe-top)) - max(20px, var(--safe-bottom)));
+  max-height: calc(100dvh - max(20px, var(--safe-top)) - max(20px, var(--safe-bottom)));
+  overflow: hidden;
+  padding: 36px 40px 32px;
+  border-radius: 24px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-modal);
+  animation: dialogIn 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+}
+@keyframes dialogIn { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
+.top, .foot { flex: none; }
+/* the window never scrolls, only this part does: the head, the close button and the foot stay (docs/design.md, “Windows”) */
+.scroll { position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.close {
+  position: absolute;
+  top: 18px;
+  inset-inline-end: 18px;
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.close:hover { background: var(--tint); color: var(--ink); }
+
+.eyebrow { margin: 0; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.title { margin-top: 8px; padding-inline-end: 40px; font-size: 28px; line-height: 34px; font-weight: 700; }
+.lead { max-width: 620px; margin-top: 10px; font-size: 16px; line-height: 24px; color: var(--ink-2); }
+
+/* The picture: a calm schematic on a Cloud sheet with a dot grid — white devices with slate hairlines, the data in
+   Passwork blue, the key in green, the server's crossed key neutral. Colours come from the palette (global.css). */
+.figure { margin: 24px 0 0; padding: 0; overflow: hidden; border: 1px solid var(--sheet-border); border-radius: 18px; background: var(--sheet); }
+/* the picture is drawn by coordinates from its left edge, with the step numbers beside their titles: it is laid out the same in every language,
+   and each label reads in its own direction (an Arabic title would otherwise start from its anchor and run left over its number) */
+.figure svg { direction: ltr; }
+.figure svg text { unicode-bidi: plaintext; }
+.wide { display: block; width: 100%; height: auto; }
+.narrow { display: none; }
+.figure text { font-family: var(--font); }
+.gridDot { fill: var(--sheet-dot); }
+.body { fill: var(--paper); stroke: var(--sheet-stroke); stroke-width: 1; stroke-linejoin: round; }
+.hairline { fill: none; stroke: var(--sheet-stroke); stroke-width: 1; }
+.chrome { fill: var(--paper-2); }
+.winDot { fill: var(--sheet-stroke); }
+.address { fill: var(--sheet-unit); }
+.field { fill: var(--paper); stroke: var(--sheet-stroke); stroke-width: 1; }
+.display { fill: var(--sheet-unit); }
+.island { fill: var(--sheet-island); }
+.secret { font-size: 14px; font-weight: 700; fill: var(--ink); }
+.secretSmall { font-size: 11.5px; }
+.cipherTag { fill: var(--tint-2); }
+.cipherTagText { font-size: 10px; font-weight: 700; fill: var(--blue-deep); }
+.unit { fill: var(--sheet-unit); }
+.led { fill: var(--green); }
+.vent { stroke: var(--sheet-stroke); stroke-width: 1; stroke-linecap: round; }
+.unitText { font-size: 10.5px; font-weight: 700; fill: var(--blue-text); }
+.noKey { fill: var(--paper); stroke: var(--sheet-stroke); stroke-width: 1; }
+.noKeyGlyph circle, .noKeyGlyph path { fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-linecap: round; }
+.noKeyStrike { stroke: var(--ink-3); stroke-width: 1.2; stroke-linecap: round; }
+.openGlyph rect, .openGlyph path { fill: none; stroke: var(--green-text); stroke-width: 1.2; stroke-linecap: round; }
+.openTag { fill: var(--success-soft); }
+.openTagText { font-size: 9px; font-weight: 700; fill: var(--green-text); }
+/* Data: small blue dots flowing along, nothing under them */
+.flow { fill: none; stroke: var(--blue); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 0.01 4.99; animation: flow 0.65s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -5; } }
+.dataHead { fill: none; stroke: var(--blue); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.packet { fill: var(--paper); stroke: var(--sheet-blue); stroke-width: 1; }
+.packetGlyph rect, .packetGlyph path { fill: none; stroke: var(--blue-text); stroke-width: 1.1; stroke-linecap: round; }
+.packetText { font-size: 11px; font-weight: 700; fill: var(--blue-text); }
+/* The key: green dots, as close as the data's, moving the same way a little slower */
+.key { fill: none; stroke: var(--sheet-key); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 0.01 4.99; animation: keyFlow 0.83s linear infinite; }
+@keyframes keyFlow { to { stroke-dashoffset: -5; } }
+.keyHead { fill: none; stroke: var(--sheet-key); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.keyTag { fill: var(--paper); stroke: var(--sheet-key-soft); stroke-width: 1; }
+.keyGlyph circle, .keyGlyph path { fill: none; stroke: var(--green-text); stroke-width: 1.2; stroke-linecap: round; }
+.keyTagText { font-size: 11px; font-weight: 700; fill: var(--green-text); }
+/* Step numbers: Passwork blue discs with a ring of the sheet, so a line running under one stays clear of it */
+.step { fill: var(--blue); stroke: var(--sheet); stroke-width: 2; }
+.stepText { font-size: 9.5px; font-weight: 700; fill: #ffffff; }
+.tagText { font-size: 11.5px; fill: var(--ink-2); }
+.capTitle { font-size: 14px; font-weight: 700; fill: var(--ink); }
+.capText { font-size: 12px; fill: var(--ink-2); }
+.capStrong { font-size: 12px; font-weight: 700; fill: var(--ink); }
+.legendText { font-size: 11px; fill: var(--ink-2); }
+/* The phone's legend is a line of text under the picture, so it can wrap */
+.keyTagSmall { font-size: 10px; }
+/* the phone's list of steps */
+.rowTitle { font-size: 15px; font-weight: 700; fill: var(--ink); }
+.rowText { font-size: 13px; fill: var(--ink-2); }
+.rowStrong { font-size: 13px; font-weight: 700; fill: var(--ink); }
+.cipherTagSmall { font-size: 8px; }
+.packetSmall { font-size: 9px; }
+.legendNarrow { display: none; margin: 0; padding: 0 16px 16px; font-size: 12px; line-height: 20px; color: var(--ink-2); }
+.legendItem { display: flex; align-items: center; gap: 10px; }
+.legendData, .legendKey { flex: none; width: 22px; height: 0; border-top: 2px dotted var(--blue); }
+.legendKey { border-top: 2px dotted var(--sheet-key); }
+
+/* Why it is safe: three points, then a word on codes and Nearby */
+.points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 26px 0 0; padding: 0; list-style: none; }
+.point { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.pointIcon { display: inline-flex; width: 36px; height: 36px; margin-bottom: 8px; align-items: center; justify-content: center; border-radius: 10px; background: var(--tint); color: var(--blue-text); }
+.pointTitle { font-size: 15px; line-height: 20px; font-weight: 700; }
+.pointText { font-size: 14px; line-height: 20px; color: var(--ink-2); }
+.note { display: flex; align-items: flex-start; gap: 12px; margin: 24px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--paper-2); font-size: 14px; line-height: 21px; color: var(--ink-2); }
+.noteIcon { display: inline-flex; flex: none; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 8px; background: var(--tint); color: var(--blue-text); }
+.foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin: 20px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-3); }
+
+@media (max-width: 760px) {
+  .points { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .point { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; }
+  .pointIcon { grid-row: span 2; margin-bottom: 0; }
+}
+@media (max-width: 599px) {
+  /* clear of the status bar, the Dynamic Island and the home indicator (the app's page runs under them) */
+  .backdrop { padding: calc(12px + var(--safe-top)) calc(12px + var(--safe-right)) calc(12px + var(--safe-bottom)) calc(12px + var(--safe-left)); }
+  /* the window never reaches the status bar or the Dynamic Island: the room left by the padding is all it may take */
+  .dialog { max-height: calc(100vh - 24px - var(--safe-top) - var(--safe-bottom)); max-height: calc(100dvh - 24px - var(--safe-top) - var(--safe-bottom)); padding: 24px 18px 22px; border-radius: 20px; }
+  .close { top: 12px; inset-inline-end: 12px; }
+  .title { font-size: 22px; line-height: 28px; }
+  .lead { font-size: 15px; line-height: 22px; }
+  .wide { display: none; }
+  .narrow { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; }
+  .legendNarrow { display: grid; gap: 2px; }
+  .note { padding: 12px 14px; font-size: 13px; line-height: 19px; }
+  .foot { font-size: 13px; line-height: 19px; }
+}
+@media (max-height: 480px) {
+  .dialog { padding-block: 18px 14px; }
+  .close { top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .backdrop, .dialog, .flow, .key { animation: none; }
+}

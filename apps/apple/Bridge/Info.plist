@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The rest of the bundle's information comes from the target's build settings (INFOPLIST_KEY_…). -->
+	<key>BridgeAppGroup</key>
+	<string>$(APP_GROUP_IDENTIFIER)</string>
+	<!-- Default API and Sparkle host; from BRIDGE_SERVER_HOST in Bridge.xcconfig (or Local.xcconfig). -->
+	<key>BridgeServer</key>
+	<string>https://$(BRIDGE_SERVER_HOST)</string>
+	<!-- Export compliance: the app uses encryption, standard algorithms only (apps/apple/README.md, "Encryption"), so App Store Connect and TestFlight do not ask on every upload. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<!-- bridge-share://open?id=… is how the Share menu's extension opens the app on what it staged (Shared/ShareStaging.swift). -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER).share</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>bridge-share</string>
+			</array>
+		</dict>
+	</array>
+	<!-- Sharing a place in a chat asks for the position only when the person presses the pin (web/src/lib/location.ts). -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Bridge uses your location only when you press the pin to send your place in a chat.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>Bridge uses your location only when you press the pin to send your place in a chat.</string>
+	<!-- The Scan tab on iPhone reads a Bridge QR code with the camera, only while its sheet is open (web/src/components/ScanSheet.tsx). -->
+	<key>NSCameraUsageDescription</key>
+	<string>Bridge uses the camera only while the Scan sheet is open, to read the QR code of a bridge shown on another device. Nothing is recorded.</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict>
+		<!-- the page's own colour, light or dark, until the client has drawn -->
+		<key>UIColorName</key>
+		<string>PageBackground</string>
+	</dict>
+</dict>
+</plist>

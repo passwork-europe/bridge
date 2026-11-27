@@ -1,0 +1,138 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Expiry and views (compact since 0.22.7: smaller segments that take only the room their words need): a second button beside Create — the same height, corners and type, outlined — and a small panel dropping below it */
+.wrap { position: relative; display: inline-flex; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding-block: 0 0; padding-inline: 15px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.pill:hover, .pill[aria-expanded='true'] { border-color: var(--ink-3); background: var(--paper-2); }
+.pill:focus-visible { outline: none; box-shadow: var(--focus); }
+.pillIcon { flex: none; color: var(--ink-3); }
+.pillChevron { flex: none; margin-inline-start: 1px; color: var(--ink-3); transition: transform 0.18s ease; }
+.pill[aria-expanded='true'] .pillChevron { transform: rotate(180deg); }
+
+.scrim { display: none; }
+.panel {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  inset-inline-start: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 8px 12px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding-block: 9px 9px; padding-inline: 14px 9px;
+  border: 1px solid var(--line-card);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 14px 36px rgba(30, 35, 57, 0.14), 0 2px 6px rgba(30, 35, 57, 0.06);
+  outline: none;
+  animation: drop 0.14s cubic-bezier(0.32, 0.72, 0, 1);
+}
+@keyframes drop { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+
+/* Each row: its name on the left, an iOS segmented control on the right (the same as the share tabs) */
+.group { display: contents; }
+.groupLabel { margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-3); white-space: nowrap; }
+
+/* Segmented control: the system's grey track with a little air around the segments; the chosen one a raised chip.
+   Under the pointer a segment's words simply turn blue, as links do; the keyboard's focus is a thin blue ring inside. */
+.segmented { display: grid; grid-auto-flow: column; grid-auto-columns: auto; gap: 1px; padding: 2px; border-radius: 9px; background: var(--seg-track); }
+.segment {
+  min-width: 32px;
+  height: 28px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.12s ease, box-shadow 0.12s ease, color 0.12s ease;
+}
+.segmentLabel { display: inline-flex; flex-direction: column; align-items: center; }
+.segmentLabel::after { content: attr(data-label); height: 0; overflow: hidden; visibility: hidden; font-weight: 700; pointer-events: none; user-select: none; }
+.segment:hover:not([aria-checked='true']) { color: var(--blue-text); }
+.segment[aria-checked='true'] { background: var(--seg-chip); box-shadow: var(--seg-chip-shadow); color: var(--ink); font-weight: 700; }
+.segment:focus-visible { outline: none; box-shadow: inset 0 0 0 1.5px var(--blue); }
+.segment[aria-checked='true']:focus-visible { box-shadow: var(--seg-chip-shadow), inset 0 0 0 1.5px var(--blue); }
+
+/* Tablets: the names go above their rows, so the panel stays within the form */
+@media (max-width: 900px) {
+  .panel { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px; }
+  .groupLabel { padding: 0 2px; font-size: 13px; line-height: 18px; }
+  .group + .group .groupLabel { margin-top: 6px; }
+}
+/* Phones: the button sits under the full-width Create; the panel spans the form, below it */
+@media (max-width: 599px) {
+  .wrap { position: static; display: flex; }
+  .pill { flex: 1; }
+  .panel { inset-inline-start: 0; inset-inline-end: 0; width: auto; max-width: none; }
+  .segmented { grid-auto-columns: minmax(0, 1fr); }
+  .segment { min-width: 0; padding: 0 4px; }
+}
+/* The framed app (html[data-frame], Layout.module.css): the pane clips what leaves it, so the panel must lie inside the pane at every width.
+   These rules stand before the sheet's below, which win where the options come up as a sheet.
+   Where the button has a line of its own under Create, the panel spans the form under the row, as on a phone's page: a window
+   under 600 pt, framed or not (the phone's rules above), and the compact pane beside the guide (below).
+   From 600 pt the button stands beside Create, at the end of the row: the panel opens from the button's far edge back into the pane */
+@media (min-width: 600px) {
+  :global(html[data-frame]) .panel { inset-inline: auto 0; }
+}
+/* the compact pane beside the guide (Home.module.css, FRAME-PANE-07), in the Mac's window too: the button has a line of its own under
+   Create there, and the panel spans the form */
+:global(html[data-pane='compact']) .wrap { position: static; }
+:global(html[data-pane='compact']) .panel { inset-inline: 0; width: auto; max-width: none; }
+:global(html[data-pane='compact']) .segmented { grid-auto-columns: minmax(0, 1fr); }
+:global(html[data-pane='compact']) .segment { min-width: 0; padding: 0 4px; }
+/* The app on a phone, or in a window too short for a panel under the button (a phone on its side, the outer display of iPhone Duo on its side):
+   the options come up from the bottom as a sheet over a dimmed screen, with larger segments for a thumb. The sheet keeps between the
+   screen's side insets (the hardware's, hence left and right), so it never lies in the system's strip of iPhone Duo, and on a wide
+   screen it keeps the width of the Settings sheet, in the middle */
+@media (max-width: 599px), (max-height: 520px) {
+  :global(html[data-app='ios']) .panel {
+    position: fixed; top: auto; right: var(--safe-right); bottom: 0; left: var(--safe-left); z-index: var(--z-sheet);
+    width: auto; max-width: 540px; margin-inline: auto;
+    padding: 14px 16px calc(20px + var(--safe-bottom));
+    border: 0; border-radius: 16px 16px 0 0;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.18);
+    animation: optionsUp 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  :global(html[data-app='ios']) .scrim { position: fixed; z-index: var(--z-sheet-backdrop); display: block; inset: 0; background: rgba(0, 0, 0, 0.45); }
+  :global(html[data-app='ios']) .panel::before { content: ''; justify-self: center; width: 36px; height: 5px; margin-bottom: 6px; border-radius: 3px; background: var(--grabber); }
+  :global(html[data-app='ios']) .segment { min-width: 0; height: 36px; font-size: 15px; }
+  :global(html[data-app='ios']) .segmented { grid-auto-columns: minmax(0, 1fr); }
+}
+@keyframes optionsUp { from { transform: translateY(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .panel { animation: none !important; }
+  .pillChevron { transition: none; }
+}
+
+/* Chat only: keep an encrypted copy on this device (spans both columns of the panel) */
+.offlineRow { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 10px; margin-block-start: 2px; padding-block: 9px 3px; padding-inline: 2px; border-block-start: 1px solid var(--line); cursor: pointer; max-inline-size: 330px; }
+.offlineBox { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--blue); cursor: pointer; }
+.offlineBox:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 4px; }
+.offlineText { display: flex; flex-direction: column; gap: 2px; }
+.offlineTitle { font-size: 14px; line-height: 20px; color: var(--ink); }
+.offlineHint { font-size: 13px; line-height: 18px; color: var(--ink-3); }
+@media (max-width: 900px) { .offlineRow { max-inline-size: none; } }

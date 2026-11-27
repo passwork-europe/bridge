@@ -1,0 +1,45 @@
+# The build context is the repository root (`docker build -f docker/Dockerfile .`).
+# Docker reads this file from the context root, so it stays here rather than in docker/.
+
+**/.env
+**/.env.*
+**/*.pem
+**/*.p8
+**/*.key
+**/secrets
+**/*id_rsa*
+# The clone. The Dockerfile copies named paths only; this also keeps the history out of the build context.
+.git
+.github
+.claude
+CLAUDE.md
+.publicignore
+bitbucket-pipelines.yml
+**/node_modules
+**/dist
+web/dist-demo
+**/coverage
+web/playwright-report
+web/test-results
+web/test
+web/e2e
+web/tools
+server/test
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/vitest.config.ts
+**/playwright.config.ts
+**/eslint.config.js
+*.tgz
+*.zip
+*.log
+*.dmg
+
+apps
+cli
+docs
+internal
+scripts
+docker
+.image-check

@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* On top: that the chat is end-to-end encrypted, a green lock beside it; the lock and the other side's face share one
+   36 px column, so every line of text starts on the same edge */
+.detailsSafe { display: flex; align-items: flex-start; gap: 12px; margin: 16px 0 0; }
+
+.detailsSafe > span:last-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.detailsSafeMark { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-top: 2px; border-radius: 50%; background: var(--success-soft); color: var(--green-text); }
+
+.detailsSafeTitle { font-size: 15px; line-height: 20px; font-weight: 700; color: var(--ink); }
+
+/* Rows with a hairline between them and the same air above and below it */
+.detailsList { display: flex; flex-direction: column; gap: 18px; margin: 22px 0 0; }
+
+.detailsRow { display: flex; flex-direction: column; gap: 4px; }
+
+.detailsRow + .detailsRow { padding-top: 18px; border-top: 1px solid var(--line-soft); }
+
+/* The other side: its face with a presence dot, its device and whether it is here */
+.detailsRow dd.detailsWho { flex-direction: row; align-items: center; gap: 12px; margin-top: 6px; }
+
+.detailsFace { --dot-ring: var(--guide-bg); position: relative; flex: none; display: inline-flex; }
+
+.detailsWhoText { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+
+.detailsHint.detailsOnline { color: var(--green-text); opacity: 1; }
+
+/* At the foot: the way to a bridge of your own (its pill reaches a little past the text, so the mark lines up with the rows) */
+.detailsFoot { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line-soft); }
+
+.detailsRow dt { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+
+.detailsRow dd { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+
+.detailsValue { font-size: 16px; line-height: 22px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.detailsHint { font-size: 13px; line-height: 18px; color: var(--ink-3); opacity: var(--hint-opacity); }
+
+.detailsBar { display: block; height: 3px; overflow: hidden; border-radius: 2px; background: var(--line-soft); }
+
+.detailsBar > span { display: block; height: 100%; border-radius: 2px; background: var(--blue); }

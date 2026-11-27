@@ -1,0 +1,692 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B10000000000000000000101 /* BridgeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000001 /* BridgeApp.swift */; };
+		B10000000000000000000102 /* WebScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000002 /* WebScreen.swift */; };
+		B10000000000000000000103 /* WebController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000003 /* WebController.swift */; };
+		B10000000000000000000104 /* AppSchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* AppSchemeHandler.swift */; };
+		B10000000000000000000105 /* WebFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000005 /* WebFiles.swift */; };
+		B10000000000000000000106 /* FileSaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000006 /* FileSaver.swift */; };
+		B10000000000000000000107 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000007 /* Platform.swift */; };
+		B10000000000000000000108 /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000008 /* Notifications.swift */; };
+		B10000000000000000000111 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000011 /* Assets.xcassets */; };
+		B10000000000000000000112 /* web in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000012 /* web */; };
+		B10000000000000000000113 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000013 /* PrivacyInfo.xcprivacy */; };
+		B10000000000000000000151 /* ShareStaging.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000051 /* ShareStaging.swift */; };
+		B10000000000000000000152 /* ShareStaging.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000051 /* ShareStaging.swift */; };
+		B10000000000000000000153 /* ShareInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000052 /* ShareInbox.swift */; };
+		B10000000000000000000141 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000041 /* ShareViewController.swift */; };
+		B10000000000000000000114 /* BridgeShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B10000000000000000000032 /* BridgeShare.appex */; platformFilters = (macos, ); settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B10000000000000000000161 /* QuickSend.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000061 /* QuickSend.swift */; };
+		B10000000000000000000162 /* QuickSendRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000062 /* QuickSendRules.swift */; };
+		B10000000000000000000163 /* QuickSendCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000063 /* QuickSendCapture.swift */; };
+		B10000000000000000000F01 /* WindowKeeper.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000F02 /* WindowKeeper.swift */; };
+		B10000000000000000000F21 /* SecretPasteboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000F11 /* SecretPasteboard.swift */; };
+		B10000000000000000000F91 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000F92 /* Haptics.swift */; };
+		B10000000000000000000FA1 /* LocationMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000FA2 /* LocationMessages.swift */; };
+		B10000000000000000000FC1 /* ScanMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000FC2 /* ScanMessages.swift */; };
+		B10000000000000000000FB1 /* KeychainMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000FB2 /* KeychainMessages.swift */; };
+		B10000000000000000000F22 /* PrivacyCover.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000F12 /* PrivacyCover.swift */; };
+		B10000000000000000000F23 /* WindowPrivacy.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000F13 /* WindowPrivacy.swift */; };
+		B10000000000000000000164 /* QuickSendHUD.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000064 /* QuickSendHUD.swift */; };
+		B10000000000000000000166 /* KnotMorph.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000066 /* KnotMorph.swift */; };
+		B10000000000000000000170 /* MenuBarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000070 /* MenuBarItem.swift */; };
+		B10000000000000000000F41 /* SoftwareUpdate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000F40 /* SoftwareUpdate.swift */; };
+		B10000000000000000000165 /* HotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000065 /* HotKey.swift */; };
+		B10000000000000000000A11 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000A01 /* Localizable.xcstrings */; };
+		B10000000000000000000A12 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000A02 /* InfoPlist.xcstrings */; };
+		B10000000000000000000A13 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000A03 /* Localizable.xcstrings */; };
+		B10000000000000000000A14 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000A04 /* InfoPlist.xcstrings */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B10000000000000000000802 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B10000000000000000000601 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B10000000000000000000402;
+			remoteInfo = BridgeShare;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B10000000000000000000205 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B10000000000000000000114 /* BridgeShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		B10000000000000000000001 /* BridgeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeApp.swift; sourceTree = "<group>"; };
+		B10000000000000000000002 /* WebScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebScreen.swift; sourceTree = "<group>"; };
+		B10000000000000000000003 /* WebController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebController.swift; sourceTree = "<group>"; };
+		B10000000000000000000004 /* AppSchemeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSchemeHandler.swift; sourceTree = "<group>"; };
+		B10000000000000000000005 /* WebFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebFiles.swift; sourceTree = "<group>"; };
+		B10000000000000000000006 /* FileSaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileSaver.swift; sourceTree = "<group>"; };
+		B10000000000000000000007 /* Platform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Platform.swift; sourceTree = "<group>"; };
+		B10000000000000000000008 /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
+		B10000000000000000000011 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B10000000000000000000012 /* web */ = {isa = PBXFileReference; lastKnownFileType = folder; path = web; sourceTree = "<group>"; };
+		B10000000000000000000013 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B10000000000000000000014 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B10000000000000000000015 /* Bridge.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Bridge.entitlements; sourceTree = "<group>"; };
+		B10000000000000000000016 /* Bridge-iOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Bridge-iOS.entitlements"; sourceTree = "<group>"; };
+		B10000000000000000000021 /* Bridge.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Bridge.xcconfig; sourceTree = "<group>"; };
+		B10000000000000000000022 /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
+		B10000000000000000000031 /* Bridge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Bridge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000000000000000000041 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		B10000000000000000000042 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B10000000000000000000043 /* ShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShareExtension.entitlements; sourceTree = "<group>"; };
+		B10000000000000000000051 /* ShareStaging.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareStaging.swift; sourceTree = "<group>"; };
+		B10000000000000000000052 /* ShareInbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareInbox.swift; sourceTree = "<group>"; };
+		B10000000000000000000032 /* BridgeShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BridgeShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000000000000000000061 /* QuickSend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickSend.swift; sourceTree = "<group>"; };
+		B10000000000000000000062 /* QuickSendRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickSendRules.swift; sourceTree = "<group>"; };
+		B10000000000000000000063 /* QuickSendCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickSendCapture.swift; sourceTree = "<group>"; };
+		B10000000000000000000F02 /* WindowKeeper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowKeeper.swift; sourceTree = "<group>"; };
+		B10000000000000000000F11 /* SecretPasteboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecretPasteboard.swift; sourceTree = "<group>"; };
+		B10000000000000000000F92 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		B10000000000000000000FA2 /* LocationMessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationMessages.swift; sourceTree = "<group>"; };
+		B10000000000000000000FC2 /* ScanMessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanMessages.swift; sourceTree = "<group>"; };
+		B10000000000000000000FB2 /* KeychainMessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainMessages.swift; sourceTree = "<group>"; };
+		B10000000000000000000F12 /* PrivacyCover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyCover.swift; sourceTree = "<group>"; };
+		B10000000000000000000F13 /* WindowPrivacy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowPrivacy.swift; sourceTree = "<group>"; };
+		B10000000000000000000064 /* QuickSendHUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickSendHUD.swift; sourceTree = "<group>"; };
+		B10000000000000000000F40 /* SoftwareUpdate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoftwareUpdate.swift; sourceTree = "<group>"; };
+		B10000000000000000000066 /* KnotMorph.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KnotMorph.swift; sourceTree = "<group>"; };
+		B10000000000000000000070 /* MenuBarItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarItem.swift; sourceTree = "<group>"; };
+		B10000000000000000000065 /* HotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKey.swift; sourceTree = "<group>"; };
+		B10000000000000000000A01 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		B10000000000000000000A02 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		B10000000000000000000A03 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		B10000000000000000000A04 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B10000000000000000000203 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10000000000000000000207 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B10000000000000000000301 = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000302 /* Bridge */,
+				B10000000000000000000305 /* Shared */,
+				B10000000000000000000306 /* ShareExtension */,
+				B10000000000000000000303 /* Config */,
+				B10000000000000000000304 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B10000000000000000000302 /* Bridge */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000001 /* BridgeApp.swift */,
+				B10000000000000000000002 /* WebScreen.swift */,
+				B10000000000000000000003 /* WebController.swift */,
+				B10000000000000000000004 /* AppSchemeHandler.swift */,
+				B10000000000000000000005 /* WebFiles.swift */,
+				B10000000000000000000006 /* FileSaver.swift */,
+				B10000000000000000000007 /* Platform.swift */,
+				B10000000000000000000008 /* Notifications.swift */,
+				B10000000000000000000052 /* ShareInbox.swift */,
+				B10000000000000000000065 /* HotKey.swift */,
+				B10000000000000000000064 /* QuickSendHUD.swift */,
+				B10000000000000000000066 /* KnotMorph.swift */,
+				B10000000000000000000070 /* MenuBarItem.swift */,
+				B10000000000000000000F40 /* SoftwareUpdate.swift */,
+				B10000000000000000000063 /* QuickSendCapture.swift */,
+				B10000000000000000000F02 /* WindowKeeper.swift */,
+				B10000000000000000000F11 /* SecretPasteboard.swift */,
+				B10000000000000000000F92 /* Haptics.swift */,
+				B10000000000000000000FA2 /* LocationMessages.swift */,
+				B10000000000000000000FC2 /* ScanMessages.swift */,
+				B10000000000000000000FB2 /* KeychainMessages.swift */,
+				B10000000000000000000F12 /* PrivacyCover.swift */,
+				B10000000000000000000F13 /* WindowPrivacy.swift */,
+				B10000000000000000000062 /* QuickSendRules.swift */,
+				B10000000000000000000061 /* QuickSend.swift */,
+				B10000000000000000000011 /* Assets.xcassets */,
+				B10000000000000000000012 /* web */,
+				B10000000000000000000013 /* PrivacyInfo.xcprivacy */,
+				B10000000000000000000A01 /* Localizable.xcstrings */,
+				B10000000000000000000A02 /* InfoPlist.xcstrings */,
+				B10000000000000000000014 /* Info.plist */,
+				B10000000000000000000015 /* Bridge.entitlements */,
+				B10000000000000000000016 /* Bridge-iOS.entitlements */,
+			);
+			path = Bridge;
+			sourceTree = "<group>";
+		};
+		B10000000000000000000305 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000051 /* ShareStaging.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		B10000000000000000000306 /* ShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000041 /* ShareViewController.swift */,
+				B10000000000000000000A03 /* Localizable.xcstrings */,
+				B10000000000000000000A04 /* InfoPlist.xcstrings */,
+				B10000000000000000000042 /* Info.plist */,
+				B10000000000000000000043 /* ShareExtension.entitlements */,
+			);
+			path = ShareExtension;
+			sourceTree = "<group>";
+		};
+		B10000000000000000000303 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000021 /* Bridge.xcconfig */,
+				B10000000000000000000022 /* Version.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		B10000000000000000000304 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000031 /* Bridge.app */,
+				B10000000000000000000032 /* BridgeShare.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B10000000000000000000401 /* Bridge */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B10000000000000000000503 /* Build configuration list for PBXNativeTarget "Bridge" */;
+			buildPhases = (
+				B10000000000000000000201 /* Sources */,
+				B10000000000000000000204 /* Check the web client */,
+				B10000000000000000000202 /* Resources */,
+				B10000000000000000000203 /* Frameworks */,
+				B10000000000000000000205 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B10000000000000000000801 /* PBXTargetDependency */,
+			);
+			name = Bridge;
+			productName = Bridge;
+			productReference = B10000000000000000000031 /* Bridge.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B10000000000000000000402 /* BridgeShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B10000000000000000000504 /* Build configuration list for PBXNativeTarget "BridgeShare" */;
+			buildPhases = (
+				B10000000000000000000206 /* Sources */,
+				B10000000000000000000208 /* Resources */,
+				B10000000000000000000207 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BridgeShare;
+			productName = BridgeShare;
+			productReference = B10000000000000000000032 /* BridgeShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXTargetDependency section */
+		B10000000000000000000801 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilter = macos;
+			target = B10000000000000000000402 /* BridgeShare */;
+			targetProxy = B10000000000000000000802 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXProject section */
+		B10000000000000000000601 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					B10000000000000000000401 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					B10000000000000000000402 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = B10000000000000000000502 /* Build configuration list for PBXProject "Bridge" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+				ja,
+				ko,
+				fr,
+				es,
+				hi,
+				ar,
+				"pt-BR",
+				de,
+			);
+			mainGroup = B10000000000000000000301;
+			productRefGroup = B10000000000000000000304 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B10000000000000000000401 /* Bridge */,
+				B10000000000000000000402 /* BridgeShare */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B10000000000000000000202 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000111 /* Assets.xcassets in Resources */,
+				B10000000000000000000112 /* web in Resources */,
+				B10000000000000000000113 /* PrivacyInfo.xcprivacy in Resources */,
+				B10000000000000000000A11 /* Localizable.xcstrings in Resources */,
+				B10000000000000000000A12 /* InfoPlist.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10000000000000000000208 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000A13 /* Localizable.xcstrings in Resources */,
+				B10000000000000000000A14 /* InfoPlist.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		B10000000000000000000204 /* Check the web client */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Check the web client";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# The web client is built from the repository and copied into Bridge/web by `npm run build:apple`.\nif [ ! -f \"${SRCROOT}/Bridge/web/index.html\" ]; then\n  echo \"error: Bridge/web has no web client. In the repository root, run: npm run build:apple\"\n  exit 1\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B10000000000000000000201 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000101 /* BridgeApp.swift in Sources */,
+				B10000000000000000000102 /* WebScreen.swift in Sources */,
+				B10000000000000000000103 /* WebController.swift in Sources */,
+				B10000000000000000000104 /* AppSchemeHandler.swift in Sources */,
+				B10000000000000000000105 /* WebFiles.swift in Sources */,
+				B10000000000000000000106 /* FileSaver.swift in Sources */,
+				B10000000000000000000107 /* Platform.swift in Sources */,
+				B10000000000000000000108 /* Notifications.swift in Sources */,
+				B10000000000000000000153 /* ShareInbox.swift in Sources */,
+				B10000000000000000000165 /* HotKey.swift in Sources */,
+				B10000000000000000000164 /* QuickSendHUD.swift in Sources */,
+				B10000000000000000000166 /* KnotMorph.swift in Sources */,
+				B10000000000000000000170 /* MenuBarItem.swift in Sources */,
+				B10000000000000000000F41 /* SoftwareUpdate.swift in Sources */,
+				B10000000000000000000163 /* QuickSendCapture.swift in Sources */,
+				B10000000000000000000F01 /* WindowKeeper.swift in Sources */,
+				B10000000000000000000F21 /* SecretPasteboard.swift in Sources */,
+				B10000000000000000000F91 /* Haptics.swift in Sources */,
+				B10000000000000000000FA1 /* LocationMessages.swift in Sources */,
+				B10000000000000000000FC1 /* ScanMessages.swift in Sources */,
+				B10000000000000000000FB1 /* KeychainMessages.swift in Sources */,
+				B10000000000000000000F22 /* PrivacyCover.swift in Sources */,
+				B10000000000000000000F23 /* WindowPrivacy.swift in Sources */,
+				B10000000000000000000162 /* QuickSendRules.swift in Sources */,
+				B10000000000000000000161 /* QuickSend.swift in Sources */,
+				B10000000000000000000151 /* ShareStaging.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10000000000000000000206 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000141 /* ShareViewController.swift in Sources */,
+				B10000000000000000000152 /* ShareStaging.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		B10000000000000000000701 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B10000000000000000000702 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		B10000000000000000000703 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B10000000000000000000021 /* Bridge.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = "Bridge/Bridge-iOS.entitlements";
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]" = "Bridge/Bridge-iOS.entitlements";
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Bridge/Bridge.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
+				ENABLE_PREVIEWS = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Bridge/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Passwork Bridge";
+				INFOPLIST_KEY_CFBundleName = "Passwork Bridge";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Passwork Europe SL. AGPL-3.0.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				"LD_RUNPATH_SEARCH_PATHS[sdk=iphone*]" = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_NAME = "Passwork Bridge";
+				"PRODUCT_NAME[sdk=macosx*]" = Bridge;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B10000000000000000000704 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B10000000000000000000021 /* Bridge.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = "Bridge/Bridge-iOS.entitlements";
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]" = "Bridge/Bridge-iOS.entitlements";
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Bridge/Bridge.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
+				ENABLE_PREVIEWS = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Bridge/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Passwork Bridge";
+				INFOPLIST_KEY_CFBundleName = "Passwork Bridge";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Passwork Europe SL. AGPL-3.0.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				"LD_RUNPATH_SEARCH_PATHS[sdk=iphone*]" = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_NAME = "Passwork Bridge";
+				"PRODUCT_NAME[sdk=macosx*]" = Bridge;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B10000000000000000000705 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B10000000000000000000021 /* Bridge.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Bridge;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Passwork Europe SL. AGPL-3.0.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SHARE_EXTENSION_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = BridgeShare;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B10000000000000000000706 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B10000000000000000000021 /* Bridge.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Bridge;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Passwork Europe SL. AGPL-3.0.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(SHARE_EXTENSION_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = BridgeShare;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B10000000000000000000502 /* Build configuration list for PBXProject "Bridge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000000000000000000701 /* Debug */,
+				B10000000000000000000702 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B10000000000000000000503 /* Build configuration list for PBXNativeTarget "Bridge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000000000000000000703 /* Debug */,
+				B10000000000000000000704 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B10000000000000000000504 /* Build configuration list for PBXNativeTarget "BridgeShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000000000000000000705 /* Debug */,
+				B10000000000000000000706 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B10000000000000000000601 /* Project object */;
+}

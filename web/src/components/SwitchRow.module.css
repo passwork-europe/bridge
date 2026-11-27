@@ -1,0 +1,18 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; }
+.words { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.label { font-size: 14px; line-height: 18px; font-weight: 700; color: var(--ink); }
+.hint { font-size: 14px; line-height: 1.4; color: var(--ink-3); }
+
+/* the button is the 44 px hit area; the track inside it is the drawn switch, the size of the Mac's own (38 × 22, knob 18) */
+.switch { flex: none; display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 8px; background: none; cursor: pointer; }
+.switch:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.45); }
+.track { position: relative; width: 38px; height: 22px; border-radius: 11px; background: var(--switch-off); transition: background-color 0.25s ease; }
+.knob { position: absolute; top: 2px; inset-inline-start: 2px; width: 18px; height: 18px; border-radius: 9px; background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 2px 5px rgba(0, 0, 0, 0.12); transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1), width 0.15s ease; }
+.switch[aria-checked='true'] .track { background: var(--switch-on); }
+.switch[aria-checked='true'] .knob { transform: translateX(16px); }
+[dir='rtl'] .switch[aria-checked='true'] .knob { transform: translateX(-16px); }
+.switch:active .knob { width: 22px; }
+.switch[aria-checked='true']:active .knob { transform: translateX(12px); }
+[dir='rtl'] .switch[aria-checked='true']:active .knob { transform: translateX(-12px); }
+@media (prefers-reduced-motion: reduce) { .track, .knob { transition: none; } }

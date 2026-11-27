@@ -1,0 +1,42 @@
+name: Bug report
+description: Something does not work as the specs or the docs say
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A security problem is never a public issue — see [SECURITY.md](https://github.com/passwork-europe/bridge/security/policy).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Short, numbered steps. Use a test secret, never a real one.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: From the site footer or `package.json`.
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where
+      options:
+        - Website
+        - Self-hosted server
+        - Mac app
+        - iPhone or iPad app
+        - CLI
+        - Other
+    validations:
+      required: true

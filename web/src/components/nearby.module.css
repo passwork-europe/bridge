@@ -1,0 +1,109 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Nearby: devices on one Wi-Fi find each other — Share → Nearby, and the request on the other device */
+.send { display: flex; flex-direction: column; }
+
+/* “Visible nearby as Teal Otter” */
+.badge { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-3); }
+.badge > i + span { margin-inline-start: 2px; }
+.badge strong { font-weight: 700; color: var(--ink-2); }
+.badge > i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18); animation: ping 2.2s ease-out infinite; }
+/* the light blue ring breathes out from the dot, as a sign this device is listening */
+@keyframes ping {
+  0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.45); }
+  70% { box-shadow: 0 0 0 7px rgba(59, 130, 246, 0); }
+  100% { box-shadow: 0 0 0 7px rgba(59, 130, 246, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .badge > i { animation: none; }
+}
+
+.you { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+.you strong { font-weight: 700; color: var(--ink); }
+.youDevice { color: var(--ink-3); }
+
+/* a device's face: 32 px in lists, 56 px in the middle of the rings */
+.avatar { display: inline-flex; flex: none; width: 32px; height: 32px; border-radius: 50%; }
+.avatarLarge { width: 56px; height: 56px; }
+/* the face itself: a white circle with a hairline, as in the chat; a soft circle while it is drawn */
+/* a quiet grey hairline lapping a pixel over the circle's edge: the white face keeps its shape on a white surface, with no fringe */
+.avatarFace { display: block; background: #fff; outline: 1.5px solid var(--line); outline-offset: -1px; user-select: none; }
+
+.stage { min-height: 236px; margin-top: 14px; padding: 18px; border: 1px solid var(--line-soft); border-radius: 14px; background: var(--paper-2); }
+
+/* Looking: rings spreading from this device */
+.radar { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 198px; }
+.radarRings { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 140px; height: 140px; }
+/* the waves leave the avatar about 3 px thick, thin out as they spread and are gone two thirds of the way out, slowly */
+.radarRings i { position: absolute; inset: 0; border: 1.5px solid var(--blue); border-radius: 50%; opacity: 0; animation: radar 4.5s cubic-bezier(0.25, 0.6, 0.35, 1) infinite; }
+.radarRings i:nth-child(2) { animation-delay: 1.5s; }
+.radarRings i:nth-child(3) { animation-delay: 3s; }
+@keyframes radar { 0% { transform: scale(0.42); border-width: 7px; opacity: 0.55; } 65% { opacity: 0; } 100% { transform: scale(1); border-width: 1px; opacity: 0; } }
+.radarText { margin: 0; font-size: 15px; line-height: 22px; color: var(--ink-2); }
+
+/* Found: the devices on this Wi-Fi */
+.listLabel { margin: 0; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.list { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.peer { display: flex; align-items: center; gap: 12px; padding-block: 12px 12px; padding-inline: 14px 12px; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--paper); animation: peerIn 0.35s cubic-bezier(0.32, 0.72, 0, 1); }
+@keyframes peerIn { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+.peerText { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.peerName { font-size: 16px; line-height: 22px; font-weight: 700; color: var(--ink); }
+.peerDevice { font-size: 13px; line-height: 18px; color: var(--ink-3); }
+.listHint { margin: 14px 0 0; font-size: 13px; line-height: 19px; color: var(--ink-3); opacity: var(--hint-opacity); }
+
+/* Compare the emoji */
+.check { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.checkTitle { margin: 0; font-size: 17px; line-height: 24px; font-weight: 700; color: var(--ink); }
+.emoji { --tile: 64px; display: flex; gap: 12px; margin: 16px 0 0; }
+.emoji > span { display: inline-flex; align-items: center; justify-content: center; width: var(--tile); height: var(--tile); border: 1px solid var(--line-soft); border-radius: 16px; background: var(--paper); font-size: 34px; line-height: 1; }
+/* While the other device's key is on its way: slot-machine reels spinning through the emoji, then stopping on the four (EmojiReels) */
+.reel { position: relative; overflow: hidden; }
+/* the window inside the tile: emoji fade in at the top and out at the bottom, as on a drum; the tile's frame stays whole */
+.reelWindow { position: absolute; inset: 0; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent); mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent); }
+.reelStrip { position: absolute; top: 0; inset-inline-end: 0; inset-inline-start: 0; display: flex; flex-direction: column; will-change: transform; }
+.reelItem { display: flex; flex: none; align-items: center; justify-content: center; height: calc(var(--tile) - 2px); }
+.reelSpin { animation: reelSpin var(--spin) linear infinite; }
+@keyframes reelSpin { to { transform: translateY(var(--shift)); } }
+.checkText { max-width: 380px; margin: 14px 0 0; font-size: 14px; line-height: 21px; color: var(--ink-2); }
+.waiting { display: inline-flex; align-items: center; gap: 8px; margin: 16px 0 0; font-size: 14px; line-height: 20px; color: var(--blue-text); }
+.waiting i { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); animation: blink 1.2s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+.matchButton { margin-top: 14px; }
+.textButton { margin-top: 10px; padding: 4px 8px; border: 0; background: none; color: var(--ink-3); font: inherit; font-size: 14px; cursor: pointer; }
+.textButton:hover { color: var(--ink); }
+
+/* The other device: someone wants to send a bridge */
+.incoming { display: flex; flex-direction: column; align-items: stretch; max-width: 440px; text-align: start; }
+.incomingHead { display: flex; align-items: center; gap: 12px; }
+.incoming .emoji { justify-content: center; }
+.incoming .checkText { max-width: none; text-align: center; }
+.incomingActions { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+
+/* Connected */
+.done { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 198px; text-align: center; }
+.doneMark { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: var(--green); color: #fff; animation: peerIn 0.35s cubic-bezier(0.32, 0.72, 0, 1); }
+.doneTitle { margin: 14px 0 0; font-size: 18px; line-height: 24px; font-weight: 700; color: var(--ink); }
+.done .checkText { margin-bottom: 18px; }
+
+@media (max-width: 599px) {
+  .stage { padding: 16px 14px; }
+  .emoji { --tile: 56px; }
+  .emoji > span { font-size: 30px; }
+  .incomingActions > * { flex: 1; }
+  /* on a phone the devices are one group with hairlines between them, as the lists of the first screen */
+  .list { gap: 0; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--paper); overflow: hidden; }
+  .peer { min-height: 64px; border: 0; border-radius: 0; }
+  .peer + .peer { border-top: 1px solid var(--line-soft); }
+  :global(html[data-app]) .peerName { font-size: 17px; line-height: 22px; }
+  :global(html[data-app]) .peerDevice { font-size: 15px; line-height: 20px; }
+  :global(html[data-app]) .you { font-size: 15px; line-height: 20px; }
+}
+/* the compact pane beside the guide is as wide as a phone's screen (Home.module.css, FRAME-PANE-07): a phone's margins and tiles, so
+   the four pictures stand on one line inside the stage */
+:global(html[data-pane='compact']) .stage { padding: 16px 14px; }
+:global(html[data-pane='compact']) .stage .emoji { --tile: 56px; }
+:global(html[data-pane='compact']) .stage .emoji > span { font-size: 30px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .radarRings i, .waiting i, .peer, .doneMark, .reelSpin { animation: none; }
+  .radarRings i { opacity: 0.3; }
+}

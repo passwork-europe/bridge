@@ -1,0 +1,8 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* A number that keeps its width while it counts: every digit stands in a box as wide as the font's "0". The interface font has no
+   tabular figures (font-variant-numeric: tabular-nums changes nothing in it), so a countdown would get wider and narrower every
+   second, and its line with it (docs/design.md, "Rules"). The boxes run left to right in every language, as the digits of a number do. */
+.drawn { display: inline-flex; direction: ltr; }
+.digit, .mark { flex: none; }
+.digit { inline-size: 1ch; text-align: center; }
+.digit::before, .mark::before { content: attr(data-char); }

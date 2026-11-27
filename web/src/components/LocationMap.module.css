@@ -1,0 +1,78 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* The map over the whole window: head and buttons fixed, the provider's map fills the rest and moves by itself */
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-select);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  animation: mapIn 0.18s ease-out;
+}
+@keyframes mapIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .screen { animation: none; } }
+.head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding-block: 8px;
+  padding-inline: max(16px, var(--safe-left)) max(16px, var(--safe-right));
+  padding-block-start: max(8px, var(--safe-top));
+  border-block-end: 1px solid var(--line-soft);
+}
+.text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.title { font-size: 15px; line-height: 20px; font-weight: 700; }
+.meta { overflow: hidden; font-size: 13px; line-height: 18px; color: var(--ink-3); font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+.link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.link:hover { text-decoration: underline; }
+.link:focus-visible, .close:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 2px; }
+.close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.close:hover { background: var(--paper-2); color: var(--ink); }
+.body { position: relative; display: flex; flex: 1; min-height: 0; }
+.frame { display: block; flex: 1; width: 100%; min-height: 0; border: 0; background: var(--tint-2); }
+.zoom {
+  position: absolute;
+  inset-block-end: 56px;
+  inset-inline-start: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 12%);
+}
+.zoomButton { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink-2); cursor: pointer; }
+.zoomButton + .zoomButton { border-block-start: 1px solid var(--line-soft); }
+.zoomButton:hover:not(:disabled) { background: var(--paper-2); color: var(--ink); }
+.zoomButton:disabled { color: var(--ink-3); opacity: 0.5; cursor: default; }
+.zoomButton:focus-visible { outline: 2px solid var(--blue-text); outline-offset: -2px; }
+@media (max-width: 520px) { .link { display: none; } }
+/* The framed app (html[data-frame], lib/appFrame.ts): the head's words and buttons, the map and its zoom keep between the screen's side insets in every
+   language, so nothing lies in the system's strip of iPhone Duo or under the Dynamic Island of a phone on its side; the insets are hardware, hence left and right */
+:global(html[data-frame]) .head { padding-left: max(16px, var(--safe-left)); padding-right: max(16px, var(--safe-right)); }
+:global(html[data-frame]) .body { margin-left: var(--safe-left); margin-right: var(--safe-right); }

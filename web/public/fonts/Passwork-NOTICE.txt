@@ -1,0 +1,7 @@
+Passwork SF Pro — a modified version of Inter 4.0 (https://github.com/rsms/inter), a typeface designed in the spirit of SF Pro.
+Copyright 2016 The Inter Project Authors. Modified 2026 by Passwork:
+stroke ends softened (radius 0.03 em, junctions a quarter of that), Latin and Cyrillic subsets only, 4096 units per em, family renamed.
+Licensed under the SIL Open Font License 1.1 (OFL.txt in this folder). Inter declares no Reserved Font Name.
+Not affiliated with Apple Inc.; SF Pro is Apple's typeface and is not used or modified here, only taken as a visual reference.
+Update 2026-10-31: bold weight +3% (variable Inter wght 621 instead of SemiBold 600), round letters widened (O width/height 0.92), side bearings taken from Lato (tyPoland, SIL OFL 1.1) letter by letter. Source: Inter 4.0 variable fonts.
+The build scripts that produced these files are not in this repository.

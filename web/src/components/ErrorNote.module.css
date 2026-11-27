@@ -1,0 +1,8 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* The error banner: a soft red tint, a hairline of red, the icon at the left, a bold title and the next step under it. */
+.note { display: flex; align-items: flex-start; gap: 10px; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--error-line); border-radius: 8px; background: var(--error-bg); }
+.icon { flex: none; margin-top: 1px; color: var(--error-title); }
+.body { min-width: 0; }
+.title { margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--error-title); overflow-wrap: anywhere; }
+.text { margin: 2px 0 0; font-size: 13px; line-height: 18px; color: var(--error-text); overflow-wrap: anywhere; }
+.detail { color: var(--error-text); opacity: 0.8; }

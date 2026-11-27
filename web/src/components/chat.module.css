@@ -1,0 +1,351 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/*
+ * The two-way bridge, laid out like a channel in Slack and the Passwork
+ * messenger: a header with the name and the bridge's state, messages with
+ * avatars that run edge to edge of the pane, and one composer box with
+ * attach and send inside it.
+ */
+.chat { --row-inset: 12px; display: flex; flex-direction: column; min-width: 0; }
+
+/* Header: the ←, then the name and the topic in one column, and the actions in their own column, so the text never
+   runs under them. Since 0.22.3 no status line: time left, devices and the other side live in the panel beside it */
+.head {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  grid-template-areas: 'back text actions';
+  align-items: start;
+  column-gap: 14px;
+}
+.headBack { grid-area: back; padding-top: 2px; }
+.headText { grid-area: text; min-width: 0; padding-top: 6px; }
+.title { min-width: 0; font-size: 22px; line-height: 28px; font-weight: 700; }
+/* The topic sits under the title, as a channel's topic does */
+.topic { margin: 4px 0 0; text-wrap: balance; font-size: 14px; line-height: 20px; color: var(--ink-3); }
+.headActions { position: relative; display: flex; grid-area: actions; gap: 8px; margin-inline-start: 10px; padding-top: 2px; }
+.headButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.headButton:hover { border-color: var(--ink-3); background: var(--paper-2); }
+.headDanger { color: var(--ink-3); }
+.headDanger:hover { border-color: var(--red); background: var(--danger-soft); color: var(--red-text); }
+.offlineNote { margin-top: 14px; padding: 10px 14px; border-radius: 8px; background: var(--tint); color: var(--blue-deep); font-size: 14px; line-height: 20px; }
+
+/* Messages: rows run to the edges of the pane, like in a channel */
+.list {
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  max-height: min(56vh, 520px);
+  margin: 18px calc(var(--pane-x, 32px) * -1) 0;
+  padding: 12px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--line-soft);
+}
+/* beside the panel the chat takes the window's full height: the list grows into it (scrolling inside), the composer rests at the bottom.
+   The panel stands beside the chat from 600 pt in the Mac's window and from 768 px on the website (pages.module.css; docs/specs/app-frame.md,
+   FRAME-PANE-06). Where it lies under the chat the list keeps its own height above: a list that grows into a height nobody gives it
+   would fold to nothing */
+@media (min-width: 600px) {
+  :global(html[data-app]) .chat { flex: 1; min-height: 0; }
+  :global(html[data-app]) .list { flex: 1 1 0; max-height: none; }
+}
+@media (min-width: 768px) {
+  :global(html:not([data-app])) .chat { flex: 1; min-height: 0; }
+  :global(html:not([data-app])) .list { flex: 1 1 0; max-height: none; }
+}
+/* the iPhone app, and the iPad app in a window as narrow as a phone: the chat takes the screen's height in the same way */
+:global(html[data-app='ios']) .chat, :global(html[data-app='ipados']) .chat { flex: 1; min-height: 0; }
+:global(html[data-app='ios']) .list, :global(html[data-app='ipados']) .list { flex: 1 1 0; min-height: 0; max-height: none; }
+.msg {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  column-gap: 12px;
+  /* the hover band stops a little short of the pane's edges, with soft corners */
+  margin: 0 var(--row-inset);
+  padding: 8px calc(var(--pane-x, 32px) - var(--row-inset)) 6px;
+  border-radius: 10px;
+  transition: background-color 0.12s ease;
+  animation: msgIn 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.msgGrouped { padding-top: 2px; padding-bottom: 2px; }
+.msg:hover,
+.msg:focus-within,
+.msgActive { background: var(--paper-2); }
+@keyframes msgIn { from { transform: translateY(6px); } to { transform: none; } }
+
+/* A generated face: a white circle with a hairline, so it sits on any background; a soft circle while it is drawn */
+/* Presence: a dot on the other side's face — green while their page is open, grey once it is closed */
+.who { position: relative; flex: none; display: inline-flex; align-self: flex-start; }
+.presenceDot { position: absolute; inset-inline-end: 0; bottom: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--muted); box-shadow: 0 0 0 1.5px var(--dot-ring, var(--paper)); transition: background-color 0.3s ease; }
+.presenceDot[data-online='true'] { background: var(--green); }
+/* the ring round the circle is the page's own colour: it only hides the edge, light on light and dark on dark */
+/* the ring is the surface's own colour and laps a pixel over the circle's edge, so the edge reads clean on any background */
+.face { display: block; flex: none; width: 36px; height: 36px; margin-top: 2px; border-radius: 50%; outline: 1.5px solid var(--line); outline-offset: -1px; user-select: none; }
+.gutterTime {
+  align-self: start;
+  padding-top: 3px;
+  font-size: 11px;
+  line-height: 18px;
+  color: var(--ink-3);
+  text-align: end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.msg:hover .gutterTime,
+.msgActive .gutterTime { opacity: 1; }
+.msgMain { min-width: 0; }
+.msgHead { display: flex; align-items: baseline; gap: 8px; }
+.msgName { font-size: 15px; line-height: 20px; font-weight: 700; color: var(--ink); }
+.msgTime { font-size: 12px; line-height: 16px; color: var(--ink-3); white-space: nowrap; }
+.msgText { margin-top: 2px; font-family: var(--font); font-size: 15px; line-height: 22px; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+.msgGrouped .msgText { margin-top: 0; }
+.masked { color: var(--ink-3); letter-spacing: 0.12em; user-select: none; }
+.msgNote { margin-top: 2px; font-size: 14px; line-height: 22px; color: var(--ink-3); }
+.msgError { color: var(--red-text); }
+
+/* A file in a message: a card with its own download button */
+.file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 420px;
+  margin-top: 6px;
+  padding-block: 10px 10px; padding-inline: 12px 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.fileIcon,
+.attachmentIcon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--tint-2);
+  color: var(--blue-text);
+}
+.fileText,
+.attachmentText { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.fileName,
+.attachmentName { overflow: hidden; font-size: 15px; line-height: 20px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.fileMeta,
+.attachmentMeta { font-size: 13px; line-height: 18px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.fileButton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.fileButton:hover { background: var(--paper-2); color: var(--ink); }
+.fileButton:disabled { cursor: default; opacity: 0.5; }
+
+/* Message actions: a small floating toolbar, as in Slack */
+.tools {
+  position: absolute;
+  z-index: 1;
+  top: -6px;
+  inset-inline-end: calc(var(--pane-x, 32px) - var(--row-inset) - 6px);
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: 0 4px 14px rgba(30, 35, 57, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(2px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.msg:hover .tools,
+.msg:focus-within .tools,
+.msgActive .tools { opacity: 1; pointer-events: auto; transform: none; }
+.tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.tool:hover { background: var(--paper-2); color: var(--ink); }
+.toolDanger:hover { background: var(--danger-soft); color: var(--red-text); }
+.tool:disabled { cursor: default; opacity: 0.45; }
+/* Copied: for a moment the icon turns into a green check that pops in; the button keeps its size, so the toolbar never moves */
+.toolDone, .toolDone:hover { color: var(--green); }
+.toolCheck { animation: toolCheckIn 0.22s cubic-bezier(0.32, 0.72, 0, 1); }
+@keyframes toolCheckIn { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .toolCheck { animation: none; } }
+
+/* Empty channel */
+.empty { display: flex; flex-direction: column; align-items: center; margin: auto; padding: 24px 16px; text-align: center; }
+.emptyIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--paper-2);
+  color: var(--ink-3);
+}
+.emptyTitle { margin-top: 12px; font-size: 16px; line-height: 22px; font-weight: 700; color: var(--ink-2); }
+.emptyText { max-width: 300px; margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--ink-3); }
+/* the chat awaits the other person: a blue dot beats and the words breathe, centred under the empty chat's words (still under reduced motion) */
+.waiting { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+.waitDot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2); }
+@media (prefers-reduced-motion: no-preference) {
+  .waiting { animation: waitBreath 2.4s ease-in-out infinite; }
+  .waitDot { animation: waitBeat 1.8s ease-in-out infinite; }
+}
+@keyframes waitBreath { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@keyframes waitBeat { 0%, 100% { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2); } 50% { box-shadow: 0 0 0 7px rgba(59, 130, 246, 0.06); } }
+
+/* Composer: one box, the text on top, attach and send in a row below */
+.composer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.composer:focus-within { border-color: var(--ink-3); box-shadow: 0 0 0 3px var(--tint); }
+.field {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  max-height: 200px;
+  padding: 12px 14px 4px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 22px;
+  resize: none;
+}
+.field:focus-visible { outline: none; box-shadow: none; }
+.field::placeholder { color: var(--ink-3); }
+.bar { display: flex; align-items: center; gap: 8px; padding: 4px 6px 6px; }
+.hint { flex: 1; font-size: 12px; line-height: 16px; color: var(--ink-3); text-align: end; }
+.hint b { font-weight: 700; }
+.send {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-inline-start: auto;
+  border: 0;
+  border-radius: 9px;
+  background: var(--btn);
+  color: var(--btn-ink);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+.send:not(:disabled):hover { opacity: 0.86; }
+.send:disabled { background: var(--paper-2); color: var(--ink-3); cursor: default; }
+.sendSpinner { width: 16px; height: 16px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: chatSpin 0.8s linear infinite; }
+@keyframes chatSpin { to { transform: rotate(360deg); } }
+
+/* A file waiting in the composer, with its upload progress */
+.attachment {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 10px 0;
+  padding: 8px 8px 8px 8px;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--paper-2);
+}
+.attachment .attachmentIcon { width: 36px; height: 36px; border-radius: 9px; }
+.attachmentName { font-size: 14px; line-height: 18px; }
+.attachmentMeta { font-size: 12px; line-height: 16px; }
+.attachmentBar { position: absolute; inset-inline-end: 0; bottom: 0; inset-inline-start: 0; height: 3px; background: var(--line-soft); }
+.attachmentBar span { display: block; height: 100%; background: var(--blue); transition: width 0.2s ease; }
+.error { margin-top: 8px; font-size: 14px; color: var(--red-text); }
+
+/* Touch screens: Enter is a new line there, so no keyboard hint */
+@media (hover: none), (pointer: coarse) {
+  .hint { display: none; }
+}
+
+@media (max-width: 599px) {
+  /* the arrow sits 15 px from the card's top as it does from its left edge */
+  .chat { --row-inset: 6px; margin-top: -2px; }
+  /* 16 px keeps iOS from zooming into the field */
+  .field { font-size: 16px; line-height: 23px; }
+  /* Phones: the name beside the icon and the actions, the topic under the name, on its left edge as on a desktop */
+  .head {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    grid-template-areas: 'back title actions' '. topic topic';
+    align-items: start;
+    column-gap: 12px;
+  }
+  /* the arrow and the actions sit on the first line of the title (a 36 px square beside a 25 px line), however many lines the title takes */
+  .title { padding-top: 5px; }
+  .headActions { padding-top: 1px; }
+  .headText { display: contents; }
+  .headBack { padding-top: 0; }
+  .title { grid-area: title; font-size: 19px; line-height: 25px; }
+  .topic { grid-area: topic; margin-top: 6px; font-size: 13px; line-height: 18px; }
+  .headActions { margin-inline-start: 0; padding-top: 0; }
+  .headButton { width: 36px; height: 36px; }
+  .hint { display: none; }
+  .list { min-height: 220px; max-height: 58vh; margin-top: 16px; }
+  .msg { column-gap: 10px; }
+  .file { max-width: none; }
+}
+/* the compact pane beside the guide is as wide as a phone's screen (Home.module.css, FRAME-PANE-07): the topic runs under the name
+   and the actions, across the pane, as on a phone (beside the three buttons it would be a column of four short lines), and the
+   keys' hint steps out of the field's foot, where it would take two lines */
+:global(html[data-pane='compact']) .head { grid-template-areas: 'back title actions' '. topic topic'; }
+:global(html[data-pane='compact']) .headText { display: contents; }
+:global(html[data-pane='compact']) .title { grid-area: title; padding-top: 6px; }
+:global(html[data-pane='compact']) .topic { grid-area: topic; margin-top: 6px; }
+:global(html[data-pane='compact']) .hint { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .msg { animation: none; }
+  .tools { transition: none; }
+}

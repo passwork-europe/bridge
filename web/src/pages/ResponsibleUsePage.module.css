@@ -1,0 +1,40 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/*
+ * Responsible use: an opening, three short promises, then sections with the title beside the text (stacked on a phone).
+ * Open sections, no card around each; the only framed things are the three promises and the can / cannot columns.
+ */
+.hero { max-width: 760px; padding-top: 40px; }
+.eyebrow { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-text); }
+.title { margin-top: 14px; font-size: 48px; line-height: 54px; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+.lead { margin-top: 18px; font-size: 18px; line-height: 28px; color: var(--ink-2); }
+/* as everywhere in Bridge, the buttons sit at the start, the main one first */
+.actions { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 26px; }
+
+.glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: min(1064px, 100%); margin: 44px 0 0; padding: 0; list-style: none; }
+.glanceItem { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px; border: 1px solid var(--line-soft); border-radius: 14px; background: var(--paper); font-size: 15px; line-height: 22px; color: var(--ink-3); }
+.glanceItem strong { font-size: 16px; line-height: 22px; font-weight: 700; color: var(--ink); }
+.glanceIcon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: var(--tint); color: var(--blue-text); }
+
+.section { display: grid; grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr); gap: 16px 48px; margin-top: 72px; padding-top: 32px; border-top: 1px solid var(--line-soft); scroll-margin-top: 24px; }
+.sectionTitle { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
+.prose { display: grid; gap: 14px; max-width: 640px; font-size: 17px; line-height: 27px; color: var(--ink-2); }
+.prose p { margin: 0; }
+.list { display: grid; gap: 8px; margin: 0; padding: 0; padding-inline-start: 22px; }
+.list li::marker { color: var(--blue-text); }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.column { display: grid; align-content: start; gap: 10px; padding: 18px; border: 1px solid var(--line-soft); border-radius: 14px; background: var(--paper); font-size: 15px; line-height: 22px; }
+.column h3 { margin: 0; font-size: 16px; line-height: 22px; font-weight: 700; color: var(--ink); }
+.updated { margin: 56px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-3); }
+
+@media (max-width: 900px) {
+  .title { font-size: 40px; line-height: 46px; }
+  .glance { grid-template-columns: minmax(0, 1fr); }
+  .section { grid-template-columns: minmax(0, 1fr); margin-top: 56px; }
+}
+@media (max-width: 599px) {
+  .hero { padding-top: 24px; }
+  .title { font-size: 32px; line-height: 38px; }
+  .lead { font-size: 17px; line-height: 26px; }
+  .sectionTitle { font-size: 24px; line-height: 30px; }
+  .columns { grid-template-columns: minmax(0, 1fr); }
+}

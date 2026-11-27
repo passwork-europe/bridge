@@ -1,0 +1,28 @@
+node_modules/
+dist/
+dist-demo/
+coverage/
+playwright-report/
+test-results/
+*.log
+.DS_Store
+*.tgz
+# docker/check-image.sh: the saved image and Trivy's database
+.image-check/
+# docker/compose.yaml: a certificate and key of your own
+/docker/tls/
+# docker/compose.yaml: MongoDB key file and passwords (Docker secrets). The old Redis password stays ignored so it is not committed by mistake.
+/docker/redis.password
+/docker/mongo.keyfile
+/docker/mongo.admin.password
+/docker/mongo.bridge.password
+.env
+.env.*
+*.p8
+*.pem
+*.key
+!.env.example
+
+# Written by sync-web.mjs / optional local Apple overrides
+apps/apple/Config/Version.xcconfig
+apps/apple/Config/Local.xcconfig
