@@ -1,0 +1,92 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* A shared place: a drawn map tile (never fetched) above the coordinates, and a button that opens the build's map */
+.card {
+  display: flex;
+  flex-direction: column;
+  max-width: 420px;
+  margin-top: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96px;
+  background: var(--tint-2);
+  color: var(--blue-text);
+}
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.art svg { position: relative; }
+.text { display: flex; flex-direction: column; min-width: 0; padding-block: 10px; padding-inline: 14px; }
+.title { font-size: 15px; line-height: 20px; font-weight: 700; }
+.meta { overflow: hidden; font-size: 13px; line-height: 18px; color: var(--ink-3); font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+.actions { display: flex; }
+.action {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+  padding-block: 6px;
+  text-align: center;
+  padding-inline: 8px;
+  border: 0;
+  border-block-start: 1px solid var(--line-soft);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.action + .action { border-inline-start: 1px solid var(--line-soft); }
+.action:hover { background: var(--paper-2); }
+.action:focus-visible { outline: 2px solid var(--blue-text); outline-offset: -2px; }
+.map { display: block; width: 100%; height: 180px; border: 0; background: var(--tint-2); }
+button.action { cursor: pointer; font-family: inherit; }
+.mapBox { position: relative; display: block; }
+.expand {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink-2);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 12%);
+  cursor: pointer;
+}
+.expand:hover { background: var(--paper-2); color: var(--ink); }
+.expand:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 2px; }
+
+/* The card is small everywhere: a short map or tile, the title row with the two actions as icons at its end (their words stay
+   for screen readers and tooltips). Expand shows the map large, inside the app. */
+.card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; max-width: 360px; }
+.map, .mapBox, .art { grid-column: 1 / -1; }
+.map { height: 220px; }
+.art { height: 88px; width: 100%; padding: 0; border: 0; cursor: pointer; font: inherit; }
+.art:focus-visible { outline: 2px solid var(--blue-text); outline-offset: -2px; }
+.art .tileExpand { position: absolute; inset-block-end: 8px; inset-inline-end: 8px; color: var(--ink-2); }
+.text { grid-column: 1; padding-block: 6px; }
+.actions { grid-column: 2; gap: 2px; padding-inline-end: 6px; }
+.action { flex: none; width: 44px; min-height: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink-2); }
+.action + .action { border: 0; }
+.action:hover { background: var(--paper-2); color: var(--ink); }
+.icon { display: block; }
+.label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

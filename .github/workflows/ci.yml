@@ -1,0 +1,153 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['server/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+# Actions are pinned by commit, not by tag: a tag can be moved to other code.
+# Dependabot may open a pull request. Those jobs are skipped; merging into main runs them.
+jobs:
+  check:
+    if: github.actor != 'dependabot[bot]'
+    # ubuntu-latest is 26.04. MongoDB publishes no mongodb-org-server package for it; 24.04 does.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: MongoDB 8 and MinIO for storage tests
+        run: sudo bash scripts/storage-deps.sh
+      - name: Dependencies with a known high or critical flaw
+        run: npm run audit:prod
+      - name: Lint, types, tests, source characters, copyright year
+        env:
+          MINIO_ENDPOINT: http://127.0.0.1:9000
+          AWS_ACCESS_KEY_ID: minioadmin
+          AWS_SECRET_ACCESS_KEY: minioadmin
+        run: npm run check
+      - run: npm run build
+      - name: Install Playwright browser
+        run: npx --workspace web playwright install --with-deps chromium
+      - name: End-to-end (desktop, tablet, phone + axe)
+        run: npm run e2e
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-report
+          path: web/playwright-report
+  cli:
+    if: github.actor != 'dependabot[bot]'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ['3.11', '3.12', '3.13', '3.14']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e "cli[test]"
+      - name: CLI compatibility with the shared test vectors
+        run: pytest cli
+  cli-package:
+    if: github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cli
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - run: pip install -e ".[test,lint]"
+      - name: Lint, strict types, Bandit
+        run: |
+          ruff check .
+          mypy
+          bandit -q -r src
+      - name: Runtime dependencies with a known flaw
+        run: |
+          python -m venv "$RUNNER_TEMP/runtime"
+          "$RUNNER_TEMP/runtime/bin/pip" install .
+          "$RUNNER_TEMP/runtime/bin/pip" freeze --exclude passwork-bridge > "$RUNNER_TEMP/runtime.txt"
+          pip-audit -r "$RUNNER_TEMP/runtime.txt" --no-deps --disable-pip
+      - name: Source archive and wheel build, and the archive's tests pass against the wheel
+        run: |
+          python -m build --outdir "$RUNNER_TEMP/dist" .
+          twine check --strict "$RUNNER_TEMP"/dist/*
+          pip install --force-reinstall --no-deps "$RUNNER_TEMP"/dist/*.whl
+          mkdir "$RUNNER_TEMP/sdist"
+          tar xzf "$RUNNER_TEMP"/dist/*.tar.gz -C "$RUNNER_TEMP/sdist"
+          cd "$RUNNER_TEMP"/sdist/passwork_bridge-*/
+          python -m pytest -p no:cacheprovider
+          passwork-bridge --version
+  docker:
+    if: github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    needs: [check, cli, cli-package]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Image
+        run: |
+          VERSION=$(awk -F'"' '/"version":/ {print $4; exit}' package.json)
+          docker build -f docker/Dockerfile \
+            --build-arg VERSION="$VERSION" \
+            --build-arg REVISION="$GITHUB_SHA" \
+            --build-arg CREATED="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            -t passwork-bridge:ci .
+      - name: Lint, start with the production limits, scan
+        run: sh docker/check-image.sh passwork-bridge:ci
+      - name: Compose files
+        run: |
+          cp docker/.env.example docker/.env
+          openssl rand -base64 128 > docker/mongo.keyfile
+          openssl rand -base64 32 > docker/mongo.admin.password
+          openssl rand -base64 32 > docker/mongo.bridge.password
+          sudo chown 999:0 docker/mongo.keyfile docker/mongo.admin.password
+          sudo chmod 400 docker/mongo.keyfile docker/mongo.admin.password
+          sudo chown 0:65532 docker/mongo.bridge.password
+          sudo chmod 640 docker/mongo.bridge.password
+          docker compose -f docker/compose.yaml config -q
+          docker compose -f docker/compose.yaml -f docker/compose.own-proxy.yaml config -q
+      - name: Push passwork/bridge
+        if: startsWith(github.ref, 'refs/tags/server/')
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          tag="${GITHUB_REF#refs/tags/server/}"
+          server=$(awk -F'"' '/"version":/ {print $4; exit}' server/package.json)
+          root=$(awk -F'"' '/"version":/ {print $4; exit}' package.json)
+          printf '%s\n' "$tag" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'
+          if [ "$tag" != "$server" ] || [ "$tag" != "$root" ]; then
+            echo "server tag $tag does not match package versions (server $server, root $root)" >&2
+            exit 1
+          fi
+          if [ -z "$DOCKERHUB_USERNAME" ] || [ -z "$DOCKERHUB_TOKEN" ]; then
+            echo "Set GitHub Actions secrets DOCKERHUB_USERNAME and DOCKERHUB_TOKEN." >&2
+            exit 1
+          fi
+          echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+          docker tag passwork-bridge:ci "passwork/bridge:$tag"
+          docker tag passwork-bridge:ci passwork/bridge:latest
+          docker push "passwork/bridge:$tag"
+          docker push passwork/bridge:latest

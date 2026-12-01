@@ -1,0 +1,79 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Connect page */
+/* a code is Latin letters read from the left, as it stands on the other device's screen: the boxes fill from the left in every language */
+.cells { direction: ltr; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 36px; }
+
+.cell {
+  width: 50px;
+  height: 60px;
+  border: 1px solid var(--line-card);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  caret-color: var(--blue);
+}
+
+.cell:focus-visible { border-color: var(--blue); }
+
+.dash { width: 12px; height: 2px; background: var(--ink-3); border-radius: 2px; }
+
+.cellsLeft { justify-content: flex-start; margin-top: 26px; }
+
+.connectLead { margin-top: 14px; font-size: 16px; line-height: 24px; color: var(--ink-2); }
+
+.connectActions { margin-top: 24px; }
+
+.connectActions button { min-width: 180px; }
+
+.connectHelp { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line-soft); font-size: 14px; line-height: 21px; color: var(--ink-3); }
+
+.connectHelp b { font-weight: 700; color: var(--ink-2); }
+
+.connectHelpTitle { margin-bottom: 4px; font-weight: 700; color: var(--ink-2); }
+
+@media (max-width: 599px) {
+  .cell { width: 42px; height: 54px; font-size: 22px; }
+  .cells { gap: 6px; }
+}
+
+@media (max-width: 599px) {
+  .connectLead { font-size: 15px; line-height: 22px; }
+  .connectActions button { width: 100%; }
+  .connectHelp { margin-top: 24px; padding-top: 16px; font-size: 13px; line-height: 19px; }
+}
+
+/* the compact pane beside the guide is as wide as a phone's screen (Home.module.css, FRAME-PANE-07): a phone's boxes, and the button across */
+:global(html[data-pane='compact']) .cell { width: 42px; height: 54px; font-size: 22px; }
+:global(html[data-pane='compact']) .cells { gap: 6px; }
+:global(html[data-pane='compact']) .connectActions button { width: 100%; }
+
+/* A framed window too short for the screen as a tall one lays it out (the outer display of iPhone Duo on its side: 422 pt of pane;
+   docs/specs/app-frame.md, FRAME-FIT-02): the lead is one paragraph, with no line break of its own (it left "the bridge —" alone on a
+   line there; the catalogues keep a space before the break where the language has spaces), and what follows stands closer, so the
+   whole screen is in the frame */
+@media (min-width: 600px) and (max-height: 520px) {
+  :global(html[data-frame]) .connectLead br { display: none; }
+  :global(html[data-frame]) .cellsLeft { margin-top: 16px; }
+  :global(html[data-frame]) .connectActions { margin-top: 16px; }
+  :global(html[data-frame]) .connectHelp { margin-top: 16px; padding-top: 12px; }
+}
+/* and a phone on its side, with 357 pt of pane: 10 pt between the parts. The boxes keep their size: the tool has the frame alone there,
+   in its wide layout (FRAME-PANE-07) */
+@media (min-width: 600px) and (max-height: 400px) {
+  :global(html[data-frame]) .cellsLeft { margin-top: 10px; }
+  :global(html[data-frame]) .connectActions { margin-top: 10px; }
+  :global(html[data-frame]) .connectHelp { margin-top: 10px; }
+}
+
+/* The four pictures both screens must show, and the way out when they differ */
+.connectEmoji { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; }
+.connectEmoji > p { margin: 0; }
+.connectEmoji button { margin-inline-start: auto; font-size: 15px; }
+@media (max-width: 520px) {
+  .connectEmoji { flex-wrap: wrap; }
+  .connectEmoji button { margin-inline-start: 0; width: 100%; }
+}

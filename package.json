@@ -1,0 +1,36 @@
+{
+  "name": "passwork-bridge",
+  "version": "0.32.64",
+  "private": true,
+  "description": "Passwork Bridge — zero-knowledge one-time sharing of passwords, secrets and files",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/passwork-europe/bridge.git"
+  },
+  "workspaces": [
+    "shared",
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "build": "npm run build -w server && npm run build -w web",
+    "build:apple": "npm run build -w web && node apps/apple/sync-web.mjs",
+    "test": "npm test -w server && npm test -w web",
+    "lint": "npm run lint -w server && npm run lint -w web",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
+    "check": "npm run lint && npm run typecheck && node scripts/check-copyright-year.mjs && node scripts/check-source-characters.mjs && node scripts/check-spdx.mjs && node scripts/gen-map.mjs --check && npm test",
+    "audit:prod": "npm audit --omit=dev --audit-level=high",
+    "sbom": "npm sbom --omit=dev --sbom-format cyclonedx",
+    "e2e": "npm run e2e -w web",
+    "start": "node server/dist/main.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "bugs": {
+    "url": "https://github.com/passwork-europe/bridge/issues"
+  },
+  "homepage": "https://passwork.pro/bridge/"
+}

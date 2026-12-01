@@ -1,0 +1,701 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Card */
+.card {
+  position: relative;
+  margin-top: 48px;
+  min-height: 479px;
+  padding: 44px 44px 48px;
+  background: var(--paper);
+  border: 2px solid var(--line-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-window);
+}
+
+.fieldError { margin-top: 10px; color: var(--red-text); font-size: 14px; }
+
+.shareFoot { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line-soft); }
+
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+.another { display: inline-flex; align-items: center; gap: 8px; margin: -5px -13px; padding: 5px 13px; border-radius: 999px; font-size: 14px; line-height: 20px; color: var(--blue-text); white-space: nowrap; text-decoration: none; transition: background-color 0.2s ease, box-shadow 0.2s ease; }
+
+.another svg { flex: none; color: var(--blue); }
+
+/* on hover a soft pill comes up around it and the mark draws itself in */
+.another:hover, .another:focus-visible { background: color-mix(in srgb, var(--tint) 60%, var(--paper)); }
+
+.another:focus-visible { outline: none; box-shadow: var(--focus); }
+
+.metaActions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.notice { margin-top: 18px; padding: 12px 16px; border-radius: 8px; background: var(--tint); color: var(--blue-deep); font-size: 15px; }
+
+.noticeWarn { background: var(--danger-soft); color: var(--red-text); }
+
+/* While connected the green ring breathes softly out from the dot, like the nearby dot on the first screen */
+
+/* Error / status page */
+.statusCard { text-align: center; padding-top: 48px; padding-bottom: 44px; }
+
+.statusCard h2 { font-size: 24px; line-height: 30px; font-weight: 700; }
+
+.statusCard p { margin: 10px auto 0; max-width: 520px; font-size: 15px; line-height: 22px; color: var(--ink-2); }
+
+.statusActions { display: flex; justify-content: center; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+
+.statusActions .another { margin-top: 0; }
+
+/* "Page not found" stands a little lower on the page than a tool's card, at every width (the two classes outweigh the narrow card's margin below) */
+.card.notFound { margin-top: 80px; }
+
+@media (max-width: 599px) {
+  .card { padding: 28px 24px 32px; margin-top: 36px; }
+}
+
+@media (max-width: 599px) {
+  .shareFoot { flex-direction: column; align-items: stretch; gap: 14px; }
+  .shareFoot .another { justify-content: center; }
+}
+
+/* ------------------------------------------------------------------ */
+/* The app window: a single card, no landing around it                 */
+.appCard { margin-top: 20px; min-height: 0; padding: 0; }
+
+/*
+ * The app window spans the page column — the same edges as the header and the
+ * footer — so the page reads as one piece, not a dialog floating on it. The
+ * step guide is a panel down the left, as in the native app; the tool takes the rest. In the document the tool
+ * still comes first, so the keyboard and a screen reader reach it before the guide.
+ *
+ * The guide takes the width the tool's pane leaves of the card (docs/specs/app-frame.md, FRAME-PANE-06): the pane keeps 462 pt,
+ * the guide has the rest, never under 254 pt and never over 340 pt. The website's card has room for both from 768 px of window (a
+ * tablet standing); in a narrower window the guide lies under the tool (the rules for 600 to 767 px, below).
+ */
+.appSplit { display: grid; grid-template-columns: clamp(254px, 100% - 462px, 340px) minmax(0, 1fr); }
+
+.appSingle { display: block; }
+
+/* --pane-x is this pane's side padding, which the chat's list reads to run its dividers to the card's edges */
+.appMain { --pane-x: 32px; min-width: 0; padding: 28px 32px 30px; }
+
+/* A chat fills the window's height beside its panel, so the composer sits at the bottom, not in mid-air */
+@media (min-width: 600px) {
+  .appSplit[data-mode='chat'] > .appMain { display: flex; flex-direction: column; }
+  .appSplit[data-mode='chat'] > .appMain > div { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+}
+
+/* The iPhone app, and the iPad app in a window as narrow as a phone: the chat fills the screen from the head to the bottom
+   edge, so the composer is pinned there with the home indicator's room under it; with the keyboard open
+   (html[data-keyboard], lib/appViewport.ts) the screen is shorter and the composer rests right on the keyboard */
+@media (max-width: 599px) {
+  :global(html:is([data-app='ios'], [data-app='ipados'])) .appSplit[data-mode='chat'] { grid-template-rows: minmax(0, 1fr); }
+  :global(html:is([data-app='ios'], [data-app='ipados'])) .appSplit[data-mode='chat'] > .appMain { display: flex; flex-direction: column; min-height: 0; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  :global(html:is([data-app='ios'], [data-app='ipados'])[data-keyboard]) .appSplit[data-mode='chat'] > .appMain { padding-bottom: 8px; }
+  :global(html:is([data-app='ios'], [data-app='ipados'])) .appSplit[data-mode='chat'] > .appMain > div { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+}
+
+/* A progress or result state sits in the middle of the pane, level with the guide beside it */
+
+.guide {
+  /* The guide is a panel of its own colour (--guide-*, global.css): the tiles' light surface in light, the Passwork sidebar grey in dark */
+  --ink: var(--guide-ink);
+  --ink-2: var(--guide-ink-2);
+  --ink-3: var(--guide-ink-3);
+  --hint-opacity: 1;
+  --paper: var(--guide-paper);
+  --paper-2: var(--guide-paper-2);
+  --line: var(--guide-line);
+  --line-soft: var(--guide-line-soft);
+  --tint: var(--guide-tint);
+  --tint-2: var(--guide-tint-2);
+  --blue-text: var(--guide-blue-text);
+  --green-text: var(--guide-green-text);
+  order: -1;
+  padding: 28px 28px 26px;
+  /* the corners on the side it starts from, so the outer corners of the card are followed on the right in a right-to-left language */
+  border-start-start-radius: calc(var(--card-radius, var(--radius-card)) - 2px);
+  border-end-start-radius: calc(var(--card-radius, var(--radius-card)) - 2px);
+  background: var(--guide-bg);
+  /* the hairline on the edge it shares with the tool: right beside it, top under it on tablets and phones */
+  box-shadow: inset calc(var(--dir-sign) * -1px) 0 0 var(--guide-edge);
+  color: var(--ink);
+  color-scheme: var(--guide-scheme);
+}
+
+.guideTitle { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+
+.guideStep { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; padding-bottom: 18px; }
+
+.guideStep:not(:last-child)::before { content: ''; position: absolute; inset-inline-start: 13px; top: 30px; bottom: 2px; width: 2px; border-radius: 1px; background: var(--line-soft); transition: background-color 0.3s ease; }
+
+.guideStep[data-state='done']:not(:last-child)::before { background: var(--green); }
+
+.guideMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink-3);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.guideStep[data-state='current'] .guideMark { border-color: var(--blue); color: var(--blue-text); }
+
+/* The current step sends out one blue ring at a time, drawn above the connector line: it widens about 9 px (clear
+   of the step's name), and as it widens its line thins from 2 px to 1 px and fades; a short pause, then the next (every 1.7 s) */
+.guideMark { position: relative; z-index: 1; }
+
+.guideStep[data-state='current'] .guideMark::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border: 1.5px solid var(--blue);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: markRing 1.7s cubic-bezier(0.25, 0.6, 0.35, 1) infinite;
+}
+
+@keyframes markRing {
+  0% { inset: -1.5px; border-width: 2px; opacity: 0.6; }
+  75%, 100% { inset: -10.5px; border-width: 1px; opacity: 0; }
+}
+
+.guideStep[data-state='done'] .guideMark { border-color: var(--green); background: var(--green); color: #fff; animation: markPop 0.35s cubic-bezier(0.32, 0.72, 0, 1); }
+
+@keyframes markPop { from { transform: scale(0.6); } to { transform: none; } }
+
+/* The step name stands out bold and bright; the hint under it steps back, fainter */
+.guideStepTitle { font-size: 15px; line-height: 20px; font-weight: 700; color: var(--ink); }
+
+/* Steps still ahead in a flow: the name a shade quieter */
+.guideStep[data-state='todo'] .guideStepTitle { color: var(--ink-2); }
+
+.guide[data-progress='none'] .guideStep .guideStepTitle { color: var(--ink); }
+
+/* Under the steps of the first screen: the way into “How Bridge works” — a quiet outlined card on the guide's panel
+   (white on the light surface, faint white on the dark grey), its bottom level with the “Visible nearby …” line under the plate */
+.guideWithFooter { display: flex; flex-direction: column; padding-bottom: 31px; }
+
+@media (max-width: 599px) {
+  .guideWithFooter { padding-bottom: 26px; }
+}
+
+/* Chat details: what the guide gives way to once a chat is under way */
+.details { animation: detailsIn 0.45s cubic-bezier(0.32, 0.72, 0, 1) both; }
+
+@keyframes detailsIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* The title folds the details on narrow screens (a button with a chevron); a wide window shows them always, the title
+   a plain label there */
+.detailsToggle { display: block; padding: 0; border: 0; background: transparent; font: inherit; text-align: start; pointer-events: none; }
+
+.detailsChevron { display: none; }
+
+@media (max-width: 599px) {
+  .detailsChevron { display: block; }
+  .detailsToggle { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: calc(100% + 16px); min-height: 44px; margin: -12px -8px; padding: 0 8px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-3); font: inherit; text-align: start; cursor: pointer; }
+  .detailsToggle:hover { color: var(--ink); }
+  .detailsToggle:hover .guideTitle { color: var(--ink); }
+  .detailsToggle:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.45); }
+  .detailsChevron { flex: none; transition: transform 0.2s ease; }
+  .details[data-open='true'] .detailsChevron { transform: rotate(180deg); }
+  .details[data-open='false'] > :not(.detailsToggle) { display: none; }
+  .details[data-open='true'] .detailsToggle { margin-bottom: 0; }
+}
+/* the website's window of 600 to 767 px, where the details lie under the chat as on a phone (the rules for these widths are with the
+   guide's, below): the same fold */
+@media (min-width: 600px) and (max-width: 767px) {
+  :global(html:not([data-app])) .detailsChevron { display: block; flex: none; transition: transform 0.2s ease; }
+  :global(html:not([data-app])) .detailsToggle { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: calc(100% + 16px); min-height: 44px; margin: -12px -8px; padding: 0 8px; border-radius: 10px; color: var(--ink-3); cursor: pointer; }
+  :global(html:not([data-app])) .detailsToggle:hover, :global(html:not([data-app])) .detailsToggle:hover .guideTitle { color: var(--ink); }
+  :global(html:not([data-app])) .detailsToggle:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.45); }
+  :global(html:not([data-app])) .details[data-open='true'] .detailsChevron { transform: rotate(180deg); }
+  :global(html:not([data-app])) .details[data-open='false'] > :not(.detailsToggle) { display: none; }
+  :global(html:not([data-app])) .details[data-open='true'] .detailsToggle { margin-bottom: 0; }
+}
+
+/* Skeletons: the outline of what is about to appear, shimmering softly */
+.skeleton { display: block; border-radius: 6px; background: linear-gradient(90deg, var(--paper-2) 0%, var(--line-soft) 50%, var(--paper-2) 100%); background-size: 200% 100%; animation: shimmer 1.4s ease-in-out infinite; }
+
+.guide .skeleton { background-image: linear-gradient(90deg, var(--line-soft) 0%, var(--paper) 50%, var(--line-soft) 100%); }
+
+.skeletonLabel { width: 42%; height: 12px; margin-top: 2px; }
+
+.skeletonDot { width: 28px; height: 28px; border-radius: 50%; }
+
+.skeletonLines { display: flex; flex-direction: column; gap: 8px; padding-top: 5px; }
+
+.skeletonLine { height: 12px; }
+
+.skeletonLineSoft { height: 10px; opacity: 0.7; }
+
+.skeletonIcon { width: 40px; height: 40px; border-radius: 11px; }
+
+.skeletonTitle { width: 44%; height: 20px; margin-top: 2px; }
+
+.skeletonBlock { height: 150px; border-radius: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .guideStep[data-state='done'] .guideMark { animation: none; }
+  .guideStep[data-state='current'] .guideMark::before { display: none; }
+}
+
+.appSingle.statusCard { padding: 48px 32px 44px; }
+
+/*
+ * Moving between steps inside the card: the card itself stays put (its
+ * frame glides to the new height in one move, see useGlidingFrame in AppCard); only the content changes — a short
+ * fade with a small horizontal shift, forward to the right, back to the left,
+ * the way a navigation stack moves on iOS.
+ */
+.stepForward { animation: stepForward 0.32s cubic-bezier(0.32, 0.72, 0, 1) backwards; }
+
+.stepBack { animation: stepBack 0.32s cubic-bezier(0.32, 0.72, 0, 1) backwards; }
+
+@keyframes stepForward { from { opacity: 0.3; transform: translateX(calc(var(--dir-sign) * 10px)); } to { opacity: 1; transform: none; } }
+
+@keyframes stepBack { from { opacity: 0.3; transform: translateX(calc(var(--dir-sign) * -10px)); } to { opacity: 1; transform: none; } }
+
+/* Another screen in the same window (a new page): the frame stays, the content fades in softly */
+.fresh > .appMain, .fresh > aside > * { animation: freshIn 0.24s ease-out backwards; }
+
+@keyframes freshIn { from { opacity: 0.35; } to { opacity: 1; } }
+
+/* The app on a phone: a screen that opens pushes in from the trailing edge over the one before, a screen left behind is
+   uncovered, with the iOS curve (a navigation stack). Elsewhere the fade above is all there is. */
+@media (max-width: 599px) {
+  :global(html[data-app='ios']) .freshPush > .appMain { animation: pushIn 0.38s cubic-bezier(0.32, 0.72, 0, 1) backwards; }
+  :global(html[data-app='ios']) .freshPop > .appMain { animation: popIn 0.38s cubic-bezier(0.32, 0.72, 0, 1) backwards; }
+  /* the same screen changing its step (the first screen into a tool and back) moves the same way */
+  :global(html[data-app='ios']) .stepForward { animation: pushIn 0.38s cubic-bezier(0.32, 0.72, 0, 1) backwards; }
+  :global(html[data-app='ios']) .stepBack { animation: popIn 0.38s cubic-bezier(0.32, 0.72, 0, 1) backwards; }
+}
+
+@keyframes pushIn { from { transform: translateX(calc(var(--dir-sign) * 100%)); box-shadow: calc(var(--dir-sign) * -12px) 0 24px rgba(0, 0, 0, 0.18); } to { transform: none; box-shadow: calc(var(--dir-sign) * -12px) 0 24px rgba(0, 0, 0, 0); } }
+
+@keyframes popIn { from { transform: translateX(calc(var(--dir-sign) * -30%)); opacity: 0.6; } to { transform: none; opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) { .freshPush > .appMain, .freshPop > .appMain, .stepForward, .stepBack { animation: none !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .stepForward, .stepBack, .fresh > .appMain, .fresh > aside > * { animation: none; }
+  .details { animation: none; }
+  .skeleton { animation: none; }
+}
+
+/* A card appearing (page load, another screen of the bridge): a calm rise and fade, no scaling or clipping */
+.unfold { animation: unfold 0.42s cubic-bezier(0.32, 0.72, 0, 1) backwards; }
+
+@keyframes unfold {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unfold { animation: none; }
+}
+
+/* First screen: three tiles; in a narrow column (the app's window made small) the rows of the phone instead, so the
+   cards never squeeze their text into five lines */
+.tiles { padding: 6px 0 0; container-type: inline-size; }
+
+.tileGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; border-radius: 14px; transition: box-shadow 0.15s ease; }
+
+.tileGridDrop { box-shadow: 0 0 0 3px var(--blue); }
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 148px;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--paper-2);
+  color: var(--ink);
+  text-align: start;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tile:hover { border-color: var(--blue); background: var(--tint); transform: translateY(-1px); box-shadow: var(--shadow-card); }
+
+.tile:focus-visible { border-color: var(--blue); }
+
+.tile:disabled { opacity: 0.5; transform: none; box-shadow: none; }
+
+.tileIcon { --icon-size: 44px; --icon-radius: 12px; }
+
+.tileChevron { display: none; }
+
+/* a line break only phones need (the secret panel's title breaks after its comma) */
+.phoneBreak { display: none; }
+
+/* the arrow in a wide tile's corner: level with the top of the icon, as far from the right edge as from the top; it
+   turns blue and leans on under the pointer */
+.tileArrow, .receiveArrow { flex: none; color: var(--ink-3); transition: transform 0.2s ease, color 0.2s ease; }
+
+.tileArrow { position: absolute; top: 18px; inset-inline-end: 18px; }
+
+.receiveArrow { margin-inline-start: auto; }
+
+.tile:hover .tileArrow, .receivePlate:hover .receiveArrow { color: var(--blue-text); transform: translate(2px, -2px); }
+
+@container (max-width: 640px) {
+  .tileGrid { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2); overflow: hidden; }
+  .tile { flex-direction: row; align-items: center; gap: 14px; min-height: 64px; padding: 12px 16px; border: 0; border-radius: 0; background: transparent; transform: none; box-shadow: none; }
+  .tile + .tile { border-top: 1px solid var(--line-soft); }
+  .tile:hover { transform: none; box-shadow: none; background: var(--tint); }
+  .tileIcon { --icon-size: 40px; --icon-radius: 11px; }
+  .tile { align-items: flex-start; }
+  .tileIcon { margin-top: 1px; }
+  /* the same arrow as on “Receive on this device” under them, in the middle of the row (phones: chevrons, below) */
+  .tileArrow { position: static; align-self: center; }
+}
+
+/* Dark theme, the choices as rows: a quiet neutral lift under the pointer and a white arrow, no blue wash */
+@container (max-width: 640px) {
+  :global(html[data-theme='dark']) .tile:hover,
+  :global(html[data-theme='auto'][data-system='dark']) .tile:hover { background: rgba(255, 255, 255, 0.045); }
+  :global(html[data-theme='dark']) .tile:hover .tileArrow,
+  :global(html[data-theme='auto'][data-system='dark']) .tile:hover .tileArrow { color: var(--ink); }
+}
+
+.receivePlate {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* no fill, only an outline: it stands apart from the grey tiles above without looking like a near miss of them; under the pointer it rises a pixel, as the tiles do */
+.receivePlate:hover { border-color: var(--blue); transform: translateY(-1px); box-shadow: var(--shadow-card); }
+
+.receivePlate:disabled { opacity: 0.5; cursor: default; transform: none; box-shadow: none; }
+
+.receiveIcon { --icon-size: 44px; --icon-radius: 12px; }
+
+/* Like the tiles: no chevron on wide screens, where the plates are cards; on phones, where they are rows, both have one */
+.receiveChevron { display: none; flex: none; margin-inline-start: auto; color: var(--ink-3); }
+
+/* the code as a second row of the group: only in the phone app (below); elsewhere the link under the plate */
+.receiveGroup { display: contents; }
+
+/* Under the plate: how this device is found nearby, then the two quiet links, the way to type a code and what this device shared.
+   Where the three fit they stand on one line, the links at its end; where they do not, the links have the next line, "Have a code?" at
+   its start and "Shared" at its end (docs/specs/shared.md, SHARED-LINE-03). The name's line takes all the room a shared line has to
+   spare (Home.module.css), so the links stand together there and apart only on a line of their own. */
+.receiveFoot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; margin-top: 14px; padding: 0 4px; }
+
+.footLinks { flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; min-width: 0; }
+/* the compact pane beside the guide is as wide as a phone's screen (Home.module.css, FRAME-PANE-07): 12 pt between the two at the least */
+:global(html[data-pane='compact']) .footLinks { column-gap: 12px; }
+
+/* In a wide window, site and app alike, the row under the plate sits at the bottom, its foot level with the foot of
+   “Why it's safe” in the guide: the same space under both (.guideWithFooter), whichever column sets the height */
+@media (min-width: 600px) {
+  .appSplit > .appMain:has(.tiles) { display: flex; flex-direction: column; padding-bottom: 31px; }
+  .appSplit > .appMain:has(.tiles) > div { display: flex; flex: 1; flex-direction: column; }
+  .appSplit .tiles { display: flex; flex: 1; flex-direction: column; }
+  .appSplit .tiles .receivePlate { margin-bottom: 14px; }
+  .appSplit .tiles .receiveFoot { margin-top: auto; }
+}
+
+.codeLink { flex: none; display: inline-flex; align-items: center; gap: 5px; font-size: 14px; line-height: 20px; color: var(--ink-3); text-decoration: none; white-space: nowrap; }
+
+.codeLinkStrong { font-weight: 700; color: var(--blue-text); }
+
+.codeLink svg { color: var(--blue-text); transition: transform 0.15s ease; }
+
+.codeLink:hover .codeLinkStrong { text-decoration: underline; text-underline-offset: 3px; }
+
+.codeLink:hover svg { transform: translateX(2px); }
+
+/* A chosen panel */
+.panelHead { display: flex; align-items: center; gap: 10px; }
+
+/* a title on two lines keeps the back button level with its first line */
+.panelHead:has(.phoneBreak) { align-items: flex-start; }
+
+.panelHead:has(.phoneBreak) .panelTitle { padding-top: 4px; }
+
+.backBtn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--paper); color: var(--ink-2); }
+
+.backBtn:hover { color: var(--ink); background: var(--tint); }
+
+/* a title that takes two lines in a narrow pane splits them evenly, with no last word alone */
+.panelTitle { font-size: 22px; line-height: 28px; font-weight: 700; text-wrap: balance; }
+
+/* Phones: the button across the width, the pill across the width under it */
+
+.secretFoot { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line-soft); }
+
+@media (max-width: 599px) {
+  /* Phone: the card is the screen; the tiles become an inset grouped list, like Settings on iOS */
+  .appCard { --card-radius: 18px; margin-top: 4px; border-width: 1px; border-color: var(--line-card); border-radius: var(--card-radius); box-shadow: var(--shadow-card); }
+  .appMain { --pane-x: 14px; padding: 16px 14px; }
+  .guide { padding: 18px 16px 20px; }
+  .appSingle.statusCard { padding: 36px 20px 32px; }
+  .tileGrid { display: flex; flex-direction: column; gap: 0; margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2); overflow: hidden; }
+  .tile { flex-direction: row; align-items: flex-start; gap: 12px; min-height: 58px; padding: 11px 12px; border: 0; border-radius: 0; background: transparent; transform: none; box-shadow: none; }
+  .tile + .tile { border-top: 1px solid var(--line-soft); }
+  .tile:hover { transform: none; box-shadow: none; background: var(--tint); }
+  .tile:active { background: var(--tint); }
+  .tileIcon { --icon-size: 36px; --icon-radius: 10px; margin-top: 1px; }
+  .tileChevron { display: block; flex: none; align-self: flex-start; margin-top: 2px; color: var(--ink-3); }
+  .receiveChevron { display: block; }
+  .tileArrow, .receiveArrow { display: none; }
+  .receivePlate { align-items: flex-start; gap: 12px; min-height: 58px; padding: 10px 12px; border-radius: 14px; }
+  .receivePlate .receiveIcon { margin-top: 1px; }
+  .receivePlate .receiveChevron { align-self: flex-start; margin-top: 2px; }
+  .receivePlate:hover { transform: none; }
+  .receiveIcon { --icon-size: 36px; --icon-radius: 10px; }
+  .receiveFoot { flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 12px; font-size: 13px; }
+  .panelHead { gap: 12px; }
+  .panelTitle { font-size: 20px; line-height: 26px; }
+  .secretFoot { flex-direction: column; align-items: flex-start; }
+  .secretFootOwner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px 12px; }
+  .secretFootOwner > :first-child { grid-column: 1 / -1; }
+  .secretFootOwner .metaActions { display: contents; }
+  .secretFootOwner .metaActions > :first-child:not(.ownerDelete) { grid-column: 1 / -1; grid-row: 2; display: block; width: 100%; }
+  .secretFootOwner .shareMain { width: 100%; min-height: 46px; border: 0; background: var(--btn); color: var(--btn-ink); font-size: 17px; box-shadow: var(--shadow-btn); }
+  .secretFootOwner .shareMain:hover { background: var(--btn-hover); color: var(--btn-ink); }
+  .secretFootOwner .another { grid-column: 1; grid-row: 3; justify-self: start; }
+  .secretFootOwner .ownerDelete { grid-column: 2; grid-row: 3; justify-self: end; min-height: 0; margin: -5px -13px; padding: 5px 13px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; font-size: 14px; line-height: 20px; }
+  .secretFootOwner .ownerDelete:hover { background: var(--danger-soft, #fef2f2); }
+}
+
+/* Tablets and phones: the guide goes under the tool (declared last so it wins over the base rules above) */
+@media (max-width: 599px) {
+  .appSplit { grid-template-columns: minmax(0, 1fr); }
+  .guide { order: 0; border-inline-start: 0; border-radius: 0 0 calc(var(--card-radius, var(--radius-card)) - 2px) calc(var(--card-radius, var(--radius-card)) - 2px); box-shadow: inset 0 1px 0 var(--guide-edge); }
+}
+
+/* The website in a window of 600 to 767 px (docs/specs/app-frame.md, FRAME-PANE-06): its card has no room for the pane's 462 pt and a
+   guide of 254 pt. Beside the tool the guide was 196 to 253 pt wide there, a step's name on two lines and its hint on three and four,
+   and up to 709 px the pane had less than its 462 pt. So the guide lies under the tool there too, and the tool has the card's whole
+   width in its wide layout (a phone's begins under 600 px). The apps have their own rules for these widths (below, and
+   Layout.module.css): the frame's guide stands beside the tool or steps out, the Mac's window has a compact pane. */
+@media (min-width: 600px) and (max-width: 767px) {
+  :global(html:not([data-app])) .appSplit { grid-template-columns: minmax(0, 1fr); }
+  :global(html:not([data-app])) .guide { order: 0; border-radius: 0 0 calc(var(--card-radius, var(--radius-card)) - 2px) calc(var(--card-radius, var(--radius-card)) - 2px); box-shadow: inset 0 1px 0 var(--guide-edge); }
+  :global(html:not([data-app])) .guideWithFooter { padding-bottom: 26px; }
+}
+
+/*
+ * The native app (lib/app.ts): the app card is the window itself — no frame, no corners, no shadow, filling the
+ * height. Wide windows: the guide is the sidebar down the left, full height, with room at its foot for the
+ * Settings row; on the Mac the window's buttons sit over its top. Phones: the first screen's title is the app's
+ * large title (Layout), the content runs closer to the edges and the guide folds to its “Why it's safe” card.
+ */
+:global(html[data-app]) .appCard { flex: 1; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+
+:global(html[data-app]) .guide { border-radius: 0; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+
+:global(html[data-app]) .appSingle { display: flex; flex-direction: column; justify-content: center; }
+
+@media (min-width: 600px) {
+  :global(html[data-app]) .appSplit { grid-template-columns: var(--app-sidebar, 300px) minmax(0, 1fr); }
+  /* at the window's least height the card's foot meets the foot of “Receive on this device” and Settings sits
+     level with “Visible nearby …” and “Have a code?” (Layout.module.css): one line across the window's foot */
+  :global(html[data-app]) .guide { padding-bottom: calc(var(--app-foot) + var(--app-foot-row) + var(--app-foot-gap, 15px)); }
+  :global(html[data-app]) .appMain { --pane-x: 36px; padding: 30px 36px var(--app-foot); }
+  /* the first screen: the row under “Receive” (“Visible nearby …”, “Have a code?”) stands on the Settings line, the same
+     distance from the window's foot (--app-foot) and the same row height (--app-foot-row), so their centres meet */
+  :global(html[data-app]) .appMain:has(.tiles) { padding-bottom: var(--app-foot); }
+  :global(html[data-app]) .appMain:has(.tiles) .receiveFoot { min-height: var(--app-foot-row); align-items: center; }
+  /* the sidebar's title level with the tool's, both clear of the window's buttons; the steps a little closer than on
+     the site, so the window's least height is the tool's own */
+  :global(html[data-app='macos']) .guide { padding-top: 46px; }
+  :global(html[data-app]) .guideStep { padding-bottom: 14px; }
+  :global(html[data-app='macos']) .appMain { padding-top: 46px; }
+}
+
+@media (max-width: 599px) {
+  :global(html[data-app]) .guide { box-shadow: inset 0 1px 0 var(--guide-edge); }
+  /* the first screen fills the screen: “Why it's safe” (and the Settings row under it, Layout) at its foot */
+  :global(html[data-app]) .appCard:has(.guideOptional) { display: flex; flex-direction: column; }
+  :global(html[data-app]) .guideOptional { margin-top: auto; }
+}
+
+@media (max-width: 599px) {
+  /* Phones, the app and the site alike, sized as iOS sizes its own: 17 pt for what you read and tap, 15 pt under it,
+     13 pt for a section's name; rows at least 44 pt tall. The app's screen shows the tool alone, so what fits is never
+     scrolled: the progress guide stays on the site and in wide windows. */
+  :global(html[data-app]) .appCard { --card-radius: 0; }
+  :global(html[data-app]) .appMain { --pane-x: 16px; padding: 24px 16px 20px; }
+  :global(html[data-app]) .guide:not(.guideOptional) { display: none; }
+  .panelTitle { font-size: 22px; line-height: 28px; }
+  .tile,
+  .receivePlate { gap: 14px; min-height: 64px; padding: 14px; }
+  /* the icon level with the top of the words, the chevron centred on the title's line */
+  .tile { align-items: flex-start; }
+  .tile .tileIcon { margin-top: 1px; }
+  .tile .tileChevron { align-self: flex-start; margin-top: 2px; }
+  .tileIcon,
+  .receiveIcon { --icon-size: 40px; --icon-radius: 11px; }
+  /* the other way round: “Receive” as one more row, the code as the quiet link under it; this device's nearby name
+     moves to the top of the screen, above the title, where it reads as the device's own status */
+  .receiveGroup .receivePlate { margin-top: 10px; align-items: flex-start; }
+  .receiveGroup .receiveIcon { margin-top: 1px; }
+  .receiveGroup .receiveChevron { align-self: flex-start; margin-top: 2px; }
+  .tiles { display: flex; flex-direction: column; }
+  .receiveFoot { display: contents; }
+  /* the two links on one line under the plate, each a finger tall: "Have a code?" at its start, "Shared" at its end, 12 pt apart at the
+     least. Where a language's words are too long for the line, "Shared" has the next one, under "Have a code?". The two fingers'
+     heights share 16 pt there: each link's margins take 8 pt off its row above and below (SharedList.module.css for "Shared"), and the
+     pair's padding gives them back at its top and foot. So the pair is 44 pt tall on one line and 72 pt on two (SHARED-LINE-03) */
+  .footLinks { flex: none; gap: 0 12px; margin-top: 2px; padding: 8px 4px; }
+  .footLinks .codeLink { min-height: 44px; margin-block: -8px; font-size: 15px; }
+  /* the app's first screen as iOS lays out its own: white groups on the grey of the screen; “Why it's safe” sits in
+     the Settings row at the foot (AppSettings) */
+  /* the card of the site's first screen — the title, the notice and the rows on one plate with rounded corners over the dots */
+  :global(html[data-app]:not([data-frame])) .appCard:has(.guideOptional) { --card-radius: 18px; flex: 0 0 auto; margin: 8px 16px 16px; border: 1px solid var(--line-card); border-radius: var(--card-radius); box-shadow: var(--shadow-card); }
+  :global(html[data-app]) .guideOptional { display: none; }
+  :global(html[data-app]) .appCard:has(.guideOptional) .tileGrid { margin-top: 20px; background: var(--paper); }
+  /* the site's first screen: the same rows in one white card, “How Bridge works” folded at its foot as the steps
+     are on the other screens */
+  :global(html:not([data-app])) .appCard:has(.guideOptional) .tileGrid { margin-top: 20px; background: var(--paper); }
+  :global(html:not([data-app])) .guideOptional > .guideTitle { display: none; }
+  :global(html:not([data-app])) .guideOptional[data-open='false'] > :not(.guideToggle) { display: none; }
+  :global(html:not([data-app])) .guideOptional .guideToggle { display: flex; }
+  :global(html:not([data-app])) .guideOptional .guideNow { font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .phoneBreak { display: inline; }
+}
+
+/* The first screen in a frame too short for it (hooks/useFrameFit.ts marks the screen; docs/specs/app-frame.md, FRAME-FIT-01). With its
+   label gone (Home.module.css) the second group stands 14 pt under the first; at the last step the three plates keep 4 pt less above
+   and below their words. Declared after the layouts above, whose plates these are */
+[data-tight='2'] .receivePlate, [data-tight='3'] .receivePlate { margin-top: 14px; }
+[data-tight='3'] .tile { padding-block: 8px; }
+[data-tight='3'] .receivePlate { padding-block: 12px; }
+@media (max-width: 599px) {
+  [data-tight='3'] .tile, [data-tight='3'] .receivePlate { padding-block: 10px; }
+}
+
+/* Where the guide lies under the tool (a phone's layout, and the website's window of 600 to 767 px) the steps of a tool fold to one row
+   as tall as a chat's folded details: the current step's name, a small dot for each step (green done, blue now, grey ahead) and the
+   chevron, which opens the full list. Beside the tool the list is always shown, and the row is not drawn. The row's own look stands
+   here, outside the two layouts' rules, which only say where it shows. */
+.guideToggle { display: none; align-items: center; gap: 12px; width: calc(100% + 16px); min-height: 44px; margin: -12px -8px; padding: 0 8px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-3); font: inherit; text-align: start; cursor: pointer; }
+.guide[data-open='true'] .guideToggle { margin-bottom: 4px; }
+.guideToggle:hover .guideNow { color: var(--ink); }
+.guideToggle:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.45); }
+.guideNow { flex: 1; min-width: 0; overflow: hidden; font-size: 15px; line-height: 20px; font-weight: 700; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; }
+.guide[data-open='true'] .guideNow { font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.guideMini { flex: none; display: flex; align-items: center; gap: 5px; }
+.guideMini > i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background-color 0.3s ease; }
+.guideMini > i[data-state='done'] { background: var(--green); }
+/* the current step's dot pulses: something is under way */
+.guideMini > i[data-state='current'] { background: var(--blue); animation: stepPulse 1.8s ease-out infinite; }
+.guide[data-open='true'] .guideMini { display: none; }
+.guideChevron { order: 2; flex: none; transition: transform 0.2s ease; }
+.guide[data-open='true'] .guideChevron { transform: rotate(180deg); }
+
+@media (max-width: 599px) {
+  .guide[data-flow]:not(.guideOptional) > .guideTitle { display: none; }
+  .guideOptional .guideToggle { display: none; }
+  .guide[data-flow][data-open='false']:not(.guideOptional) > :not(.guideToggle) { display: none; }
+  .guideToggle { display: flex; }
+}
+/* the website's window of 600 to 767 px: a tool's steps fold as on a phone; the first screen's "How Bridge works" stays open there */
+@media (min-width: 600px) and (max-width: 767px) {
+  :global(html:not([data-app])) .guide[data-flow]:not(.guideOptional) > .guideTitle { display: none; }
+  :global(html:not([data-app])) .guide[data-flow][data-open='false']:not(.guideOptional) > :not(.guideToggle) { display: none; }
+  :global(html:not([data-app])) .guide[data-flow]:not(.guideOptional) > .guideToggle { display: flex; }
+}
+
+@keyframes stepPulse {
+  0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5); }
+  70% { box-shadow: 0 0 0 6px rgba(59, 130, 246, 0); }
+  100% { box-shadow: 0 0 0 6px rgba(59, 130, 246, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guideMini > i[data-state='current'] { animation: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18); }
+}
+
+/* Apple HIG: a touch target is at least 44 pt. The drawn button stays 36; its touch area grows past it, in the app only */
+:global(html[data-app]) .backBtn { position: relative; }
+:global(html[data-app]) .backBtn::after { content: ''; position: absolute; inset: -5px; }
+
+/*
+ * The framed app (iPhone and iPad in a wide window, iPhone Duo at any width; lib/appFrame.ts, Layout.module.css): the
+ * card is the frame, drawn as on the site — the card's line, corners and shadow — on the dotted page. It takes all the
+ * room the shell leaves and keeps that size on every screen; a pane whose content is taller scrolls on its own.
+ */
+:global(html[data-frame]) .appCard { --card-radius: var(--radius-card); flex: 1 1 0; min-height: 0; margin: 0; border: 2px solid var(--line-card); border-radius: var(--card-radius); box-shadow: var(--shadow-window); overflow: hidden; }
+:global(html[data-frame]) .appSplit { grid-template-rows: minmax(0, 1fr); }
+:global(html[data-frame]) .appCard > .appMain, :global(html[data-frame]) .appCard > .guide { min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+/* a card of one pane (a notice, an error) keeps it in the middle, and lets it scroll when the frame is shorter */
+/* "Page not found" has no tool card of its own: its card is the frame there, the words in the middle */
+:global(html[data-frame]) .card.notFound { display: flex; flex: 1 1 0; flex-direction: column; justify-content: center; min-height: 0; margin: 0; overflow-x: hidden; overflow-y: auto; }
+:global(html[data-frame]) .appSingle { justify-content: flex-start; }
+:global(html[data-frame]) .appSingle > .appMain { margin-block: auto; }
+/* a short window (the outer display of iPhone Duo on its side, a phone on its side): the tool alone, as on a phone;
+   the guide would take a third of the width and would not fit itself */
+@media (min-width: 600px) and (max-height: 520px) {
+  :global(html[data-frame]) .appSplit { grid-template-columns: minmax(0, 1fr); }
+  :global(html[data-frame]) .appCard > .guide { display: none; }
+  /* less air above and below, so the first screen fits the frame of the outer display (426 pt) without scrolling */
+  :global(html[data-frame]) .appCard > .appMain { padding-block: 20px; }
+  /* and the foot keeps to one line there with something shared: 12 pt between its three, not 20, which leaves the widest name the
+     server gives 11.7 pt to spare where the letters keep their own widths (docs/specs/app-frame.md, section 10) */
+  :global(html[data-frame]) .receiveFoot, :global(html[data-frame]) .footLinks { column-gap: 12px; }
+}
+/* The guide stands in a frame only where it has 240 pt beside the tool's pane (FRAME-PANE-02): narrower, its steps break into three and
+   four lines. Where the card cannot give both, the tool has it alone. Beside the system's strip the card is the window less 108 pt, and
+   the pane keeps the 438 pt of its wide layout: the tool is alone up to 785 pt of width. Beside the rail's gutter (a window wider than
+   tall) the card is the window less 100 pt: up to 777 pt. A standing window's card is the window less 36 pt, and the pane keeps the 369 pt
+   of its compact layout (FRAME-PANE-07): up to 644 pt. */
+@media (min-width: 600px) and (max-width: 785px) {
+  :global(html[data-bar]) .appSplit { grid-template-columns: minmax(0, 1fr); }
+  :global(html[data-bar]) .appCard > .guide { display: none; }
+}
+@media (min-width: 600px) and (max-width: 777px) and (orientation: landscape) {
+  :global(html[data-frame]:not([data-bar])) .appSplit { grid-template-columns: minmax(0, 1fr); }
+  :global(html[data-frame]:not([data-bar])) .appCard > .guide { display: none; }
+}
+@media (min-width: 600px) and (max-width: 644px) and (orientation: portrait) {
+  :global(html[data-frame]:not([data-bar])) .appSplit { grid-template-columns: minmax(0, 1fr); }
+  :global(html[data-frame]:not([data-bar])) .appCard > .guide { display: none; }
+}
+/* a chat in a narrow frame (the outer display of iPhone Duo standing): the frame already ends above the home indicator */
+@media (max-width: 599px) {
+  :global(html[data-frame]) .appSplit[data-mode='chat'] > .appMain { padding-bottom: 12px; }
+}
+@media (min-width: 600px) and (max-width: 819px) {
+  :global(html[data-app]) .appMain { --pane-x: 20px; padding-inline: 20px; }
+}
+
+/* the rail stands in for the sidebar's Settings row, so the guide's foot needs no room for it: the plate "Why it's safe" ends on the
+   line where "Visible nearby" ends */
+@media (min-width: 600px) {
+  :global(html[data-app='ios']) .guide, :global(html[data-app='ipados']) .guide { padding-bottom: var(--app-foot); }
+}
+
+/* An app's guide under its 300 pt (FRAME-PANE-06), in a frame and in the Mac's window alike: its own margins are 20 pt up to 264 pt of
+   width, and grow to the 28 pt of the full guide at 300 pt, so its words have the rest. A percentage of a grid item's padding is of its
+   column: the guide's own width. The Mac's Settings row keeps to the same line (Layout.module.css). */
+@media (min-width: 600px) {
+  :global(html[data-app]) .appCard > .guide { padding-inline: clamp(20px, 22.222% - 38.667px, 28px); }
+}

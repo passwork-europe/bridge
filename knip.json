@@ -1,0 +1,24 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "workspaces": {
+    "server": {
+      "entry": [
+        "test/**/*.ts"
+      ]
+    },
+    "web": {
+      "entry": [
+        "e2e/**/*.{ts,mjs}",
+        "test/**/*.{ts,tsx}",
+        "tools/og/render.mjs",
+        "public/embed.js",
+        "tools/apple-icon/render.mjs",
+        "tools/embed-previews.mjs",
+        "postcss.config.d.mts"
+      ]
+    }
+  },
+  "ignoreDependencies": [
+    "postcss"
+  ]
+}

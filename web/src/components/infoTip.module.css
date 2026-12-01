@@ -1,0 +1,58 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* A small grey round “i” and its hint above it — the hint in the colours of the step guide */
+.wrap { position: relative; display: inline-flex; vertical-align: middle; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--line-soft);
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+  cursor: help;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.button span { transform: translateY(0.5px); }
+.button:hover, .button[aria-expanded='true'] { background: var(--line); color: var(--ink-2); }
+.button:focus-visible { outline: none; box-shadow: var(--focus); }
+.tip {
+  position: absolute;
+  z-index: 50;
+  bottom: calc(100% + 10px);
+  inset-inline-start: 50%;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 32px));
+  padding: 10px 12px;
+  border: 1px solid var(--tip-line);
+  border-radius: 10px;
+  background: var(--tip-bg);
+  color: var(--tip-ink-2);
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 400;
+  text-align: start;
+  white-space: normal;
+  box-shadow: var(--tip-shadow);
+  /* the window's top for hooks/useTipPlacement.ts: the safe area's inset, which the engine resolves to a length here */
+  scroll-margin-top: var(--safe-top, 0px);
+  /* centred on its button in both directions; --tip-shift keeps the hint inside the window or card it opens in: a plain card, no pointer */
+  --tip-centre: -50%;
+  transform: translateX(calc(var(--tip-centre) + var(--tip-shift, 0px)));
+  animation: tipIn 0.12s ease-out;
+}
+:global([dir='rtl']) .tip { --tip-centre: 50%; }
+/* no room above its button (useTipPlacement): the hint opens under it */
+.tip[data-below] { top: calc(100% + 10px); bottom: auto; animation-name: tipInBelow; }
+.tip b { font-weight: 700; color: var(--tip-ink); }
+@keyframes tipIn { from { opacity: 0; margin-bottom: -3px; } to { opacity: 1; margin-bottom: 0; } }
+@keyframes tipInBelow { from { opacity: 0; margin-top: -3px; } to { opacity: 1; margin-top: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tip { animation: none; }
+}

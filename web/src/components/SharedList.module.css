@@ -1,0 +1,35 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* What this device shared (docs/specs/shared.md): a quiet list of rows, one height, the same tokens as the list of chats. */
+.heading { margin: 22px 4px 8px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.list { display: flex; flex-direction: column; border: 1px solid var(--line-soft); border-radius: 14px; background: var(--paper-2); overflow: hidden; }
+.row { display: flex; align-items: center; gap: 8px; min-height: 68px; padding-block: 10px; padding-inline: 14px 6px; border-top: 1px solid var(--line-soft); }
+.list > .row:first-child { border-top: 0; }
+.main { display: flex; flex: 1; align-items: center; gap: 12px; min-width: 0; color: var(--ink); text-align: start; text-decoration: none; }
+a.main:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.45); border-radius: 10px; }
+.icon { --icon-size: 40px; --icon-radius: 11px; flex: none; }
+.body { display: flex; flex: 1; flex-direction: column; gap: 1px; min-width: 0; }
+.title { font-size: 16px; line-height: 21px; font-weight: 700; }
+.meta { font-size: 14px; line-height: 19px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.action { flex: none; min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--red-text, #d92d20); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease; }
+.action:active { background: var(--tint); }
+.action:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.45); }
+.note { margin: 10px 4px 0; font-size: 13px; line-height: 19px; color: var(--ink-3); }
+.empty { margin-top: 40px; text-align: center; }
+.emptyTitle { font-size: 18px; line-height: 24px; font-weight: 700; }
+
+/* the quiet line at the foot of the first screen, at the end of the line of "Have a code?" (SHARED-LINE-03): text, not a button, and one
+   line of text tall, so the foot is no taller with it */
+.line { flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 0 2px; border: 0; background: transparent; color: var(--ink-3); font: inherit; font-size: 14px; line-height: 20px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.line:hover { color: var(--ink-2); }
+.line:focus-visible { outline: none; border-radius: 6px; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.45); }
+/* a phone's layout: a finger tall and 15 pt, as "Have a code?" beside it, and 28 pt of its row as that link has (pages.module.css), so
+   the two are 72 pt together where "Shared" stands under it */
+@media (max-width: 599px) {
+  .line { min-height: 44px; margin-block: -8px; font-size: 15px; }
+}
+
+/* the bar at the foot of a window under 600 pt carries the Shared tab (the iPhone app, a narrow window of the iPad and Mac apps:
+   Layout.module.css, .appFoot); the framed app (iPhone Duo, iPad, a phone on its side) and a wide window have the line */
+@media (max-width: 599px) {
+  :global(html[data-app]:not([data-frame])) .line { display: none; }
+}

@@ -1,0 +1,25 @@
+# 0004 — The client's cryptography lives only in `web/src/crypto/`
+
+**Status:** accepted.
+
+## Decision
+
+- Everything in the web client that seals, opens, derives, hashes or draws random bytes for a secret is in `web/src/crypto/`. Its `index.ts` is the one public entry; the rest of the app imports `@/crypto`.
+- `labels.ts` holds every label, version byte and length of the formats (`message/v2`, `file/v1`, `hybrid/v2`, the exchange version, the commit and emoji labels, key and ciphertext sizes). `primitives.ts` is the only file that calls `crypto.subtle`.
+- ESLint outside the folder fails: `crypto.subtle`, `crypto.getRandomValues`, `globalThis.crypto`, `window.crypto`, a bare `crypto`, `Math.random` (the five files that use it for animation, retry jitter and the demo's made-up device names are listed by name), `@noble/*`, `node:crypto`, and any import of `@/crypto/…` instead of `@/crypto`.
+- The server writes the same lengths, the version byte and the commit labels in `server/src/exchangeKeys.ts` to check shapes. Two copies stay; `web/test/labels.test.ts` fails when they differ. Making the server import a shared executable module is left for a separate step, because it touches the build and the Docker image.
+- The move changed no behaviour: the known-answer vectors (`mlkem768-kat.json`, `hybrid-kat.json`), the cross-client vector and `cli/tests/test_compat.py` pass as they were.
+
+## Why
+
+- A reviewer of the cryptography reads one folder, not five files in three directories, and sees every label in one list.
+- Nothing stops a screen from calling `crypto.subtle` or `Math.random` for an id, and a review cannot catch every such line forever; a lint rule can.
+- A later change of format (a version byte, a suite) then touches one place on the web side.
+
+## Cost
+
+- Two lists of the exchange sizes and labels (client and server) remain, held together by a test, not by the compiler.
+- A new helper that needs a primitive goes through `primitives.ts` and the entry, which is a few lines more than calling it in place.
+- The Python client (`cli/`) is a separate implementation of the same formats; the shared vector and `test_compat.py` hold it to them.
+
+Details: [architecture.md](../architecture.md), [encryption.md](../encryption.md), [docs/post-quantum.md](../post-quantum.md).

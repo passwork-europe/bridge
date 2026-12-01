@@ -1,0 +1,28 @@
+// Bridge for iPhone, iPad and Mac — the settings a publisher changes.
+// The version comes from the repository's package.json (Version.xcconfig is written by `npm run build:apple`).
+#include? "Version.xcconfig"
+// Optional local overrides (dev server host, team): create Config/Local.xcconfig; it is gitignored.
+#include? "Local.xcconfig"
+
+// The host the app talks to and opens universal links for. Override in Local.xcconfig for a personal server.
+BRIDGE_SERVER_HOST = bridge.passwork.pro
+
+// The app's identifier: the same for all three platforms, registered once in App Store Connect.
+PRODUCT_BUNDLE_IDENTIFIER = com.passwork.bridge
+
+// The Apple Developer team that signs the app: Passwork Europe S.L. A fork signs with its own team (put its
+// ten-character id here, or pick the team in Xcode under Signing & Capabilities).
+DEVELOPMENT_TEAM = 7FYJ4A5FZ7
+
+// The Mac's Share menu: the extension has its own identifier, and it and the app share a folder through this app
+// group (the team's prefix keeps it valid for the Mac App Store without a registration of its own name).
+SHARE_EXTENSION_BUNDLE_IDENTIFIER = com.passwork.bridge.share
+APP_GROUP_IDENTIFIER = $(TeamIdentifierPrefix)com.passwork.bridge
+
+// A Mac build is the website's by default (notarized): BRIDGE_MAC_DISTRIBUTION gives it -DDIRECT_DISTRIBUTION, the Accessibility
+// shortcut and the updater. The Mac App Store build sets BRIDGE_MAC_DISTRIBUTION to nothing on the command line
+// (`runner_release.sh mas`). iPhone and iPad never get it.
+// BRIDGE_SWIFT_FLAGS (an environment variable of a workflow) adds more flags to any platform.
+BRIDGE_MAC_DISTRIBUTION = -DDIRECT_DISTRIBUTION
+OTHER_SWIFT_FLAGS = $(inherited) $(BRIDGE_SWIFT_FLAGS)
+OTHER_SWIFT_FLAGS[sdk=macosx*] = $(inherited) $(BRIDGE_MAC_DISTRIBUTION) $(BRIDGE_SWIFT_FLAGS)

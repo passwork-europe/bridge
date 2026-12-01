@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "passwork-bridge"
+dynamic = ["version"]
+description = "Command-line client for Passwork Bridge: share a secret as a one-time, end-to-end encrypted link."
+readme = "README.md"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Passwork", email = "support@passwork.pro" }]
+keywords = ["passwork", "bridge", "secrets", "password-sharing", "end-to-end-encryption", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Security :: Cryptography",
+  "Topic :: Utilities",
+]
+# 50.0 is the first release with no published advisory (bundled OpenSSL among them)
+dependencies = ["cryptography>=50"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+lint = ["ruff==0.17.6", "mypy==2.4.1", "bandit==1.9.4", "pip-audit==2.10.1", "build==1.6.1", "twine==7.0.0"]
+
+[project.scripts]
+passwork-bridge = "passwork_bridge.cli:main"
+
+[project.urls]
+Homepage = "https://passwork.pro/bridge/"
+Documentation = "https://github.com/passwork-europe/bridge/blob/main/cli/README.md"
+Source = "https://github.com/passwork-europe/bridge"
+Issues = "https://github.com/passwork-europe/bridge/issues"
+
+[tool.hatch.version]
+path = "src/passwork_bridge/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/passwork_bridge"]
+
+[tool.hatch.build.targets.sdist]
+exclude = [".gitignore"]
+
+# the tests of a source archive need the vectors every client must pass, which live in the repository's docs/
+[tool.hatch.build.targets.sdist.force-include]
+"../docs/test-vectors.json" = "tests/test-vectors.json"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I", "UP", "RUF"]
+ignore = ["E501"]
+
+[tool.mypy]
+strict = true
+files = ["src"]

@@ -1,0 +1,656 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Bridge could not be opened. Open Bridge yourself and share again." : {
+      "comment" : "Share menu error.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge could not be opened. Open Bridge yourself and share again."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法打开 Bridge。请手动打开 Bridge，然后重新分享。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridgeを開けませんでした。手動でBridgeを開いてから、もう一度共有してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge를 열 수 없습니다. Bridge를 직접 연 다음 다시 공유하세요."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’ouvrir Bridge. Ouvrez Bridge vous-même, puis partagez à nouveau."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo abrir Bridge. Ábrelo tú y vuelve a compartir."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge नहीं खुल सका। Bridge खुद खोलें और फिर से शेयर करें।"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر فتح Bridge. افتح Bridge بنفسك ثم شارك مرة أخرى."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível abrir o Bridge. Abra o Bridge você mesmo e compartilhe de novo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge konnte nicht geöffnet werden. Öffne Bridge selbst und teile erneut."
+          }
+        }
+      }
+    },
+    "Bridge could not prepare the share. Open Bridge once and try again." : {
+      "comment" : "Share menu error: the shared folder of the app group is missing.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge could not prepare the share. Open Bridge once and try again."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge 无法准备分享。请先打开一次 Bridge，然后重试。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridgeは共有の準備ができませんでした。一度Bridgeを開いてから、もう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge가 공유를 준비할 수 없습니다. Bridge를 한 번 연 다음 다시 시도하세요."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge n’a pas pu préparer le partage. Ouvrez Bridge une fois, puis réessayez."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge no pudo preparar el contenido para compartir. Abre Bridge una vez e inténtalo de nuevo."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge शेयर करने की तैयारी नहीं कर सका। एक बार Bridge खोलें और फिर से कोशिश करें।"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر على Bridge تجهيز المشاركة. افتح Bridge مرة واحدة ثم حاول مرة أخرى."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Bridge não conseguiu preparar o compartilhamento. Abra o Bridge uma vez e tente novamente."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge konnte das Teilen nicht vorbereiten. Öffne Bridge einmal und versuche es erneut."
+          }
+        }
+      }
+    },
+    "Bridge could not read anything to share here." : {
+      "comment" : "Share menu error.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge could not read anything to share here."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge 在这里找不到可分享的内容。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridgeはここから共有できる内容を読み取れませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge가 여기에서 공유할 내용을 읽을 수 없습니다."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge n’a rien pu lire à partager ici."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge no pudo leer nada que compartir aquí."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge यहां शेयर करने के लिए कुछ भी नहीं पढ़ सका।"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر على Bridge قراءة أي شيء لمشاركته هنا."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Bridge não conseguiu ler nada para compartilhar aqui."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge konnte hier nichts zum Teilen lesen."
+          }
+        }
+      }
+    },
+    "Bridge could not read this item. Try saving it as a file first." : {
+      "comment" : "Share menu error.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge could not read this item. Try saving it as a file first."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge 无法读取此项目。请先将其存储为文件再试。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridgeはこの項目を読み取れませんでした。先にファイルとして保存してからお試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge가 이 항목을 읽을 수 없습니다. 먼저 파일로 저장해 보세요."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge n’a pas pu lire cet élément. Essayez d’abord de l’enregistrer dans un fichier."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge no pudo leer este elemento. Prueba a guardarlo primero como archivo."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge यह आइटम नहीं पढ़ सका। पहले इसे फ़ाइल के रूप में सेव करके देखें।"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر على Bridge قراءة هذا العنصر. جرّب حفظه كملف أولًا."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Bridge não conseguiu ler este item. Tente salvá-lo como arquivo primeiro."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge konnte dieses Objekt nicht lesen. Sichere es zuerst als Datei."
+          }
+        }
+      }
+    },
+    "Bridge shares files, not folders. Compress the folder first." : {
+      "comment" : "Share menu error. Compress is the Finder command that makes a .zip file.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge shares files, not folders. Compress the folder first."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge 只能分享文件，不能分享文件夹。请先压缩该文件夹。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridgeで共有できるのはファイルだけで、フォルダは共有できません。先にフォルダを圧縮してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge는 폴더가 아닌 파일만 공유합니다. 먼저 폴더를 압축하세요."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge partage des fichiers, pas des dossiers. Compressez d’abord le dossier."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge comparte archivos, no carpetas. Comprime la carpeta primero."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge फ़ाइलें शेयर करता है, फ़ोल्डर नहीं। पहले फ़ोल्डर को कंप्रेस करें।"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يشارك Bridge الملفات لا المجلدات. اضغط المجلد أولًا."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Bridge compartilha arquivos, não pastas. Comprima a pasta primeiro."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge teilt Dateien, keine Ordner. Komprimiere den Ordner zuerst."
+          }
+        }
+      }
+    },
+    "Close" : {
+      "comment" : "Share menu sheet button: closes the sheet after an error.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閉じる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "닫기"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बंद करें"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إغلاق"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fechar"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen"
+          }
+        }
+      }
+    },
+    "Opening Bridge…" : {
+      "comment" : "Share menu sheet: shown while the shared item is handed to the Bridge app.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opening Bridge…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在打开 Bridge…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridgeを開いています…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge 여는 중…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouverture de Bridge…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abriendo Bridge…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge खोला जा रहा है…"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ فتح Bridge…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrindo o Bridge…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge wird geöffnet …"
+          }
+        }
+      }
+    },
+    "Shared item" : {
+      "comment" : "File name (without extension) for a shared image or document that came without a name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shared item"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享的项目"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有された項目"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공유된 항목"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Élément partagé"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elemento compartido"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शेयर किया गया आइटम"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عنصر مُشارَك"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Item compartilhado"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geteiltes Objekt"
+          }
+        }
+      }
+    },
+    "This file is over 100 MB, the most Bridge can share." : {
+      "comment" : "Share menu error.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This file is over 100 MB, the most Bridge can share."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此文件超过 100 MB，这是 Bridge 可分享的上限。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このファイルは100 MBを超えています。Bridgeで共有できるのは100 MBまでです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 파일은 100 MB를 넘습니다. Bridge로 공유할 수 있는 최대 크기는 100 MB입니다."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier dépasse 100 Mo, la taille maximale que Bridge peut partager."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este archivo supera los 100 MB, el máximo que Bridge puede compartir."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह फ़ाइल 100 MB से बड़ी है; Bridge इससे बड़ी फ़ाइल शेयर नहीं कर सकता।"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا الملف أكبر من 100 MB، وهو أقصى حجم يمكن لـ Bridge مشاركته."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este arquivo tem mais de 100 MB, o máximo que o Bridge pode compartilhar."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei ist größer als 100 MB, das Maximum, das Bridge teilen kann."
+          }
+        }
+      }
+    },
+    "This text is too large to share: Bridge takes up to 50 KB of text." : {
+      "comment" : "Share menu error.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This text is too large to share: Bridge takes up to 50 KB of text."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此文本过大，无法分享：Bridge 最多接受 50 KB 的文本。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このテキストは大きすぎて共有できません。Bridgeで共有できるテキストは50 KBまでです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 텍스트는 너무 커서 공유할 수 없습니다. Bridge는 최대 50 KB의 텍스트를 받습니다."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce texte est trop volumineux pour être partagé : Bridge accepte jusqu’à 50 Ko de texte."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este texto es demasiado largo para compartirlo: Bridge admite hasta 50 KB de texto."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह टेक्स्ट शेयर करने के लिए बहुत बड़ा है: Bridge ज़्यादा से ज़्यादा 50 KB टेक्स्ट लेता है।"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا النص أكبر من أن تتم مشاركته: يقبل Bridge نصًا حتى 50 KB."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este texto é grande demais para compartilhar: o Bridge aceita até 50 KB de texto."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Text ist zu groß zum Teilen: Bridge nimmt bis zu 50 KB Text an."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -1,0 +1,217 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--btn);
+  color: var(--btn-ink);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1;
+  box-shadow: var(--shadow-btn);
+  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease, transform 0.05s ease;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--btn-hover); color: var(--btn-ink); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.btn svg { flex: none; }
+/* a forward arrow nudges two pixels on under the pointer, so the button shows where it leads (the text before it is a
+   text node, so the arrow is found by its own mark, not by its place) */
+.btn > svg[data-arrow] { transition: transform 0.18s ease; }
+.btn:hover > svg[data-arrow], .btn:focus-visible > svg[data-arrow] { transform: translateX(2px); }
+@media (prefers-reduced-motion: reduce) { .btn:hover > svg[data-arrow], .btn:focus-visible > svg[data-arrow] { transform: none; } }
+
+.secondary {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.secondary:hover { background: var(--tint); color: var(--ink); }
+
+.ghost { background: transparent; color: var(--ink); box-shadow: none; padding: 0 14px; }
+.ghost:hover { background: transparent; color: var(--blue-text); }
+
+.danger { background: var(--paper); color: var(--red-text); border: 1px solid var(--red-soft); box-shadow: none; }
+.danger:hover { background: var(--danger-soft, #fef2f2); color: var(--red-text); }
+
+.small { min-height: 40px; padding: 0 18px; font-size: 16px; }
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--ink-2);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.iconBtn:hover { background: var(--tint); color: var(--ink); }
+.iconBtn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Segmented tabs */
+.seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-control);
+  background: var(--seg-track);
+  max-width: 100%;
+}
+/* An iOS segmented control: one grey track, the chosen tab a raised chip (white in light, a lighter grey in dark);
+   the other words a step back, darkening under the pointer */
+.segTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 15px;
+  font-weight: 400;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+.segTab[aria-selected='true'],
+.segTab[aria-checked='true'] { background: var(--seg-chip); box-shadow: var(--seg-chip-shadow); color: var(--ink); font-weight: 700; }
+.segTab:hover:not([aria-selected='true'], [aria-checked='true']) { color: var(--ink); }
+/* The label reserves its bold width, so choosing a tab never moves the others */
+.segTabLabel { display: inline-flex; flex-direction: column; align-items: center; }
+.segTabLabel::after { content: attr(data-label); height: 0; overflow: hidden; visibility: hidden; font-weight: 700; pointer-events: none; user-select: none; }
+
+/* Toast */
+.toastHost {
+  position: fixed;
+  z-index: var(--z-toast);
+  inset-inline-end: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: calc(100vw - 40px);
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 15px;
+  box-shadow: var(--shadow-btn);
+  animation: toastIn 0.18s ease-out;
+}
+.toastError { border: 1px solid var(--error-line); background: linear-gradient(var(--error-bg), var(--error-bg)), var(--paper); color: var(--error-title); font-weight: 700; }
+.toastError svg { flex: none; }
+/* in the app a toast clears the home indicator, and the bar at the foot of the first screen */
+:global(html[data-app]) .toastHost { bottom: calc(12px + env(safe-area-inset-bottom)); }
+@media (max-width: 599px) {
+  :global(html[data-app]:has([data-home='true'])) .toastHost { bottom: calc(12px + 80px + env(safe-area-inset-bottom)); }
+}
+@keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Modal */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: max(20px, var(--safe-top)) max(20px, var(--safe-right)) max(20px, var(--safe-bottom)) max(20px, var(--safe-left));
+  overflow: hidden;
+  background: var(--backdrop);
+  animation: fadeIn 0.15s ease-out;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+/* A window over the page is a column: the head and the buttons stay where they are, only the body scrolls (docs/design.md, “Windows”).
+   Head: .modalHead (or the title alone); body: .modalBody; buttons: .modalActions or .modalFoot. */
+.modal {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: calc(100vh - 40px - var(--safe-top) - var(--safe-bottom));
+  max-height: calc(100dvh - 40px - var(--safe-top) - var(--safe-bottom));
+  overflow: hidden;
+  width: min(100%, 440px);
+  padding: 28px 28px 24px;
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-modal);
+  animation: modalIn 0.18s ease-out;
+}
+@keyframes modalIn { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+/* room for three buttons in one row (the server dialog) */
+.modalHead, .modalFoot, .modal > .modalTitle, .modal > .modalActions { flex: none; }
+.modalBody { position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+@media (max-height: 480px) { .modal { padding-block: 18px 16px; } .modalActions { margin-top: 14px; } }
+.modalTitle { font-size: 22px; font-weight: 700; line-height: 1.25; }
+.modalText { margin-top: 10px; color: var(--ink-2); font-size: 16px; line-height: 1.45; }
+.modalActions { display: flex; justify-content: flex-start; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+/* A single-line field in a dialog (the app's server address) */
+.fieldLabel { display: block; margin-top: 20px; font-size: 14px; font-weight: 700; color: var(--ink); }
+.textField {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.textField::placeholder { color: var(--muted); }
+.textField:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18); }
+.textFieldInvalid, .textFieldInvalid:focus { border-color: var(--red); box-shadow: none; }
+.fieldHint { margin-top: 8px; color: var(--ink-3); font-size: 14px; line-height: 1.4; }
+.fieldError { margin-top: 8px; color: var(--red-text); font-size: 14px; line-height: 1.4; }
+
+
+
+@media (max-width: 900px) {
+  .seg { width: 100%; }
+  .segTab { flex: 1; justify-content: center; padding: 0 10px; }
+}
+@media (max-width: 599px) {
+  .segTab { padding: 0 8px; gap: 6px; font-size: 14px; }
+  .segTab svg { display: none; }
+  .toastHost { inset-inline-end: 12px; inset-inline-start: 12px; bottom: 12px; }
+}
+
+
+/* the framed app (Layout.module.css, html[data-frame]): a toast comes up inside the frame, in the corner at its foot where the text ends,
+   so it never sits on the rail, the system's strip or the home indicator; the frame's sides are the hardware's, hence left and right.
+   The frame's foot is counted from the top of the visible screen (--app-top and --app-h, lib/appViewport.ts): with the keyboard open
+   the toast stays above it, inside the frame */
+:global(html[data-app][data-frame]) .toastHost { right: calc(var(--frame-right) + 14px); bottom: calc(100% - var(--app-top, 0px) - var(--app-h, 100%) + var(--frame-bottom) + 14px); left: auto; max-width: calc(100vw - var(--frame-left) - var(--frame-right) - 28px); }
+:global(html[data-app][data-frame][dir='rtl']) .toastHost { right: auto; left: calc(var(--frame-left) + 14px); }
+@media (max-width: 599px) {
+  /* a narrow frame: across its width, as on a phone */
+  :global(html[data-app][data-frame]) .toastHost, :global(html[data-app][data-frame][dir='rtl']) .toastHost { right: calc(var(--frame-right) + 14px); left: calc(var(--frame-left) + 14px); }
+}
+/* the share tabs in a narrow window beside the rail: no icons, a smaller type, they may shrink */
+@media (min-width: 600px) and (max-width: 819px) {
+  :global(html[data-app]) .segTab { min-width: 0; padding: 0 8px; gap: 6px; font-size: 14px; }
+  :global(html[data-app]) .segTab svg { display: none; }
+}

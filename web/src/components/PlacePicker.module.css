@@ -1,0 +1,49 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* What to share as a place, above the field of the composer */
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 10px 0;
+  padding: 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--paper-2);
+}
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.note { flex: 1; min-width: 160px; margin: 0; color: var(--ink-3); font-size: 13px; line-height: 18px; }
+.note:empty { display: none; }
+.error { margin: 0; color: var(--red-text); font-size: 13px; line-height: 18px; }
+.input {
+  flex: 1;
+  min-width: 160px;
+  height: 40px;
+  padding-inline: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.input:focus-visible { outline: 2px solid var(--blue-text); outline-offset: 1px; }
+.input[aria-invalid='true'] { border-color: var(--red-text); }
+.go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding-inline: 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--btn);
+  color: var(--btn-ink);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.go:disabled { background: var(--paper); color: var(--ink-3); cursor: default; }
+@media (max-width: 520px) { .input { font-size: 16px; } }

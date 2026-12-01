@@ -1,0 +1,156 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.row { display: flex; align-items: center; gap: 15px; margin-top: 26px; flex-wrap: wrap; }
+
+/* Share overlay (inside the app card) */
+.share { position: relative; width: 100%; }
+
+/* The Share dropdown: only the tabs and what they show */
+.sharePopover .shareTabs { margin-top: 0; }
+
+.sharePopover .shareTabs > [role='tab'] { flex: 1; justify-content: center; padding: 0 10px; }
+
+.sharePopover .sharePanel { margin-top: 16px; }
+
+.sharePopover .qrBox { margin-top: 0; }
+
+.shareHead { display: flex; align-items: center; gap: 10px; }
+
+.shareTabs { width: 100%; margin-top: 18px; }
+
+.shareTabs > button { flex: 1; justify-content: center; }
+
+.sharePanel { margin-top: 22px; }
+
+.sharePanelCenter { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+.connectConfirm { align-self: stretch; text-align: start; }
+
+.connectConfirm .row { margin-top: 16px; }
+
+.shareLead { font-size: 15px; line-height: 22px; color: var(--ink-2); }
+
+/* The link in one field, the copy button inside it on the right */
+.linkBox { display: flex; align-items: center; gap: 8px; min-height: 52px; margin-top: 12px; padding-block: 0 0; padding-inline: 16px 6px; border: 1px solid var(--line-soft); border-radius: var(--radius-control); background: var(--paper-2); }
+
+.linkText { flex: 1; min-width: 0; display: block; overflow: hidden; color: var(--blue-text); font-size: 15px; line-height: 20px; white-space: nowrap; text-overflow: ellipsis; }
+
+.linkCopyBtn { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink-2); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+
+/* on hover the button darkens into the field (a step deeper than the field's own grey), it does not light up white */
+.linkCopyBtn:hover { background: var(--line-soft); color: var(--ink); }
+
+.linkCopyBtn:focus-visible { outline: none; box-shadow: var(--focus); }
+
+.linkCopied, .linkCopied:hover { color: var(--green); }
+
+/* Copying is felt in the field too: the button gives under the finger, and the link lights up blue for a moment, as
+   if picked up, then settles back */
+.linkCopyBtn:active { transform: scale(0.92); }
+
+.linkCopyBtn { transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease; }
+
+.linkBoxCopied { animation: linkTouched 0.9s ease-out; }
+
+.linkBoxCopied .linkText { animation: linkTextTouched 0.9s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .linkBoxCopied, .linkBoxCopied .linkText { animation: none; }
+  .linkCopyBtn:active { transform: none; }
+}
+
+/* While the bridge is being made: the same field, a small spinner and a word, the copy button resting */
+.linkBoxPending .linkText { display: flex; align-items: center; gap: 10px; color: var(--ink-3); }
+
+.linkBoxPending .linkCopyBtn { color: var(--line); cursor: default; }
+
+.linkSpinner { flex: none; width: 16px; height: 16px; border: 2px solid var(--line); border-top-color: var(--blue); border-radius: 50%; animation: spin 0.8s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .linkSpinner { animation: none; }
+}
+
+.shareWarn { margin-top: 14px; font-size: 14px; line-height: 21px; color: var(--ink-2); }
+
+.shareWarn b { font-weight: 700; color: var(--red-text); }
+
+/* the preview's note under the warning: the demo cannot open its link elsewhere */
+.demoNote { margin-top: 10px; font-size: 13px; line-height: 19px; color: var(--ink-3); }
+
+.shareBar { position: relative; margin-top: 14px; width: 260px; max-width: 100%; height: 3px; border-radius: 2px; background: var(--line-soft); overflow: hidden; }
+
+.shareBar i { position: absolute; inset-inline-start: 0; top: 0; height: 100%; background: var(--blue); border-radius: 2px; transition: width 1s linear; }
+
+.qrBox { width: 216px; height: 216px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--tint); }
+
+.qrBox img { width: 196px; height: 196px; border-radius: 6px; background: #fff; }
+
+.linkBtn { padding: 0; border: 0; background: none; color: var(--blue-text); font-size: inherit; text-decoration: underline; }
+
+.linkBtn:hover { color: var(--blue-deep); }
+
+.shareDone { min-height: 46px; padding: 0 20px; gap: 8px; }
+
+/* The Code tab: two numbered steps, the address in a field, the code in letter cells */
+.stepLabel { display: flex; align-items: center; gap: 10px; align-self: stretch; margin-top: 18px; font-size: 15px; line-height: 22px; color: var(--ink-2); text-align: start; }
+
+.stepLabel:first-child { margin-top: 0; }
+
+.stepNum { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--tint-2); color: var(--blue-deep); font-size: 12px; font-weight: 700; }
+
+.sharePanelCenter .linkBox { align-self: stretch; text-align: start; }
+
+.codeCells { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; }
+
+.codeCell { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 56px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-2); font-size: 28px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+/* While the code is on its way: the same cells, faint letters shuffling in them */
+.codeCellLoading { border-color: var(--line-soft); color: var(--ink-3); opacity: 0.45; font-weight: 400; }
+
+.codeDash { width: 10px; height: 2px; border-radius: 1px; background: var(--line); }
+
+.codeMeta { margin-top: 12px; font-size: 13px; line-height: 18px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .codeCellLoading { animation: none; }
+}
+
+.shareStatus { margin-top: 12px; font-size: 15px; color: var(--green-text); display: inline-flex; align-items: center; gap: 8px; }
+
+@media (max-width: 599px) {
+  .row { gap: 10px; margin-top: 20px; }
+  .shareDone { width: 100%; }
+  .codeCell { width: 40px; height: 50px; font-size: 24px; border-radius: 10px; }
+  .codeCells { gap: 6px; }
+}
+
+/* the compact pane beside the guide is as wide as a phone's screen (Home.module.css, FRAME-PANE-07): the button across, and a phone's
+   letter cells on the tool's own screen (the Share window over it is as wide as the window lets it, and keeps its own) */
+:global(html[data-pane='compact']) .shareDone { width: 100%; }
+:global(html[data-pane='compact']) .share:not(.sharePopover) .codeCell { width: 40px; height: 50px; font-size: 24px; border-radius: 10px; }
+:global(html[data-pane='compact']) .share:not(.sharePopover) .codeCells { gap: 6px; }
+
+/* Share: receive channel waiting line */
+.waiting { display: flex; align-items: flex-start; gap: 10px; margin-top: 18px; padding: 12px 14px; border-radius: var(--radius-control); background: var(--tint); font-size: 14px; line-height: 20px; color: var(--ink-2); }
+
+.waiting i { position: relative; flex: none; margin-top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--blue); }
+
+/* waiting: one quiet ring at a time widens a few pixels from the dot, thinning and fading, like the current step in the guide */
+.waiting i::before { content: ''; position: absolute; inset: 0; border: 1.5px solid var(--blue); border-radius: 50%; opacity: 0; animation: dotRing 3s cubic-bezier(0.25, 0.6, 0.35, 1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .waiting i::before { display: none; }
+}
+
+@keyframes linkTouched {
+  18% { border-color: var(--blue); background-color: var(--tint-2); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.24); }
+  100% { border-color: var(--line-soft); background-color: var(--paper-2); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+}
+
+@keyframes linkTextTouched { 18% { color: var(--blue-deep); } 100% { color: var(--blue-text); } }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes dotRing {
+  0% { inset: 0; border-width: 1.5px; opacity: 0.5; }
+  70%, 100% { inset: -5px; border-width: 0.5px; opacity: 0; }
+}

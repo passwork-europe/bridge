@@ -1,0 +1,22 @@
+# Proposals for new base images and actions. Like any pull request here, an
+# update is taken into the private repository and ships with a release.
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: /docker
+    schedule:
+      interval: weekly
+  # nginx and lego in docker/compose.yaml
+  - package-ecosystem: docker-compose
+    directory: /docker
+    schedule:
+      interval: weekly
+  # the command-line client's cryptography and its pinned check tools
+  - package-ecosystem: pip
+    directory: /cli
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

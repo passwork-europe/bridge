@@ -1,0 +1,20 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* the locked chat: the opened chat's own head, list and composer (chat.module.css), the list drawn as outlines */
+.rows { display: flex; flex-direction: column; opacity: 0.7; }
+.row { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; padding: 8px 32px 6px; }
+.face { display: block; width: 36px; height: 36px; margin-top: 2px; border-radius: 50%; background: var(--line-soft, var(--line)); }
+.lines { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
+.bar { display: block; height: 10px; border-radius: 5px; background: var(--line); }
+.lines .bar:first-child { height: 11px; background: var(--ink-3); opacity: 0.35; }
+/* the button rests at the foot of the list, left, where the chat's last message will be */
+.open { display: flex; align-items: center; gap: 12px; margin-top: auto; padding: 16px 32px 8px; }
+/* why the chat is locked: plain muted words beside the button, no bubble */
+.why { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; color: var(--ink-3); }
+/* nothing to hide yet and nothing to write to: the eye and the composer are shown, faded and dead */
+.dim { opacity: 0.4; pointer-events: none; }
+.faded { opacity: 0.5; background: var(--paper-2); pointer-events: none; }
+/* one fade for the whole composer: its disabled buttons do not fade a second time */
+.faded button:disabled { opacity: 1; }
+@media (max-width: 599px) {
+  .row, .open { padding-inline-start: 16px; padding-inline-end: 16px; }
+}

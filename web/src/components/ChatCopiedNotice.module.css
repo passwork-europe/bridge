@@ -1,0 +1,32 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* a yellow card under the chat's head (the app's quiet notice colours, a muted amber in the dark theme): the link is copied, send it.
+   The icon stands in the column of the ← and the words under the chat's name */
+.card { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: start; column-gap: 12px; margin: 14px 0 0; padding-block: 14px 14px; padding-inline: 16px 6px; border: 1px solid var(--notice-fill); border-radius: 8px; background: var(--notice-bg); color: var(--notice-ink); }
+.icon { position: relative; display: block; width: 22px; height: 22px; margin-top: 0; color: var(--notice-strong); }
+.icon svg { position: relative; display: block; overflow: visible; }
+.ring { position: absolute; inset: -3px; border-radius: 8px; border: 2px solid var(--notice-dot); opacity: 0; }
+.words { min-width: 0; }
+.title { margin: 0; font-size: 15px; line-height: 22px; font-weight: 700; color: var(--notice-strong); text-wrap: balance; }
+.text { margin: 2px 0 0; font-size: 14px; line-height: 20px; text-wrap: pretty; }
+.close { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin: -8px 0 0; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--notice-ink); cursor: pointer; }
+.close:hover { background: var(--notice-fill); }
+.close:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.45); }
+/* the copy, once, about 0.8 s: both sheets are there from the first frame; the front one slides out of the one behind and settles, a ring
+   spreads from the pair and fades, the title and the line rise; the card itself only fades in, so nothing around it moves */
+@media (prefers-reduced-motion: no-preference) {
+  .card { animation: cardIn 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .front { animation: slideOut 480ms cubic-bezier(0.2, 0.7, 0.2, 1) 60ms both; }
+  .ring { animation: ring 460ms ease-out 340ms forwards; }
+  .title { animation: rise 260ms cubic-bezier(0.2, 0.7, 0.2, 1) 200ms both; }
+  .text { animation: rise 260ms cubic-bezier(0.2, 0.7, 0.2, 1) 300ms both; }
+}
+@keyframes cardIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes slideOut { from { transform: translate(2px, -2px); } to { transform: none; } }
+@keyframes ring { 0% { opacity: 0.7; transform: scale(0.9); } 100% { opacity: 0; transform: scale(1.35); } }
+@keyframes rise { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@media (max-width: 599px) {
+  /* the 44 px close sits in the corner and takes room only beside the title */
+  .card { position: relative; padding-inline-start: 14px; padding-inline-end: 14px; }
+  .close { position: absolute; top: 4px; inset-inline-end: 2px; width: 44px; height: 44px; margin: 0; }
+  .title { padding-inline-end: 34px; }
+}

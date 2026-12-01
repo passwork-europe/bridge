@@ -1,0 +1,407 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Passwork Bridge — design tokens and base styles.
+   Layout and sizes come from the Bridge design; colours are the shared Passwork
+   product palette (the same as the Passwork messenger), light and dark. */
+
+/* Type: Passwork, the company's own face (a modified Inter, SIL Open Font License, public/fonts/Passwork-OFL.txt and Passwork-NOTICE.txt): weights
+   400, 500 and 700, Latin and Cyrillic files; the system fonts stand in while it loads and for scripts it does not have. Passwords have their own face below. */
+@font-face { font-family: 'Passwork'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/Passwork-latin-400.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Passwork'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/Passwork-cyrillic-400.woff2') format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: 'Passwork'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/Passwork-latin-500.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Passwork'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/Passwork-cyrillic-500.woff2') format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: 'Passwork'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/Passwork-latin-700.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Passwork'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/Passwork-cyrillic-700.woff2') format('woff2'); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+
+/* passwords: Atkinson Hyperlegible Mono, made by the Braille Institute so that every character differs — 0 and O, 1, l and I,
+   5 and S, 8 and B; SIL Open Font License (public/fonts/AtkinsonHyperlegibleMono-OFL.txt). Used for passwords only. */
+@font-face { font-family: 'Atkinson Hyperlegible Mono'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/AtkinsonHyperlegibleMono-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Atkinson Hyperlegible Mono'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/AtkinsonHyperlegibleMono-latin.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+/* +1 where the text runs left to right, -1 where it runs right to left: for what moves or sits on one side by a number (a nudge, a slide, a hairline) */
+:root {
+  /* the device's safe areas as variables: windows and sheets read these, never env() directly, so a test can stand in for a notch (env() cannot be emulated) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+/* The stacking scale: every z-index in the app is one of these, so a layer's place is read in one spot. Sheets (with their dimmed
+   backdrop) sit above the site's header, windows above sheets, the branded drop-down above windows. */
+:root {
+  --z-raised: 20;
+  --z-popover: 40;
+  --z-header: 61;
+  --z-sheet-backdrop: 80;
+  --z-sheet: 81;
+  --z-modal: 90;
+  --z-select-scrim: 99;
+  --z-select: 100;
+  --z-toast: 100;
+}
+:root { --dir-sign: 1; }
+:root[dir='rtl'] { --dir-sign: -1; }
+/* an arrow or a chevron that points the way things go (forward, back, out) turns round in a right-to-left language */
+[dir='rtl'] svg[data-flip] { scale: -1 1; }
+
+:root {
+  color-scheme: light;
+  /* Colours, light (since 0.28.14): the iOS system look — the page a cool light grey (#f2f2f6) under white cards, pure black
+     text with the system greys for the secondary text, Passwork Blue #3b82f6 for the accent and Apple's system green and
+     red for success and danger (the words in the accessible shades). Every text colour keeps AA contrast on the surfaces it
+     sits on (--ink-3 #6c6c70 is 5.1:1 on white). Mapping to the messenger's names: ink = side-strong, ink-2 = text,
+     ink-3 = text-2, muted = muted, paper = surface, paper-2 = surface-2, tint = accent-softer, tint-2 = accent-soft,
+     line = border-strong, line-soft = border, line-card = frame-line, page = frame, blue = accent,
+     blue-text = accent-ink, green = online, red = danger. */
+  --ink: #000000;
+  --ink-2: #3c3c43;
+  --ink-3: #6c6c70;
+  /* Hints under a heading would step back by transparency; with the iOS greys AA contrast allows none in light (#6c6c70 is 5.1:1 on white, 4.8:1 on #f7f7fa) */
+  --hint-opacity: 1;
+  --muted: #8a8a8e;
+  --paper: #ffffff;
+  --paper-2: #f7f7fa;
+  --tint: #eef4ff;
+  --tint-2: #dde9fd;
+  --line: #d1d1d6;
+  --line-soft: #e5e5ea;
+  --line-card: #d1d1d6;
+  /* Blues: Passwork Blue #3b82f6 for fills, rings and dots; text and icons a step deeper (#2563eb, 5.2:1 on white),
+     and deeper still (#1d4ed8) for hover and for blue words on a tint */
+  --blue: #3b82f6;
+  --blue-deep: #1d4ed8;
+  --blue-text: #2563eb;
+  /* The main button: a true near-black in light (it reads more sure of itself than Charcoal); in dark the Passwork
+     blue, deep enough for white text (5.2:1) */
+  --btn: #000000;
+  --btn-hover: #2c2c2e;
+  --btn-ink: #ffffff;
+  /* The Bridge logo in the header: the main button's near-black in light; a white pill in dark */
+  --logo: #000000;
+  --logo-ink: #ffffff;
+  /* Success: Apple's green — #34c759 for fills, dots and checks; #1a7f37 for words (5.1:1 on white) */
+  --green: #34c759;
+  --green-text: #1a7f37;
+  /* Danger: Apple's red — #ff3b30 for fills; for words the same orange-red a step deeper, #dc2318 (4.9:1 on white,
+     4.5:1 on its soft fill) — Apple's own #d70015 reads as cherry next to it */
+  --red: #ff3b30;
+  --red-soft: #ffb3ad;
+  --red-text: #dc2318;
+  --dot: #a7c7fb;
+  /* Code samples stay dark in both themes: Charcoal */
+  --code-bg: #1e2339;
+  --code-ink: #e6e8ee;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+  /* switches: iOS blue when on */
+  --switch-on: #0a84ff;
+  --switch-off: #e3e3e8;
+  /* the app window on the site: a firmer shadow, so it stands off the darker page */
+  --shadow-window: 0 1px 2px rgba(0, 0, 0, 0.05), 0 10px 28px rgba(0, 0, 0, 0.08);
+  /* a window over the page (a modal, “How Bridge works”): a very light neutral shadow, and a strong shade behind it so the window
+     stands out by contrast, not by glow */
+  --shadow-modal: 0 8px 28px rgba(0, 0, 0, 0.1);
+  --backdrop: rgba(20, 22, 26, 0.5);
+  /* the thumb of every scroll area: thin, with no visible track (see “Scroll areas” below) */
+  --scroll-thumb: rgba(20, 22, 26, 0.28);
+  --scroll-thumb-hover: rgba(20, 22, 26, 0.5);
+  --shadow-btn: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-pill: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  /* iOS fills: the segmented control's track and chosen chip, the sheet's grabber and its round close button */
+  --seg-track: rgba(118, 118, 128, 0.12);
+  --seg-chip: #ffffff;
+  --seg-chip-shadow: 0 3px 8px rgba(0, 0, 0, 0.1), 0 3px 1px rgba(0, 0, 0, 0.04), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  --fill-soft: rgba(118, 118, 128, 0.12);
+  --grabber: rgba(60, 60, 67, 0.3);
+  --page: #f2f2f6;
+  /* the site's own background, a step darker and a touch bluer than the cards' greys, so the app window stands out */
+  --site-page: #f2f2f6;
+  /* a quiet yellow notice: this device's nearby name in the phone app */
+  --notice-bg: #fff4d6;
+  --notice-ink: #6b5300;
+  --notice-strong: #4a3a00;
+  --notice-dot: #f2a91e;
+  --notice-fill: rgba(107, 83, 0, 0.12);
+  --danger-soft: #fff0ef;
+  /* the error banner (ErrorNote): a soft red tint, the title in the red words, the next step in a deeper, quieter red */
+  --error-bg: #fdeeee;
+  /* the flies on an expired bridge: a dark body and pale wings in light; muted greys, never white, in dark */
+  --fly-body: #4a4d55;
+  --fly-wing: rgba(255, 255, 255, 0.9);
+  --fly-wing-line: #8d97a3;
+  --error-line: rgba(217, 45, 32, 0.28);
+  --error-title: #c4201a;
+  --error-text: #7a2723;
+  --success-soft: #eafaee;
+  /* The step guide beside the tool, and the hints (since 0.21.0): in light the tiles' surface with a hairline on
+     its edge — no new colour, still a panel of its own — with dark text; in dark the grey of the Passwork sidebar
+     with light text */
+  /* Hints (the “i” and the appearance switch's card): dark in both themes, so they stand out — near-black in light */
+  --tip-bg: #1c1d21;
+  --tip-line: rgba(255, 255, 255, 0.06);
+  --tip-ink: #ffffff;
+  --tip-ink-2: #d4d6da;
+  --tip-shadow: 0 12px 32px rgba(17, 19, 22, 0.28), 0 2px 6px rgba(17, 19, 22, 0.12);
+  --guide-bg: #f7f7fa;
+  --guide-edge: #e5e5ea;
+  --guide-ink: #000000;
+  --guide-ink-2: #3c3c43;
+  --guide-ink-3: #6c6c70;
+  --guide-paper: #ffffff;
+  --guide-paper-2: #ffffff;
+  --guide-line: #d1d1d6;
+  --guide-line-soft: #e5e5ea;
+  --guide-tint: #eef4ff;
+  --guide-tint-2: #dde9fd;
+  --guide-blue-text: #1d4ed8;
+  --guide-green-text: #1a7f37;
+  --guide-scheme: light;
+  --guide-fill: #ffffff;
+  --guide-fill-hover: #ffffff;
+  --guide-fill-line: #e5e5ea;
+  /* the outlined “Open source” button in the header: a quiet grey line, as the guide's card has */
+  --source-line: #d1d1d6;
+  --guide-fill-line-hover: #c8ced8;
+  --guide-arrow: #eef4ff;
+  --guide-arrow-hover: #dde9fd;
+  /* The sheet under the “How Bridge works” schematic (since 0.22.0 a neutral Cloud with a dot grid): devices are
+     white with slate hairlines; the data is blue, the key green */
+  --sheet: #f2f2f6;
+  /* the phone's island in the picture: near-black in light, the sheet's own dark in dark — never white */
+  --sheet-island: var(--ink);
+  --sheet-dot: #dbe1ea;
+  --sheet-border: #e5e8ed;
+  --sheet-stroke: #c9d1dc;
+  --sheet-track: #d3dbe7;
+  --sheet-unit: #f1f4f8;
+  --sheet-blue: #bcd3fb;
+  --sheet-key: #34c759;
+  --sheet-key-soft: #b5ebc3;
+  /* Porcelain: a clean, light, almost neutral grey — the page under the white app window, with no gradient */
+  --bg-gradient: linear-gradient(180deg, #f2f2f6 0%, #f2f2f6 100%);
+  --focus: 0 0 0 3px #cfe0fd;
+  --radius-pill: 6px;
+  --radius-control: 8px;
+  --radius-field: 16px;
+  --radius-card: 25px;
+  /* the Bridge tile (BridgeAppIcon): on a light page graphite with a white mark, flat as the app's icon */
+  --tile-top: #1e2024;
+  --tile-mid: #1e2024;
+  --tile-bottom: #1e2024;
+  --tile-mark: #ffffff;
+  --tile-edge: rgba(255, 255, 255, 0.06);
+  --font: "Passwork", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-password: 'Atkinson Hyperlegible Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mono: "Passwork", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+:root[data-theme='dark'] { color-scheme: dark; }
+/* Dark: the messenger's dark theme — frame #1a1c1f, surfaces #232528 / #2d2e30 / #37383b, borders #36373a / #4a4b4f */
+:root[data-theme='dark'],
+:root[data-theme='auto'][data-system='dark'] {
+  /* on a dark page the tile turns light, with a dark mark, so it stands off the page */
+  --tile-top: #ffffff;
+  --tile-mid: #f1f4f9;
+  --tile-bottom: #e4e9f2;
+  --tile-mark: #1b2030;
+  --tile-edge: rgba(27, 32, 48, 0.08);
+  --ink: #ffffff;
+  --ink-2: #dcdddf;
+  --ink-3: #c2c2c2;
+  --hint-opacity: 0.7;
+  --muted: #858585;
+  --paper: #232528;
+  --paper-2: #2d2e30;
+  --tint: #262d3b;
+  --tint-2: #2b3a56;
+  --line: #4a4b4f;
+  --line-soft: #36373a;
+  --line-card: #36373a;
+  --blue: #3b82f6;
+  --blue-deep: #93c5fd;
+  --blue-text: #60a5fa;
+  --btn: #2563eb;
+  --btn-hover: #1d4ed8;
+  --btn-ink: #ffffff;
+  --logo: #ffffff;
+  --logo-ink: #232528;
+  --green: #30d158;
+  --green-text: #30d158;
+  --red: #ff453a;
+  --red-soft: #ff6961;
+  --red-text: #ff6961;
+  --dot: #2b3a56;
+  --code-bg: #141517;
+  --code-ink: #e6e6e6;
+  --shadow-card: 0 2px 8px #00000066;
+  --switch-off: #3b3c42;
+  --shadow-window: 0 1px 2px #00000024, 0 8px 24px #0000001f;
+  /* dark: the same, a light shadow and a stronger shade (no glow around the window) */
+  --shadow-modal: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --backdrop: rgba(0, 0, 0, 0.72);
+  --scroll-thumb: rgba(255, 255, 255, 0.28);
+  --scroll-thumb-hover: rgba(255, 255, 255, 0.5);
+  --shadow-btn: none;
+  --shadow-pill: 0 0 0 1px #ffffff1a, 0 2px 8px #0006;
+  --seg-track: rgba(118, 118, 128, 0.24);
+  --seg-chip: #636366;
+  --seg-chip-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  --fill-soft: rgba(118, 118, 128, 0.24);
+  --grabber: rgba(235, 235, 245, 0.3);
+  --page: #1a1c1f;
+  --site-page: #1a1c1f;
+  --notice-bg: rgba(250, 204, 21, 0.12);
+  --notice-ink: #f5d77a;
+  --notice-strong: #ffe9a8;
+  --notice-dot: #f2a91e;
+  --notice-fill: rgba(245, 215, 122, 0.16);
+  --danger-soft: #3a2224;
+  --error-bg: rgba(248, 113, 113, 0.12);
+  --fly-body: #6b717c;
+  --fly-wing: rgba(141, 151, 163, 0.35);
+  --fly-wing-line: #6b717c;
+  --error-line: rgba(248, 113, 113, 0.35);
+  --error-title: #f87171;
+  --error-text: var(--ink-2);
+  --success-soft: #133020;
+  --tip-bg: #2d2e30;
+  --tip-line: rgba(255, 255, 255, 0.12);
+  --tip-ink: #ffffff;
+  --tip-ink-2: #e4e5e7;
+  --tip-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --guide-bg: #2d2e30;
+  --guide-edge: transparent;
+  --guide-ink: #ffffff;
+  --guide-ink-2: #e4e5e7;
+  --guide-ink-3: #a9adb4;
+  --guide-paper: #37383b;
+  --guide-paper-2: #333437;
+  --guide-line: #55575c;
+  --guide-line-soft: #404246;
+  --guide-tint: #2a3448;
+  --guide-tint-2: #31405b;
+  --guide-blue-text: #60a5fa;
+  --guide-green-text: #30d158;
+  --guide-scheme: dark;
+  --guide-fill: rgba(255, 255, 255, 0.05);
+  --guide-fill-hover: rgba(255, 255, 255, 0.09);
+  --guide-fill-line: rgba(255, 255, 255, 0.12);
+  --source-line: rgba(255, 255, 255, 0.16);
+  --guide-fill-line-hover: rgba(255, 255, 255, 0.22);
+  --guide-arrow: rgba(255, 255, 255, 0.1);
+  --guide-arrow-hover: rgba(255, 255, 255, 0.16);
+  --sheet: #161719;
+  --sheet-island: #161719;
+  --sheet-dot: #2a2d32;
+  --sheet-border: #2e3136;
+  --sheet-stroke: #4a4e56;
+  --sheet-track: #3c4048;
+  --sheet-unit: #2a2d31;
+  --sheet-blue: #2c4b80;
+  --sheet-key: #30d158;
+  --sheet-key-soft: #1f5a33;
+  --bg-gradient: linear-gradient(180deg, #1a1c1f 0%, #1a1c1f 100%);
+  --focus: 0 0 0 3px #3b82f673;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root { min-height: 100%; }
+/* while the window is resized or zoomed nothing eases: colours and lines change at once (lib/resizing.ts) */
+:root { scrollbar-color: var(--scroll-thumb) transparent; }
+/* Scroll areas: one thin scrollbar with no track everywhere (a window's body, the chat, a list), in the theme's own ink; the system's thick
+   track that shows with a mouse is not used. Safari 18.2 and later take the first two lines; older WebKit the pseudo-elements. */
+* { scrollbar-width: thin; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 8px; background: var(--scroll-thumb); background-clip: content-box; }
+*::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); background-clip: content-box; }
+:root[data-resizing] *, :root[data-resizing] *::before, :root[data-resizing] *::after { transition: none !important; }
+:root:not([data-app]) body { background: var(--site-page); }
+/* the site never gets narrower than a small iPhone (375 pt): a narrower browser window scrolls sideways instead */
+:root:not([data-app]) #root { min-width: 375px; }
+/* The iPhone and iPad apps are never scrolled as a page (the shell keeps the web view still on both, apps/apple WebController): the
+   document is fixed and #root, as tall as the visible screen (lib/appViewport.ts; above the keyboard when it is open), is the only
+   thing that scrolls. */
+:root:is([data-app='ios'], [data-app='ipados']), :root:is([data-app='ios'], [data-app='ipados']) body { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; }
+:root:is([data-app='ios'], [data-app='ipados']) #root { position: fixed; inset-inline: 0; top: var(--app-top, 0px); height: var(--app-h, 100dvh); min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: none; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, p, figure { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--blue-text); text-decoration: none; }
+a:hover { color: var(--blue-deep); }
+img, svg { display: block; }
+
+/* the ring is for controls: a window that holds the focus itself, when none of its controls has it (hooks/useModalFocus.ts), shows
+   none and keeps its own shadow and corners */
+:focus-visible:where(:not([data-holds-focus])) { outline: none; box-shadow: var(--focus); border-radius: var(--radius-control); }
+[data-holds-focus]:focus-visible { outline: none; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Switching light and dark: the old page fades into the new one as a whole (view transition, 0.35 s);
+   the elements' own colour transitions are held back meanwhile, so nothing changes on its own clock.
+   Browsers without view transitions glide every colour together instead. */
+.theme-fade *, .theme-fade *::before, .theme-fade *::after { transition: none !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; animation-timing-function: ease; }
+.theme-glide, .theme-glide *, .theme-glide *::before, .theme-glide *::after {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, fill 0.35s ease, stroke 0.35s ease, box-shadow 0.35s ease !important;
+}
+
+/* The Bridge mark drawing itself in (logo, “Create another bridge”, the Create button): under the full-colour links
+   lies a pale copy; when the mark's link or button is pointed at, lib/markDraw.ts sets data-drawing and the colour
+   draws itself over the pale links in 0.4 s, eased; the mark itself never moves. It always plays to the end; pointing
+   again only counts after it has finished. */
+[data-bridge-mark] { transform-origin: center; }
+[data-bridge-mark] [data-mark-base] { opacity: 0.3; }
+[data-bridge-mark] [data-mark-top] path { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+[data-bridge-mark][data-drawing] [data-mark-top] path { animation: markDraw 0.4s cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes markDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-bridge-mark][data-drawing] [data-mark-top] path { animation: none; }
+}
+
+/* Languages whose scripts Passwork does not have: the system's own fonts for that script, after Passwork for any Latin (docs/i18n/README.md) */
+:root:lang(zh-Hans) { --font: "Passwork", -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; --mono: "Passwork", ui-monospace, "SF Mono", Menlo, "PingFang SC", Consolas, monospace; }
+:root:lang(ja) { --font: "Passwork", -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Noto Sans JP", "Yu Gothic", Meiryo, system-ui, sans-serif; --mono: "Passwork", ui-monospace, "SF Mono", Menlo, "Hiragino Sans", Consolas, monospace; }
+:root:lang(ko) { --font: "Passwork", -apple-system, "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; --mono: "Passwork", ui-monospace, "SF Mono", Menlo, "Apple SD Gothic Neo", Consolas, monospace; }
+:root:lang(hi) { --font: "Passwork", -apple-system, "Kohinoor Devanagari", "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif; }
+:root:lang(ar) { --font: "Passwork", -apple-system, "SF Arabic", "Geeza Pro", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif; }
+/* Chinese and Japanese break between any two characters by the language's own rules; Korean breaks between words */
+:root:lang(zh-Hans), :root:lang(ja) { line-break: strict; }
+:root:lang(ko) { word-break: keep-all; }
+/* a code, a password, a link and a number read left to right whatever the page's direction */
+[dir='rtl'] code, [dir='rtl'] kbd, [dir='rtl'] [data-ltr] { direction: ltr; unicode-bidi: isolate; }
+/* code samples and terminals are English and read from the left, in every language */
+[dir='rtl'] pre { direction: ltr; text-align: left; unicode-bidi: isolate; }
+/* spacing between letters breaks the joining of Arabic and Devanagari */
+:root:lang(ar) *, :root:lang(hi) * { letter-spacing: normal !important; }
+
+/* Apple's text styles in the app (HIG, Typography, "Large" size): Body 17/22, Subhead 15/20, Footnote 13/18, Caption 1 12/16.
+   Secondary lines are Subhead or larger, the smallest is Footnote; the site keeps its own sizes. */
+:root[data-app] [class*='_tileTitle_'], :root[data-app] [class*='_introText_'], :root[data-app] :not([class*='_appFoot_']) > [class*='_appSidebarSettings_'] { font-size: 17px; line-height: 22px; }
+/* on a phone the Settings row is a tab of the bar at the foot and takes the bar's label size, as “Why it's safe” beside it (Layout.module.css) */
+:root[data-app] [class*='_tileText_'], :root[data-app] [class*='_tileTextMore_'], :root[data-app] [class*='_receiveText_'], :root[data-app] [class*='_receiveRest_'], :root[data-app] [class*='_codeLink_'], :root[data-app] [class*='_codeLinkStrong_'], :root[data-app] [class*='_attachBtn_'], :root[data-app] [class*='_attachHint_'] { font-size: 15px; line-height: 20px; }
+:root[data-app] [class*='_guideTitle_'] { font-size: 13px; line-height: 18px; }

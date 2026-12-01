@@ -1,0 +1,38 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.sealedMeta { font-size: 14px; color: var(--ink-3); }
+
+.sealedMeta strong { font-weight: 400; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.empty { margin: auto; color: var(--ink-3); font-size: 15px; text-align: center; }
+
+.bridgeSkeleton { display: flex; flex-direction: column; gap: 18px; padding: 2px 0 6px; }
+
+.skeletonHead { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; align-items: start; }
+
+/* Secret (read-only) view */
+/* The head of a shared secret: ← and the title; the words under the title */
+.secretHead { display: grid; grid-template-columns: 36px minmax(0, 1fr); grid-template-areas: 'back title' '. sub'; align-items: center; column-gap: 14px; }
+
+.secretHead.secretHeadSolo { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'title' 'sub'; }
+
+.secretBack { grid-area: back; }
+
+.secretHead .secretTitle { grid-area: title; }
+
+.secretHead .secretSub { grid-area: sub; }
+
+@media (max-width: 599px) {
+  /* phones: the words run the full width */
+  .secretHead { grid-template-areas: 'back title' 'sub sub'; column-gap: 12px; }
+}
+
+/* a title that takes two lines in a narrow pane splits them evenly, with no last word alone */
+.secretTitle { font-size: 24px; line-height: 30px; font-weight: 700; text-wrap: balance; }
+
+.secretSub { margin-top: 6px; font-size: 15px; line-height: 22px; color: var(--ink-2); }
+
+.secretList { display: flex; flex-direction: column; gap: 14px; margin-top: 22px; }
+
+@media (max-width: 599px) {
+  .secretTitle { font-size: 21px; line-height: 27px; }
+}

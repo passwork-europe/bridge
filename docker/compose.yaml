@@ -1,0 +1,249 @@
+# Self-hosted Bridge with nginx in front of it on ports 80 and 443. Settings are read from docker/.env: copy
+# docker/.env.example there and set BRIDGE_DOMAIN. The certificate comes from Let's Encrypt (COMPOSE_PROFILES=letsencrypt)
+# or from your own fullchain.pem and privkey.pem in docker/tls (BRIDGE_TLS_DIR). From the repository root:
+#   docker compose -f docker/compose.yaml up -d --build
+# or, with the published image of one release (BRIDGE_VERSION=X.Y.Z in docker/.env, as in the vX.Y.Z tags):
+#   docker compose -f docker/compose.yaml pull
+#   docker compose -f docker/compose.yaml up -d --no-build
+# Pin a release rather than latest: latest changes under you on the next pull.
+# Behind a proxy of your own, run Bridge alone: see docker/compose.own-proxy.yaml.
+# Leave BRIDGE_OFFICIAL_INSTANCE unset on your own copy.
+
+name: passwork-bridge
+
+# Every long-running container: no privilege, no file written outside its volumes and /tmp, and nothing gained by
+# running a setuid program (OWASP ASVS 5.0, 15.2.5). No core file if a process crashes. Logs kept in 5 files of 10 MB.
+x-hardening: &hardening
+  restart: unless-stopped
+  init: true
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  ulimits:
+    core: 0
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: "5"
+
+services:
+  bridge:
+    <<: *hardening
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        VERSION: ${BRIDGE_VERSION:-0.0.0}
+        REVISION: ${BRIDGE_REVISION:-unknown}
+    image: passwork/bridge:${BRIDGE_VERSION:-latest}
+    pull_policy: missing
+    # The image's own user; repeated here so that an image built another way still does not run as root.
+    user: "65532:65532"
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+    pids_limit: 256
+    # One core is enough for one Node process; BRIDGE_CPUS gives it more.
+    cpus: ${BRIDGE_CPUS:-1}
+    # No swap: the swap limit equals the memory limit. The files are on the disk (or in S3) and the records in MongoDB, so
+    # the process holds only the chunks of the requests in flight (4 MiB each) and Node itself.
+    mem_limit: ${BRIDGE_MEMORY_LIMIT:-1g}
+    memswap_limit: ${BRIDGE_MEMORY_LIMIT:-1g}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    # The chunks of files, owned by 65532 and closed to everybody else. The container stays read-only apart from this
+    # volume and /tmp. For S3 instead, set BRIDGE_BLOB_STORE=s3 and the BRIDGE_S3_* settings (docs/self-hosting.md).
+    volumes:
+      - blobs:/var/lib/bridge/blobs
+    secrets:
+      - mongo_bridge_password
+    networks:
+      - default
+      - store
+    # No port on the host: nginx reaches it over the Compose network.
+    environment:
+      # Bridges are in MongoDB, so a restart of Bridge or of MongoDB keeps them. There is no fallback to memory: with
+      # MongoDB away the server reports not ok and answers errors, it does not serve an empty store. The password is a
+      # Docker secret (docker/mongo.bridge.password), never an environment variable.
+      BRIDGE_MONGO_URL: mongodb://mongo:27017/bridge?replicaSet=rs0&authSource=bridge
+      BRIDGE_MONGO_USERNAME: bridge
+      BRIDGE_MONGO_PASSWORD_FILE: /run/secrets/mongo_bridge_password
+      BRIDGE_MONGO_DATABASE: bridge
+      BRIDGE_BLOB_DIR: /var/lib/bridge/blobs
+      # 1: nginx is the only proxy, and with BRIDGE_BEHIND_CLOUDFLARE=1 it has already taken the client's address
+      # from Cloudflare.
+      BRIDGE_TRUST_PROXY: ${BRIDGE_TRUST_PROXY:-1}
+      BRIDGE_LOG_LEVEL: info
+      # Ciphertext kept over all bridges, on the disk volume and in MongoDB (2 GiB by default): size the volume for it
+      # BRIDGE_MAX_STORAGE_BYTES: "2147483648"
+      # BRIDGE_MAX_FILE_BYTES: "104857600"
+      # BRIDGE_MAX_TTL_SECONDS: "604800"
+      # BRIDGE_MAX_VIEWS: "100"
+      # BRIDGE_RATE_LIMIT_PER_MINUTE: "120"
+      # BRIDGE_CHUNK_RATE_LIMIT_PER_MINUTE: "600"
+    # An APNs key stays on the host, in its own directory, readable by group 65532 only, and is mounted read-only.
+    # It is never baked into the image and it is not placed next to the MongoDB secrets.
+    #   - ./apns:/run/apns:ro   (under volumes: above)
+    #   BRIDGE_APNS_KEY_FILE: /run/apns/apns.p8
+
+  # The records of bridges. MongoDB 8 (Community, SSPL; the image is not part of the Bridge image), as its
+  # unprivileged user, journal on, a one-node replica set, and no port on the host (docker/mongo). Only on `store`.
+  mongo:
+    <<: *hardening
+    image: mongo:8.0.38@sha256:479e85ced54ffb8a40dade1dcde2da2a9ae858515b9415e9cc54bfb8f0575d01
+    # 999 is the image's mongodb user, group 65532 is Bridge's. On Linux the key file and the admin password are
+    # owned by 999:0 and mode 0400, so only MongoDB can read them. The bridge password is 0:65532 and mode 0640.
+    user: "999:65532"
+    entrypoint: ["/bin/bash", "/etc/bridge/mongo/start.sh"]
+    command: []
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+    pids_limit: 512
+    cpus: 1
+    # Above the WiredTiger cache in docker/mongo/start.sh (0.5 GB), so a full cache is not an OOM kill of the records.
+    mem_limit: 1g
+    memswap_limit: 1g
+    secrets:
+      - mongo_keyfile
+      - mongo_admin_password
+      - mongo_bridge_password
+    environment:
+      HOME: /tmp
+      MONGO_KEYFILE_FILE: /run/secrets/mongo_keyfile
+      MONGO_ADMIN_PASSWORD_FILE: /run/secrets/mongo_admin_password
+      MONGO_BRIDGE_PASSWORD_FILE: /run/secrets/mongo_bridge_password
+      MONGO_REPL_HOST: mongo:27017
+    volumes:
+      - ./mongo:/etc/bridge/mongo:ro
+      - mongo-data:/data/db
+    networks:
+      - store
+    healthcheck:
+      test: ["CMD", "/bin/bash", "/etc/bridge/mongo/healthcheck.sh"]
+      interval: 10s
+      timeout: 10s
+      start_period: 40s
+      retries: 5
+
+  # TLS for Bridge (docker/nginx). The official image of the stable branch, run as its unprivileged user 101 with a
+  # configuration that writes only to /tmp. It listens on 8080 and 8443 inside.
+  nginx:
+    <<: *hardening
+    image: nginx:1.30.8-alpine-slim@sha256:e9eaa7298465eab06d618c51556fdcf3fb5061f9ff40bd28ee898fbd7ee7f900
+    user: "101:101"
+    entrypoint: ["/bin/sh", "/etc/nginx/bridge/start.sh"]
+    command: []
+    # The image stops gracefully on SIGQUIT and would wait for the hour-long event streams.
+    stop_signal: SIGTERM
+    depends_on:
+      bridge:
+        condition: service_healthy
+    tmpfs:
+      - /tmp:size=16m,mode=1777,noexec,nosuid,nodev
+    pids_limit: 64
+    cpus: 1
+    mem_limit: 256m
+    memswap_limit: 256m
+    ports:
+      - "${BRIDGE_HTTP_PORT:-80}:8080"
+      - "${BRIDGE_HTTPS_PORT:-443}:8443"
+    environment:
+      BRIDGE_DOMAIN: ${BRIDGE_DOMAIN:-}
+      BRIDGE_TLS_MIN_VERSION: ${BRIDGE_TLS_MIN_VERSION:-1.3}
+      # Off unless set: only then does nginx believe CF-Connecting-IP, and only from Cloudflare's ranges.
+      BRIDGE_BEHIND_CLOUDFLARE: ${BRIDGE_BEHIND_CLOUDFLARE:-0}
+    volumes:
+      - ./nginx:/etc/nginx/bridge:ro
+      - ${BRIDGE_TLS_DIR:-./tls}:/etc/bridge/tls:ro
+      - acme:/var/www/acme:ro
+      - lego:/var/lib/lego:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8081/health"]
+      interval: 30s
+      timeout: 3s
+      start_period: 10s
+      retries: 3
+
+  # Once, before lego: hands the two volumes to uid 101, which lego runs as and nginx reads them as. Nothing else in
+  # this file runs as root, and this only with the one capability it needs.
+  acme-init:
+    image: nginx:1.30.8-alpine-slim@sha256:e9eaa7298465eab06d618c51556fdcf3fb5061f9ff40bd28ee898fbd7ee7f900
+    profiles: [letsencrypt]
+    user: "0:0"
+    entrypoint: ["chown", "101:101", "/var/www/acme", "/var/lib/lego"]
+    command: []
+    restart: "no"
+    network_mode: none
+    read_only: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - acme:/var/www/acme
+      - lego:/var/lib/lego
+
+  # Let's Encrypt (docker/lego/run.sh). Its account key and the certificates stay in the lego volume.
+  lego:
+    <<: *hardening
+    image: goacme/lego:v5.7.0@sha256:9fe6151508c0e1ddc51a6d3e474353520f4b008782bf0c6d31676da72e6d4766
+    profiles: [letsencrypt]
+    user: "101:101"
+    entrypoint: ["/bin/sh", "/etc/bridge/lego/run.sh"]
+    command: []
+    depends_on:
+      acme-init:
+        condition: service_completed_successfully
+      nginx:
+        condition: service_healthy
+    tmpfs:
+      - /tmp:size=16m,mode=1777,noexec,nosuid,nodev
+    pids_limit: 32
+    cpus: 0.5
+    mem_limit: 128m
+    memswap_limit: 128m
+    environment:
+      BRIDGE_DOMAIN: ${BRIDGE_DOMAIN:-}
+      BRIDGE_ACME_EMAIL: ${BRIDGE_ACME_EMAIL:-}
+      BRIDGE_ACME_SERVER: ${BRIDGE_ACME_SERVER:-letsencrypt}
+    volumes:
+      - ./lego:/etc/bridge/lego:ro
+      - acme:/var/www/acme
+      - lego:/var/lib/lego
+
+secrets:
+  # The replica-set key and two passwords. Create once. On Linux, Compose bind-mounts each file with the host's
+  # owner and mode. MongoDB is uid 999 (group 65532) and Bridge is uid 65532, and Bridge is given only the bridge
+  # password. The key file is also copied to mode 0400 inside the container (docker/mongo/start.sh):
+  #   openssl rand -base64 128 > docker/mongo.keyfile
+  #   openssl rand -base64 32 > docker/mongo.admin.password
+  #   openssl rand -base64 32 > docker/mongo.bridge.password
+  #   sudo chown 999:0 docker/mongo.keyfile docker/mongo.admin.password
+  #   sudo chmod 400 docker/mongo.keyfile docker/mongo.admin.password
+  #   sudo chown 0:65532 docker/mongo.bridge.password
+  #   sudo chmod 640 docker/mongo.bridge.password
+  # They are not committed (.gitignore). The admin password is only for the first setup of the database, and for
+  # rotating that password (docs/self-hosting.md). A numeric uid needs no matching name in /etc/group.
+  mongo_keyfile:
+    file: ./mongo.keyfile
+  mongo_admin_password:
+    file: ./mongo.admin.password
+  mongo_bridge_password:
+    file: ./mongo.bridge.password
+
+networks:
+  # nginx and lego stay on the default network. MongoDB is only on `store`, so nginx cannot reach it.
+  store:
+    internal: true
+
+volumes:
+  acme:
+  lego:
+  # Records (the journal) and the chunks of files: keep both, back up neither longer than a bridge lives.
+  mongo-data:
+  blobs:

@@ -1,0 +1,8 @@
+.env
+# the web client, copied here by `npm run build:apple`
+Bridge/web/
+# Xcode's own state
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/

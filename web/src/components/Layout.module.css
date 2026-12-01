@@ -1,0 +1,575 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-gradient);
+  overflow: hidden;
+}
+
+/*
+ * Dot field (see DotField.tsx): the design's grid of circles (--dot) with
+ * their own opacities, anchored top-right as in the XD file. It is fixed to
+ * the screen; the canvas itself shows the dots only in one field from the
+ * top-right corner (on phones also a trace at the bottom left), so it never
+ * reads as a fill, and lets the pointer's ripples light them anywhere — down to the very bottom of
+ * the screen: since 0.22.3 the footer is transparent, so no edge cuts the field.
+ */
+.dots {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+:global([data-theme='dark']) .dots,
+:global([data-theme='auto'][data-system='dark']) .dots { mix-blend-mode: screen; }
+
+.wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1112px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.main { flex: 1; }
+.mainCompact { padding-top: 20px; padding-bottom: 24px; }
+/*
+ * Beside a wide screen the footer rests at the bottom of the window, and when the window is short it comes no closer to
+ * the app window than the header stands above it (60 px from the window to the footer's words).
+ */
+@media (min-width: 901px) {
+  .mainCompact { padding-bottom: 0; }
+  .mainCompact + .footer { margin-top: 28px; }
+}
+
+/* Header */
+.header {
+  /* the header's height, which the menu under it starts from (the narrow header below) */
+  --header-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--header-height);
+  padding-top: 1px;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; color: inherit; }
+.brand:hover { color: inherit; }
+/* on hover the mark draws itself in: lib/markDraw.ts and global.css */
+.logo svg { flex: none; }
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 27px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  background: var(--logo);
+  color: var(--logo-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.by { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+.nav { display: flex; align-items: center; gap: 43px; }
+/* a link's hover and active pill reaches past its words, but takes no room: the gaps between the words and the
+   button are all the same */
+.nav > .navLink { margin: 0 -14px; padding: 0 14px; }
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 35px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.navLink:hover { color: var(--blue-text); }
+.navLinkActive { background: rgba(37, 99, 235, 0.08); color: var(--blue-deep); }
+.source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 35px;
+  padding: 0 16px;
+  border: 1px solid var(--source-line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 400;
+}
+.source:hover { background: var(--tint); color: var(--ink); }
+.sourceText { display: inline; }
+/* the menu button of a narrow window (hidden from 901 px, where the links stand in the header) */
+.menuButton { display: none; }
+.menu { display: none; }
+/* the page under the open phone menu stays put */
+:global(html[data-menu='open']), :global(html[data-menu='open'] body) { overflow: hidden; }
+
+/*
+ * Footer: two calm rows of one type size — what Bridge is and the links, then
+ * the legal line, the signature and the appearance switch — with one hairline
+ * between them. No background of its own: the dots run on under it (since 0.22.3).
+ */
+.footer {
+  position: relative;
+  margin-top: 72px;
+  padding: 32px 0 30px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-3);
+}
+.footerRow { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px; padding-top: 20px; border-top: 1px solid var(--line); }
+/* what Bridge is, one quiet centred line under the tool */
+.tagline { margin: 32px 0 0; text-align: center; text-wrap: balance; font-size: 14px; line-height: 20px; color: var(--ink-3); }
+.footerStart { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+/* a quiet text link beside the switches: the manifesto */
+.footerLink { color: var(--ink-2); text-decoration: none; }
+.footerLink:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+/* “Download” in the header, before “For developers”: a word like the others; on a phone a download glyph */
+.navAppGlyph { display: none; flex: none; }
+/* The signature is a link to passwork.pro: at rest a quiet line with a black heart; on hover a soft pill
+   comes up around it, the heart turns red and beats and a small arrow slides in */
+.footerLove {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: -6px -10px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: inherit;
+  line-height: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.footerLove:hover, .footerLove:focus-visible { background: var(--paper); color: var(--ink); box-shadow: var(--shadow-pill); }
+.footerLove:focus-visible { outline: none; box-shadow: var(--focus); }
+.footerOut { flex: none; margin-inline-start: -2px; opacity: 0; transform: translate(-4px, 3px); transition: opacity 0.2s ease, transform 0.2s ease; }
+.footerLove:hover .footerOut, .footerLove:focus-visible .footerOut { opacity: 1; transform: none; }
+.heart { flex: none; color: var(--ink); transform-origin: 50% 60%; transition: color 0.2s ease; }
+.footerLove:hover .heart, .footerLove:focus-visible .heart { color: var(--red); animation: heartbeat 1.6s ease-in-out infinite; }
+@keyframes heartbeat {
+  0%, 18%, 36%, 100% { transform: scale(1); }
+  9%, 27% { transform: scale(1.18); }
+}
+/* Appearance: three small icons in one track, the chosen one tinted */
+.themeSwitch { position: relative; display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line-soft); border-radius: 999px; background: var(--paper); }
+.themeOption { display: inline-flex; width: 26px; height: 26px; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: transparent; color: var(--ink-3); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease; }
+.themeOption svg { transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1); }
+.themeOption:hover { background: var(--tint); color: var(--ink); }
+.themeOption:hover svg { transform: scale(1.15); }
+.themeOption[aria-checked='true'] { background: var(--tint-2); color: var(--ink); }
+/* Pointing at an option: a small plain card above the track (no pointer) with a miniature of Bridge in that theme — a card of the page's own theme, not a hint: white in light, the card grey in dark */
+.themePeek {
+  position: absolute;
+  z-index: 40;
+  bottom: calc(100% + 12px);
+  inset-inline-start: -1px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--line-card);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 12px 32px rgba(30, 35, 57, 0.14), 0 2px 6px rgba(30, 35, 57, 0.06);
+  pointer-events: none;
+  transform-origin: var(--peek-at) 100%;
+  animation: peekIn 0.16s cubic-bezier(0.32, 0.72, 0, 1);
+}
+/* the miniature is the app window alone; its own hairline is its frame */
+.themePeekLabel { padding: 0 2px 1px; font-size: 12px; line-height: 15px; color: var(--ink-2); white-space: nowrap; }
+@keyframes peekIn { from { opacity: 0; transform: translateY(4px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .footerLove:hover .heart, .footerLove:focus-visible .heart { animation: none; }
+  .themePeek { animation: none; }
+  .themeOption svg { transition: none; }
+  .footerOut { transition: none; }
+}
+
+/*
+ * The narrow header, a phone's and that of any window of 900 px and under, as Apple's site has one: the brand, then plain glyphs with no
+ * frames, each a 48 px target, and the links in a menu that covers the screen. The links stand in the header only where they fit
+ * beside the brand on one line in every language: Spanish takes 858 px with the letters' own widths and 864 px with whole pixels
+ * (e2e/header.spec.ts), and a word of a link never breaks onto a second line. 901 px is where the page changes its layout too (above).
+ */
+@media (max-width: 900px) {
+  .nav { gap: 0; margin-inline-end: -10px; }
+  .nav > .navLink { display: none; }
+  .menuButton,
+  .source {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  /* glyphs no taller than the Bridge badge (27 px), inside a 48 px target */
+  .menuButton > svg,
+  .source > svg { display: block; flex: none; width: 24px; height: 24px; }
+  .menuButton:hover,
+  .source:hover { background: transparent; color: var(--ink-3); }
+  .menuButton:focus-visible,
+  .source:focus-visible { outline: none; box-shadow: var(--focus); }
+  .sourceText { display: none; }
+  /* the two lines meet in a cross */
+  .menuGlyph path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transform-origin: 10px 10px; transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1); }
+  .menuGlyphOpen path:first-child { transform: translateY(3px) rotate(45deg); }
+  .menuGlyphOpen path:last-child { transform: translateY(-3px) rotate(-45deg); }
+  /* the menu covers the screen under the header, on the page's own surface; its words start 16 px under the header */
+  .header { position: relative; z-index: var(--z-header); }
+  .brand, .nav { position: relative; z-index: 3; }
+  .menu {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    padding: calc(var(--header-height) + 16px) 24px calc(24px + env(safe-area-inset-bottom));
+    background: var(--site-page);
+    animation: menuFade 0.24s ease;
+  }
+  .menuList { margin: 0; padding: 0; list-style: none; }
+  .menuList li { opacity: 0; animation: menuItem 0.42s cubic-bezier(0.32, 0.72, 0, 1) forwards; animation-delay: calc(60ms + var(--i) * 45ms); }
+  .menuRow { display: block; width: 100%; padding: 9px 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.01em; text-align: start; text-decoration: none; cursor: pointer; transition: color 0.15s ease; }
+  .menuRow:hover { color: var(--ink-3); }
+  .menuRow:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 8px; }
+}
+
+/* A phone: the header is lower and its brand a little smaller, the footer closer */
+@media (max-width: 640px) {
+  .header { --header-height: 56px; }
+  .brand { gap: 8px; }
+  .by { font-size: 11px; letter-spacing: 0.08em; }
+  .footer { margin-top: 20px; padding: 16px 0 20px; }
+  .mainCompact { padding-bottom: 0; }
+  /* the appearance switch on the left, the signature on the right edge */
+  .footerRow { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; }
+  /* no pointer on a phone: the signature is plain words on the edge, without the pill's padding */
+  .footerRow > .footerLove { margin: 0; padding: 0; }
+  .footerRow > .footerLove .footerOut { display: none; }
+  .footerRow > .footerLove:hover { background: none; box-shadow: none; }
+}
+
+/*
+ * Inside another site's frame (lib/embed.ts): no header, footer or dots — the tool on a clear background, with room
+ * for the card's shadow, and a quiet credit under it that opens Bridge in a new tab.
+ */
+:global(html[data-embed]),
+:global(html[data-embed]:not([data-app]) body) { background: transparent; }
+/* the same colour scheme as any parent page, so the browser keeps the frame see-through in the dark too */
+:global(html[data-embed]) { color-scheme: normal !important; }
+/* the page is as tall as the tool, not the frame, so the height it reports is the tool's */
+:global(html[data-embed]),
+:global(html[data-embed] body),
+:global(html[data-embed] #root) { min-height: 0; }
+/* a frame that sizes itself: the tool gets room to breathe on the page that shows it, enough for its shadow too */
+.embed { display: flex; flex-direction: column; align-items: stretch; padding: 40px 40px 24px; }
+@media (max-width: 767px) { .embed { padding: 16px 16px 16px; } }
+/* ?embed=1: the frame has its own size — the tool sits in the middle of it, 36px from the edges (32px on a phone) */
+:global(html[data-embed='fill']),
+:global(html[data-embed='fill'] body),
+:global(html[data-embed='fill'] #root) { min-height: 100vh; min-height: 100dvh; }
+:global(html[data-embed='fill']) .embed { min-height: 100vh; min-height: 100dvh; justify-content: center; padding: 36px; }
+:global(html[data-embed='fill']) .embedMain { flex: 0 0 auto; }
+@media (max-width: 767px) { :global(html[data-embed='fill']) .embed { padding: 32px; } }
+:global(html[data-embed='fill']) .embedMain > :first-child { margin-top: 0; }
+.embedMain { width: 100%; }
+.embedMain > :first-child { margin-top: 0; }
+.embedCredit { display: inline-flex; align-items: center; gap: 6px; align-self: center; margin-top: 12px; padding: 4px 10px; border-radius: var(--radius-pill); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); text-decoration: none; transition: color 0.15s ease, background-color 0.15s ease; }
+.embedCredit:hover { color: var(--ink); background: color-mix(in srgb, var(--tint) 60%, transparent); }
+
+/*
+ * The native app (lib/app.ts): the tool fills the window, as an app does — no brand, no links, no footer; the dots run behind it as on the site.
+ * Wide windows: the guide is a sidebar on the left (on the Mac under the window's own buttons, the title bar hidden)
+ * with a Settings row at its foot. Phones, tablets and narrow windows: the screen starts with its own title, as
+ * everywhere, and the first screen ends in “Why it's safe” and the Settings row, at the foot of the screen.
+ */
+.appShell { position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); background: var(--paper); }
+.appShellMain { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+/* the iPhone and iPad apps: the shell is as tall as the visible screen, so the keyboard shortens it (lib/appViewport.ts) */
+:global(html[data-app='ios']) .appShell, :global(html[data-app='ipados']) .appShell { min-height: var(--app-h, 100dvh); }
+/* a screen that fits does not move: no rubber band (the shell keeps it from bouncing too, apps/apple) */
+:global(html[data-app]), :global(html[data-app]) body { overscroll-behavior: none; }
+.appSidebarSettings {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.appSidebarSettings:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.45); }
+@media (min-width: 901px) {
+  /* level with the “Visible nearby …” line across the window, its gear on the edge of the steps' circles and the
+     card above (the sidebar's padding); under the pointer only its colour changes, as a link's does */
+  .appSidebarSettings {
+    position: fixed;
+    z-index: 20;
+    inset-inline-start: 28px;
+    bottom: calc(var(--app-foot) + env(safe-area-inset-bottom));
+    height: var(--app-foot-row);
+    color: var(--guide-ink-2);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .appSidebarSettings:hover { color: var(--guide-blue-text); }
+}
+/* below the first screen's “Why it's safe”, last on the screen (the shell is a column; the row goes after the page) */
+@media (max-width: 900px) {
+  .appSidebarSettings {
+    order: 2;
+    align-self: flex-start;
+    min-height: 44px;
+    margin: 0 0 calc(10px + env(safe-area-inset-bottom)) 0;
+    margin-inline-start: max(28px, env(safe-area-inset-left));
+    color: var(--ink-2);
+    font-size: 17px;
+    line-height: 22px;
+  }
+  .appSidebarSettings svg { width: 20px; height: 20px; }
+  .appSidebarSettings:hover { color: var(--blue-text); }
+  .appSidebarSettings[data-home='false'] { display: none; }
+  :global(html:not([data-frame])) .appShell:has(.appSidebarSettings[data-home='true']) .appShellMain { flex: 1 0 auto; }
+}
+/* the row around Settings: no box of its own until a phone puts “Why it's safe” beside it */
+.appFoot { display: contents; }
+.appFootHow, .appFootScan, .appFootChats { display: none; }
+@media (max-width: 599px) {
+  /* a phone: the foot of the first screen is a native tab bar — blurred glass, a hairline on top, two equal items with
+     the icon over a short label, the home indicator's room under them — so nothing crowds the screen's rounded corners */
+  /* a phone: the foot of the first screen is a floating plate, as iOS 27's tab bars are — rounded to a capsule, blurred
+     glass, a soft shadow, lifted off the screen's edges and the home indicator — with three icons and no words (each
+     keeps its name for VoiceOver): Settings, Nearby, Why it's safe, all the same size and weight */
+  .appFoot { position: fixed; z-index: 20; inset-inline: calc(16px + env(safe-area-inset-left)) calc(16px + env(safe-area-inset-right)); bottom: calc(8px + env(safe-area-inset-bottom)); height: 64px; box-sizing: border-box; display: flex; align-items: center; padding: 6px; border-radius: 32px; background: color-mix(in srgb, var(--paper) 62%, transparent); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16), 0 0 0 0.5px var(--line, rgba(128, 128, 128, 0.35)); }
+  .appFoot[data-home='false'] { display: none; }
+  .appFoot .appSidebarSettings, .appFootScan, .appFootChats, .appFootHow { order: 0; flex: 1; display: inline-flex; align-items: center; justify-content: center; height: 52px; min-height: 44px; margin: 0; padding: 0; border: 0; border-radius: 26px; background: transparent; color: var(--ink-2); font: inherit; cursor: pointer; text-decoration: none; transition: color 0.15s ease, background-color 0.15s ease; }
+  .appFoot .appSidebarSettings svg, .appFootScan svg, .appFootChats svg, .appFootHow svg { width: 32px; height: 32px; stroke-width: 1.6; }
+  .appFootText { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .appFoot .appSidebarSettings:hover, .appFootScan:hover, .appFootChats:hover, .appFootHow:hover { color: var(--blue-text); }
+  .appFoot .appSidebarSettings:active, .appFootScan:active, .appFootChats:active, .appFootHow:active { background: color-mix(in srgb, var(--ink-2) 12%, transparent); }
+  .appFoot .appSidebarSettings:focus-visible, .appFootScan:focus-visible, .appFootChats:focus-visible, .appFootHow:focus-visible { outline: none; box-shadow: inset 0 0 0 3px rgba(59, 130, 246, 0.45); }
+  .appFootHow { display: inline-flex; }
+  .appFootChats { display: inline-flex; }
+  .appFootChats[aria-current='page'] { color: var(--blue-text); }
+  /* the first screen sits on the grey of the screen, as an iOS list does (pages.module.css); the bar's room at its foot */
+  :global(html:not([data-frame])) .appShell:has(.appSidebarSettings[data-home='true']) { padding-bottom: calc(80px + env(safe-area-inset-bottom)); background: var(--site-page) var(--bg-gradient); }
+}
+:global(html[data-app]) {
+  /* the guide's width: what the tool's pane leaves of the card, up to 300 pt (docs/specs/app-frame.md, FRAME-PANE-06). The pane
+     keeps the 438 pt of its wide layout. A window with no room for that beside a guide keeps the 369 pt of the pane's compact layout,
+     a phone's width (FRAME-PANE-07), and there the guide stops at 264 pt. Percentages are of the card, so a frame, a strip or a
+     gutter beside it is counted without a rule for each. The least it comes to is 231 pt, in the Mac's window of 600 pt; a frame shows
+     the guide only where it has 240 pt (pages.module.css, FRAME-PANE-02). */
+  --app-sidebar: clamp(231px, max(100% - 438px, min(100% - 369px, 264px)), 300px);
+  /* the foot of the window, shared by the tool and the sidebar: the space under the last line, the line's height */
+  --app-foot: 30px;
+  --app-foot-row: 20px;
+}
+/* beside the system's strip or the rail's gutter the guide shows only where the pane has its 438 pt (pages.module.css, FRAME-PANE-02):
+   the pane is never compact there, so the guide makes no room for a compact one */
+:global(html[data-bar]) { --app-sidebar: clamp(240px, 100% - 438px, 300px); }
+@media (orientation: landscape) {
+  :global(html[data-frame]:not([data-bar])) { --app-sidebar: clamp(240px, 100% - 438px, 300px); }
+}
+/* A narrow Mac window: the page starts under the window's buttons */
+@media (max-width: 900px) {
+  :global(html[data-app='macos']) .appShell { padding-top: 28px; }
+}
+/* and where the guide stands beside the tool there, the Settings row under the card starts on the line the guide's words start on, on
+   the side the language starts from: the guide's own margin (pages.module.css, FRAME-PANE-06), 20 pt up to a guide of 264 pt and 28 pt
+   from one of 300 pt. The Mac's card is its window, 438 pt wider than the guide between the two: a window of 702 to 738 pt */
+@media (min-width: 600px) and (max-width: 900px) {
+  :global(html[data-app='macos']) .appSidebarSettings { margin-inline: clamp(20px, 22.222vw - 136px, 28px) 0; }
+}
+/* The download window: the app icon, a line, the main button for this device, then the other apps as rows */
+.download { position: relative; width: min(100%, 420px); padding: 32px 28px 22px; text-align: center; }
+.downloadClose { position: absolute; top: 14px; inset-inline-end: 14px; display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--fill-soft); color: var(--ink-2); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+.downloadClose:hover { color: var(--ink); background: var(--tint-2); }
+.downloadIcon { display: block; margin: 0 auto; border-radius: 13px; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25); }
+.downloadTitle { margin-top: 16px; font-size: 22px; line-height: 28px; font-weight: 700; }
+.downloadText { margin-top: 6px; color: var(--ink-2); font-size: 15px; line-height: 21px; }
+.downloadMain { width: 100%; margin-top: 22px; text-decoration: none; }
+.downloadMain:hover { text-decoration: none; }
+.downloadCaptionIn { animation: captionIn 0.3s ease-out; }
+@keyframes captionIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .downloadCaptionIn { animation: none; } }
+.downloadCaption { margin-top: 12px; text-align: center; font-size: 13px; line-height: 18px; color: var(--ink-3); }
+.downloadList { margin: 18px 0 0; padding: 0; list-style: none; text-align: start; }
+/* each row keeps 4 px clear of the lines between them, so a hovered row's pill never touches a line */
+.downloadList li { padding: 4px 0; }
+.downloadList li + li { border-top: 1px solid var(--line-soft); }
+.downloadRow { display: flex; align-items: center; gap: 14px; padding-block: 8px 8px; padding-inline: 8px 4px; border-radius: 10px; color: var(--ink); }
+.downloadDevice { display: inline-flex; flex: none; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 10px; background: var(--tint); color: var(--blue-text); }
+.downloadSoon { flex: none; padding: 3px 10px; border: 1px solid var(--line-soft); border-radius: 999px; background: var(--paper-2); color: var(--ink-3); font-size: 12px; line-height: 16px; font-weight: 700; }
+.downloadName { display: flex; flex: 1; flex-direction: column; font-size: 15px; line-height: 20px; font-weight: 700; }
+.downloadRequires { font-size: 13px; line-height: 18px; font-weight: 400; color: var(--ink-3); }
+/* the settings sheet: the appearance, then the server */
+/* on a phone the settings come up from the bottom, as an iOS sheet */
+@media (max-width: 599px) {
+  :global(html[data-app]) div:has(> .settings) { align-items: end; padding: 0; }
+  :global(html[data-app]) .settings { width: 100%; padding-bottom: calc(24px + var(--safe-bottom)); border-start-start-radius: 18px; border-start-end-radius: 18px; border-end-end-radius: 0; border-end-start-radius: 0; animation: settingsUp 0.35s cubic-bezier(0.32, 0.72, 0, 1); }
+  :global(html[data-app]) .settings button[type='submit'] { width: 100%; min-height: 46px; }
+}
+/* iPhone Duo and iPad: the same sheet from the bottom, as wide as a form sheet, never taller than the screen (its Done is reached by scrolling the sheet) */
+@media (min-width: 600px) {
+  :global(html[data-app='ios']) div:has(> .settings), :global(html[data-app='ipados']) div:has(> .settings) { align-items: end; justify-content: center; padding: 0; }
+  :global(html[data-app='ios']) .settings, :global(html[data-app='ipados']) .settings { width: min(100%, 540px); max-height: calc(100% - 16px - var(--safe-top)); padding-bottom: calc(24px + var(--safe-bottom)); border-start-start-radius: 18px; border-start-end-radius: 18px; border-end-end-radius: 0; border-end-start-radius: 0; animation: settingsUp 0.35s cubic-bezier(0.32, 0.72, 0, 1); }
+  :global(html[data-app='ios']) .settings.settingsLeaving, :global(html[data-app='ipados']) .settings.settingsLeaving { animation: settingsDown 0.28s cubic-bezier(0.32, 0.72, 0, 1) forwards; }
+  :global(html[data-app='ios']) .settingsLeavingDim, :global(html[data-app='ipados']) .settingsLeavingDim { animation: settingsDim 0.28s ease forwards; }
+  :global(html[data-app='ios']) .settings::before, :global(html[data-app='ipados']) .settings::before { content: ''; display: block; width: 36px; height: 5px; margin: -10px auto 14px; border-radius: 3px; background: var(--grabber); }
+}
+/* iPhone Duo (html[data-bar], lib/appFrame.ts): the sheet keeps out of the system's strip, where the camera, the clock and the battery are; the strip is hardware, hence left and right */
+:global(html[data-bar]) div:has(> .settings) { padding-left: var(--safe-left); padding-right: var(--safe-right); }
+@keyframes menuItem { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes menuFade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .menu, .menuList li { animation: none; opacity: 1; } .menuGlyph path { transition: none; } }
+@keyframes settingsUp { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes settingsDown { from { transform: none; } to { transform: translateY(100%); } }
+@keyframes settingsDim { from { opacity: 1; } to { opacity: 0; } }
+@media (max-width: 599px) {
+  :global(html[data-app='ios']) .settings.settingsLeaving { animation: settingsDown 0.28s cubic-bezier(0.32, 0.72, 0, 1) forwards; }
+  :global(html[data-app='ios']) .settingsLeavingDim { animation: settingsDim 0.28s ease forwards; }
+  /* the grabber of an iOS sheet, in an iPad's narrow window too (its form sheet above has one) */
+  :global(html[data-app='ios']) .settings::before, :global(html[data-app='ipados']) .settings::before { content: ''; display: block; width: 36px; height: 5px; margin: -10px auto 14px; border-radius: 3px; background: var(--grabber); }
+}
+@media (prefers-reduced-motion: reduce) { :global(html[data-app]) .settings { animation: none; } }
+.settings { width: min(100%, 460px); }
+/* the whole window scrolls as one page, with no bar and no buttons that stay: the title, the groups and Done are one column */
+form.settings { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+form.settings::-webkit-scrollbar { display: none; }
+form.settings > div { flex: none; overflow: visible; }
+.settingsGroup { display: flex; flex-direction: column; gap: 8px; margin-top: 28px; }
+/* room before Done */
+.settings > .modalActions { margin-top: 32px; }
+.settingsGroup > label { margin-top: 0; }
+/* both headings alike: the segmented control brings its own small grey label, set here like the field label */
+.settingsGroup > div > p:first-child { font-size: 14px; line-height: 18px; font-weight: 700; color: var(--ink); }
+.settingsReset { padding: 0; border: 0; background: none; color: var(--blue-text); font: inherit; cursor: pointer; }
+.settingsReset:hover { color: var(--blue-deep); }
+/* long-pressing a link in the app must not offer to open it in Safari, and a tap needs no grey flash: every control has its own pressed state */
+:global(html[data-app]) a, :global(html[data-app]) button { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+/* the pressed state, the same everywhere on a phone or tablet: a control dims the moment a finger is on it and comes back when it lifts (low specificity, so a control with its own pressed look keeps it) */
+:where(html[data-app='ios'], html[data-app='ipados']) :where(a, button, [role='button'], [role='tab']):not(:disabled):active { opacity: 0.62; transition: opacity 0s; }
+/* the interface is not text: a long press on a heading, a label, a tab or the bar selects nothing and shows no menu; what a person typed or received (fields, secrets, messages) stays selectable */
+:global(html[data-app='ios']) :where(h1, h2, h3, label, nav, button, [role='tab'], [role='tablist']), :global(html[data-app='ipados']) :where(h1, h2, h3, label, nav, button, [role='tab'], [role='tablist']) { -webkit-user-select: none; user-select: none; }
+:global(html[data-app='ios']) img, :global(html[data-app='ios']) svg, :global(html[data-app='ipados']) img, :global(html[data-app='ipados']) svg { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+:global(html[data-app='ios']) img, :global(html[data-app='ipados']) img { -webkit-user-drag: none; }
+/* iOS may enlarge text on its own when the phone turns; the layout is set for the size it has */
+:global(html[data-app='ios']), :global(html[data-app='ipados']) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* the Mac: the arrow, not the text cursor, over the interface — fields and secrets keep the I-beam */
+:global(html[data-app='macos']) body { cursor: default; }
+
+/* Wide but short (a Mac window made low): the Settings row is no longer pinned to the window's foot, where it would lie
+   over the steps; it comes last on the screen, as in a narrow window */
+@media (min-width: 600px) and (max-height: 560px) {
+  .appSidebarSettings {
+    position: static;
+    order: 2;
+    align-self: flex-start;
+    height: auto;
+    min-height: 44px;
+    margin: 0 0 calc(10px + env(safe-area-inset-bottom)) 0;
+    margin-inline-start: max(28px, env(safe-area-inset-left));
+  }
+  :global(html:not([data-frame])) .appShell:has(.appSidebarSettings[data-home='true']) .appShellMain { flex: 1 0 auto; }
+}
+/*
+ * The frame and the rail of the iPhone and iPad apps (lib/appFrame.ts marks <html>).
+ *
+ * html[data-frame] — a window of 600 pt or wider, and iPhone Duo at any width. The app stands as the tool stands on the
+ * site: one card on the dotted page (pages.module.css draws the card), with its controls beside it in a rail of glass
+ * capsules, as the bars of Apple's own apps are. The first capsule is what to send or receive, the open tool marked;
+ * the second is Scan, Settings and “Why it's safe”: the three of the phone's bar at the foot, in the same order. The
+ * frame and the rail keep their place and size on every screen; a screen taller than the frame scrolls inside it.
+ *
+ * html[data-bar] — iPhone Duo keeps its camera, clock and battery ring in a strip along one side of the screen (84 pt,
+ * that side's safe-area inset). The rail stands in the strip, on the system's own axis (48 pt from the screen's edge),
+ * at its foot, where the Human Interface Guidelines put a tab bar; the top of the strip stays the system's. The strip
+ * is hardware: it keeps its side in a right-to-left language, and so does everything measured from it, which is why
+ * these rules say left and right.
+ *
+ * Capsules are 48 pt wide with buttons of 44 pt, 8 pt apart, and 12 pt between capsules: the system's own measures.
+ */
+.appRail { display: none; }
+:global(html[data-frame]) {
+  --rail: 48px;
+  /* the foot of the frame and of the rail stand on one line: 24 pt above the screen's edge over a home indicator, where iPhone Duo ends its own controls, 16 pt without one */
+  --edge-bottom: max(16px, calc(var(--safe-bottom) - 10px));
+  --rail-bottom: var(--edge-bottom);
+  --frame-top: calc(max(12px, var(--safe-top)) + 4px);
+  --frame-bottom: var(--edge-bottom);
+  --frame-left: max(16px, calc(var(--safe-left) + 4px));
+  /* no strip (an iPad or a phone on its side): the rail has a gutter of its own beside the frame, inside the safe area */
+  --rail-edge: max(16px, calc(var(--safe-right) + 4px));
+  --frame-right: calc(var(--rail-edge) + var(--rail) + 16px);
+}
+/* no strip, right to left: no hardware holds the rail to a side, so it mirrors with the page and stands at the other edge */
+:global(html[data-frame][dir='rtl']:not([data-bar])) {
+  --rail-edge: max(16px, calc(var(--safe-left) + 4px));
+  --frame-left: calc(var(--rail-edge) + var(--rail) + 16px);
+  --frame-right: max(16px, calc(var(--safe-right) + 4px));
+}
+/* the strip: the capsules are centred on its axis (half the strip and 6 pt), the frame ends 4 pt before it */
+:global(html[data-bar='right']) { --rail-edge: calc(var(--safe-right) / 2 - 18px); --frame-right: calc(var(--safe-right) + 4px); }
+:global(html[data-bar='left']) { --rail-edge: calc(var(--safe-left) / 2 - 18px); --frame-left: calc(var(--safe-left) + 4px); --frame-right: max(16px, calc(var(--safe-right) + 4px)); }
+/* standing, no strip (the inner display of iPhone Duo standing, an iPad standing): the bars are horizontal there, so the rail lies under the frame */
+@media (max-aspect-ratio: 1/1) {
+  :global(html[data-frame]:not([data-bar])) { --frame-right: max(16px, calc(var(--safe-right) + 4px)); --frame-bottom: calc(var(--rail-bottom) + var(--rail) + 12px); }
+  :global(html[data-frame][dir='rtl']:not([data-bar])) { --frame-left: max(16px, calc(var(--safe-left) + 4px)); }
+}
+/* the outer display of iPhone Duo on its side with the strip on the right: the camera is in the strip's bottom corner (82 pt), and the rail stands above it */
+@media (orientation: landscape) and (max-height: 520px) {
+  :global(html[data-bar='right']) { --rail-bottom: 94px; }
+}
+/* the keyboard is open (lib/appViewport.ts): the frame ends right above it, and the rail, which would lie under it, steps out */
+:global(html[data-frame][data-keyboard]) { --frame-bottom: 8px; }
+:global(html[data-keyboard]) .appRail { visibility: hidden; }
+
+/* the shell is exactly the screen (above the keyboard when it is open); the frame's margins are the padding of the main area, so the card's shadow has its room */
+:global(html[data-frame]) .appShell { height: var(--app-h, 100dvh); min-height: 0; padding: 0; overflow: hidden; background: var(--site-page) var(--bg-gradient); }
+:global(html[data-frame]) .appShellMain { flex: 1 1 0; min-height: 0; overflow-x: hidden; overflow-y: auto; padding: var(--frame-top) var(--frame-right) var(--frame-bottom) var(--frame-left); }
+/* the rail stands in for the bar and the Settings row at the foot */
+:global(html[data-frame]) .appFoot { display: none; }
+
+:global(html[data-frame]) .appRail { position: fixed; z-index: 20; right: var(--rail-edge); bottom: var(--rail-bottom); display: flex; flex-direction: column; gap: 12px; pointer-events: none; }
+:global(html[data-bar='left']) .appRail, :global(html[data-frame][dir='rtl']:not([data-bar])) .appRail { right: auto; left: var(--rail-edge); }
+/* Apple (HIG, Materials, Tab bars): the controls are a layer of their own on glass, in groups; the corners inside are concentric with the capsule's: 24 outside, 2 between, 22 for the buttons */
+.appRailGroup { display: flex; flex-direction: column; gap: 8px; padding: 2px; border-radius: 24px; background: rgba(118, 118, 128, 0.2); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); box-shadow: inset 0 0 0 1px rgba(60, 60, 67, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 4px 14px rgba(0, 0, 0, 0.12); pointer-events: auto; }
+:global(html[data-theme='dark']) .appRailGroup, :global(html[data-theme='auto'][data-system='dark']) .appRailGroup { background: rgba(235, 235, 245, 0.14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 14px rgba(0, 0, 0, 0.4); }
+.appRailBtn { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: transparent; color: var(--ink-2); font: inherit; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+.appRailBtn[aria-current='page'] { background: var(--tint); color: var(--blue-text); }
+.appRailBtn:active { background: var(--tint); }
+.appRailBtn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.45); }
+@media (max-aspect-ratio: 1/1) {
+  :global(html[data-frame]:not([data-bar])) .appRail, :global(html[data-frame][dir='rtl']:not([data-bar])) .appRail { right: 0; left: 0; flex-direction: row; justify-content: center; }
+  :global(html[data-frame]:not([data-bar])) .appRailGroup { flex-direction: row; }
+}

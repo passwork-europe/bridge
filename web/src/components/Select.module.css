@@ -1,0 +1,80 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* The branded drop-down (Select.tsx): a field-like button, and a list drawn on the page, over the windows (z-index above their backdrop) */
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding-block: 0;
+  padding-inline: 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.trigger:hover { background: var(--tint); }
+.trigger[aria-expanded='true'] { border-color: var(--blue); }
+.value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chevron { flex: none; color: var(--ink-3); transition: transform 0.15s ease; }
+.trigger[aria-expanded='true'] .chevron { transform: rotate(180deg); }
+
+.scrim { position: fixed; inset: 0; z-index: var(--z-select-scrim); }
+.list {
+  position: fixed;
+  z-index: var(--z-select);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  box-shadow: var(--shadow-modal);
+  outline: none;
+  animation: selectIn 0.12s ease-out;
+}
+@keyframes selectIn { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding-block: 0;
+  padding-inline: 10px;
+  border-radius: var(--radius-pill);
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.option[data-active] { background: var(--tint); color: var(--ink); }
+.option[aria-selected='true'] { color: var(--ink); font-weight: 700; }
+.check { flex: none; color: var(--blue-text); }
+/* The app on a phone: the choices are a sheet from the bottom over a dimmed screen, rows tall enough for a thumb; it keeps between the screen's
+   side insets (the hardware's, hence left and right), out of the system's strip of iPhone Duo */
+@media (max-width: 599px) {
+  :global(html[data-app='ios']) .scrim { background: rgba(0, 0, 0, 0.45); }
+  :global(html[data-app='ios']) .list {
+    right: var(--safe-right) !important; left: var(--safe-left) !important; top: auto !important; bottom: 0 !important; width: auto !important;
+    max-height: min(60dvh, 440px) !important; padding: 8px 12px calc(12px + var(--safe-bottom));
+    border: 0; border-radius: 16px 16px 0 0; box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.18);
+    animation: selectUp 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  :global(html[data-app='ios']) .option { min-height: 48px; font-size: 17px; line-height: 22px; }
+}
+@keyframes selectUp { from { transform: translateY(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .list { animation: none !important; }
+  .chevron { transition: none; }
+}

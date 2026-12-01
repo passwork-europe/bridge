@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The Mac App Store requires the sandbox: the app talks to its server and reads or writes only the files the person picks. -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+	<!-- The position, only when the person presses the pin in a chat to share a place. -->
+	<key>com.apple.security.personal-information.location</key>
+	<true/>
+	<!-- The Share menu's extension leaves what it was given here; the app reads it (Shared/ShareStaging.swift). -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>$(APP_GROUP_IDENTIFIER)</string>
+	</array>
+	<!-- Push notifications: a secret opened, someone joined, a new message, an offer nearby (Notifications.swift).
+	     Xcode signs App Store builds for production on its own. -->
+	<key>com.apple.developer.aps-environment</key>
+	<string>development</string>
+	<!-- Universal links: https://$(BRIDGE_SERVER_HOST)/b/… and /connect open in the app, not in Safari
+	     (the server publishes /.well-known/apple-app-site-association). -->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:$(BRIDGE_SERVER_HOST)</string>
+	</array>
+</dict>
+</plist>
