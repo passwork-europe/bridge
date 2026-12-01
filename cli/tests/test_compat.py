@@ -170,11 +170,14 @@ class FakeBridge(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
 
-    def _body(self) -> dict:
+    def _request_body(self) -> bytes:
+        # Read before the socket closes. On Windows a close while the POST body is still
+        # unread aborts the connection (WinError 10053), and the client never sees the answer.
         length = int(self.headers.get("content-length") or 0)
-        return json.loads(self.rfile.read(length)) if length else {}
+        return self.rfile.read(length) if length else b""
 
     def do_POST(self) -> None:
+        raw_body = self._request_body()
         if self.path in self.answers:
             status, raw = self.answers[self.path]
             self.send_response(status)
@@ -183,14 +186,13 @@ class FakeBridge(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(raw)
             return None
+        body = json.loads(raw_body) if raw_body else {}
         if self.path == "/api/bridges":
-            body = self._body()
             assert body["mode"] == "secret"
             self.store.update(ttl=body["ttlSeconds"], views=body["maxViews"], messages=[])
             return self._reply(201, {"bridgeId": "b1", "ownerToken": "ot", "expiresAt": "soon"})
         if self.path == "/api/bridges/b1/messages":
             assert self.headers["authorization"] == "Bearer ot"
-            body = self._body()
             self.store["messages"].append({"id": body["id"], "from": "owner", "kind": "text", "body": body["body"]})
             return self._reply(201, {})
         if self.path == "/api/bridges/b1/claims":
