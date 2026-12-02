@@ -54,13 +54,30 @@ describe('the page and its link preview', () => {
       expect(res.body).toContain('property="og:image" content="https://bridge.example.com/og.png"');
       expect(res.body).toContain('name="twitter:image" content="https://bridge.example.com/og.png"');
     }
-    // the picture itself is a plain static file
+    // the picture itself is a plain static file, and it is not for an index either
     const png = await app.inject({ method: 'GET', url: '/og.png', headers });
     expect(png.statusCode).toBe(200);
+    expect(png.headers['x-robots-tag']).toBe('noindex, nofollow');
     // the API still answers 404 in JSON
     const api = await app.inject({ method: 'GET', url: '/api/nothing', headers });
     expect(api.statusCode).toBe(404);
     expect(api.json()).toMatchObject({ error: 'not_found' });
+  });
+
+  it('sends HSTS on HTTPS as the trusted proxy reports it, and not on plain HTTP or a header nobody vouches for', async () => {
+    const proxied = buildApp({ config: testConfig({ publicDir: publicDir(), trustProxy: 1 }) });
+    const direct = buildApp({ config: testConfig({ publicDir: publicDir() }) });
+    close = async () => {
+      await proxied.close();
+      await direct.close();
+    };
+    const https = { 'x-forwarded-proto': 'https' };
+    for (const url of ['/', '/og.png', '/api/health']) {
+      const res = await proxied.inject({ method: 'GET', url, headers: https });
+      expect(res.headers['strict-transport-security']).toBe('max-age=63072000; includeSubDomains');
+    }
+    expect((await proxied.inject({ method: 'GET', url: '/' })).headers['strict-transport-security']).toBeUndefined();
+    expect((await direct.inject({ method: 'GET', url: '/', headers: https })).headers['strict-transport-security']).toBeUndefined();
   });
 
   it('leaves the address relative when the Host header is not a plain host', () => {
@@ -85,6 +102,7 @@ describe('the page and its link preview', () => {
     const home = await app.inject({ method: 'GET', url: '/' });
     expect(home.headers['cross-origin-opener-policy']).toBe('same-origin');
     expect(home.headers['referrer-policy']).toBe('no-referrer');
+    expect(home.headers['x-robots-tag']).toBe('noindex, nofollow');
     // the page may ask for the device's position (sharing a place in a chat); no frame it embeds may
     expect(home.headers['permissions-policy']).toBe('camera=(), microphone=(), geolocation=(self)');
     const policy = String(home.headers['content-security-policy']);
@@ -104,6 +122,7 @@ describe('the page and its link preview', () => {
     // the page is not a resource for other sites; the API, its chunks and its streams are
     expect(home.headers['cross-origin-resource-policy']).toBeUndefined();
     const api = await app.inject({ method: 'GET', url: '/api/health' });
+    expect(api.headers['x-robots-tag']).toBe('noindex, nofollow');
     expect(api.headers['cross-origin-resource-policy']).toBe('same-origin');
     expect(api.headers['cross-origin-opener-policy']).toBe('same-origin');
     const missing = await app.inject({ method: 'GET', url: '/api/bridges/nothing/messages/x/chunks/0' });

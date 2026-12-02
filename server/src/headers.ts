@@ -12,8 +12,17 @@ const CSP_REPORTING = `report-uri ${CSP_REPORT_PATH}; report-to csp`;
 // address above) and nothing is blocked. It is turned into an enforcing policy once both stay quiet in every flow (docs/self-hosting.md).
 const TRUSTED_TYPES_REPORT = `require-trusted-types-for 'script'; trusted-types 'none'; ${CSP_REPORTING}`;
 
+/**
+ * Sent on HTTPS requests only, as the proxy reports them (X-Forwarded-Proto, believed for BRIDGE_TRUST_PROXY hops).
+ * App Platform cannot add response headers, so the server sends it; the bundled nginx hides this copy and sends its own.
+ */
+export const HSTS = 'max-age=63072000; includeSubDomains';
+
 export const SECURITY_HEADERS: Readonly<Record<string, string>> = {
   'x-content-type-options': 'nosniff',
+  // Every response, including files and the API. A robots.txt Disallow would stop a crawler from seeing this,
+  // and an address it already knew could stay in the index. The meta tag in index.html repeats it for HTML.
+  'x-robots-tag': 'noindex, nofollow',
   'x-frame-options': 'DENY',
   // a link to a bridge is a secret address: no page it leads to is told where the visitor came from
   'referrer-policy': 'no-referrer',

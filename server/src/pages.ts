@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import type { Config } from './config.js';
-import { API_HEADERS, isEmbedUrl, pageForRequest, pageHeaders, SECURITY_HEADERS } from './headers.js';
+import { API_HEADERS, HSTS, isEmbedUrl, pageForRequest, pageHeaders, SECURITY_HEADERS } from './headers.js';
 
 /** Security headers on every response, the embed's own set on its pages, and no caching of anything under `/api/`. */
 export function installHeaders(app: FastifyInstance, config: Config): void {
@@ -15,6 +15,7 @@ export function installHeaders(app: FastifyInstance, config: Config): void {
     const page = typeof type === 'string' && type.startsWith('text/html');
     const headers = request.url.startsWith('/api/') ? API_HEADERS : page && isEmbedUrl(request.url) ? EMBED_HEADERS : SECURITY_HEADERS;
     for (const [name, value] of Object.entries(headers)) void reply.header(name, value);
+    if (request.protocol === 'https') void reply.header('strict-transport-security', HSTS);
     // nothing the API returns may be cached: ciphertext, tokens and wrapped keys are for one reader, once
     if (request.url.startsWith('/api/') && !reply.hasHeader('cache-control')) void reply.header('cache-control', 'no-store');
     done(null, payload);

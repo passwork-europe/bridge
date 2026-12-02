@@ -2,7 +2,7 @@
 # GitHub or GitLab repository; the spec must sit under `spec:`.
 # https://docs.digitalocean.com/products/app-platform/how-to/add-deploy-do-button/
 #
-# App Platform pulls passwork/bridge-dev:latest from Docker Hub. It does not
+# App Platform pulls passwork/bridge:latest from Docker Hub. It does not
 # clone this repository and it does not rebuild the image. A new push of that
 # tag is not rolled out until someone starts a deployment. HTTPS is terminated
 # in front of the container, which speaks HTTP on 8080.
@@ -28,7 +28,7 @@ spec:
       image:
         registry_type: DOCKER_HUB
         registry: passwork
-        repository: bridge-dev
+        repository: bridge
         tag: latest
       http_port: 8080
       instance_count: 1

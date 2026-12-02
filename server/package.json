@@ -1,6 +1,6 @@
 {
   "name": "@passwork-bridge/server",
-  "version": "0.32.64",
+  "version": "0.32.65",
   "private": true,
   "type": "module",
   "license": "AGPL-3.0-only",

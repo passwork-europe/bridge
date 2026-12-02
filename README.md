@@ -115,7 +115,7 @@ The sources in that commit are complete and working. From this tree you can buil
 
 [![Deploy to DigitalOcean](https://www.deploytodo.com/do-btn-blue.svg)](https://cloud.digitalocean.com/apps/new?repo=https://github.com/passwork-europe/bridge/tree/main)
 
-The button reads [`.do/deploy.template.yaml`](.do/deploy.template.yaml) and runs `passwork/bridge-dev:latest` from Docker Hub, one instance, HTTPS in front. It does not clone the repository. Create a Managed MongoDB 8 replica set and a private Spaces bucket first, then paste their settings into the form. The bucket needs versioning off. A dev database cannot be MongoDB, and the button cannot attach a managed cluster. Details, trusted sources and file storage: [docs/self-hosting.md](docs/self-hosting.md), "DigitalOcean App Platform".
+The button reads [`.do/deploy.template.yaml`](.do/deploy.template.yaml) and runs `passwork/bridge:latest` from Docker Hub, one instance, HTTPS in front. It does not clone the repository. Create a Managed MongoDB 8 replica set and a private Spaces bucket first, then paste their settings into the form. The bucket needs versioning off. A dev database cannot be MongoDB, and the button cannot attach a managed cluster. Details, trusted sources and file storage: [docs/self-hosting.md](docs/self-hosting.md), "DigitalOcean App Platform".
 
 On a machine of your own, see [docs/self-hosting.md](docs/self-hosting.md). Shortest path:
 

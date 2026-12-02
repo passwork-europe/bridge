@@ -56,7 +56,7 @@ xcodebuild -scheme Bridge -destination 'generic/platform=macOS' -configuration R
 ## Versions
 
 `Config/Version.xcconfig` is written by `npm run build:apple` from the repository's `package.json`: the marketing
-version is the project's (`0.32.64`), and the build number grows with it (`3264`), as App Store Connect requires from
+version is the project's (`0.32.65`), and the build number grows with it (`3265`), as App Store Connect requires from
 upload to upload. Bump the version in the repository, not in Xcode.
 
 ## Share menu (Mac)
