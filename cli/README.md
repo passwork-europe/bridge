@@ -1,5 +1,7 @@
 # passwork-bridge
 
+[![PyPI](https://img.shields.io/pypi/v/passwork-bridge?label=pypi)](https://pypi.org/project/passwork-bridge/)
+
 Command-line client for [Passwork Bridge](https://bridge.passwork.pro), the free, open source (AGPL-3.0) zero-knowledge service for one-time secrets.
 
 ```

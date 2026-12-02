@@ -6,6 +6,10 @@ The history before the first public release is kept privately. Entries on this p
 
 ## Unreleased
 
+- A `cli/X.Y.Z` tag publishes `passwork-bridge` to PyPI after the tests, the same way a `server/X.Y.Z` tag publishes the image. The tag has to be the version of the archive and the wheel that were just built. The upload uses GitHub's identity for that workflow; no API token is stored.
+
+- A `server/X.Y.Z` tag, after the image is on Docker Hub, redeploys the App Platform app and asks it to pull the image again. App Platform does not watch Docker Hub. The app id and the API token are GitHub Actions secrets.
+
 ## 0.32.65 — 2026-12-02
 
 - The server sends `Strict-Transport-Security` (two years, subdomains) on HTTPS requests, as a trusted proxy reports them. App Platform cannot add response headers, so a site there had none. The bundled nginx keeps sending its own and hides the server's copy.

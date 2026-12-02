@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches: [main]
-    tags: ['server/**']
+    tags: ['server/**', 'cli/**']
   pull_request:
 
 permissions:
@@ -90,14 +90,21 @@ jobs:
           pip-audit -r "$RUNNER_TEMP/runtime.txt" --no-deps --disable-pip
       - name: Source archive and wheel build, and the archive's tests pass against the wheel
         run: |
-          python -m build --outdir "$RUNNER_TEMP/dist" .
-          twine check --strict "$RUNNER_TEMP"/dist/*
-          pip install --force-reinstall --no-deps "$RUNNER_TEMP"/dist/*.whl
+          python -m build --outdir dist .
+          twine check --strict dist/*
+          pip install --force-reinstall --no-deps dist/*.whl
           mkdir "$RUNNER_TEMP/sdist"
-          tar xzf "$RUNNER_TEMP"/dist/*.tar.gz -C "$RUNNER_TEMP/sdist"
+          tar xzf dist/*.tar.gz -C "$RUNNER_TEMP/sdist"
           cd "$RUNNER_TEMP"/sdist/passwork_bridge-*/
           python -m pytest -p no:cacheprovider
           passwork-bridge --version
+      # The publish job uploads these exact files. A later rebuild could differ.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: startsWith(github.ref, 'refs/tags/cli/')
+        with:
+          name: cli-dist
+          path: cli/dist/*
+          if-no-files-found: error
   docker:
     if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
@@ -151,3 +158,59 @@ jobs:
           docker tag passwork-bridge:ci passwork/bridge:latest
           docker push "passwork/bridge:$tag"
           docker push passwork/bridge:latest
+  # App Platform does not watch Docker Hub. The app id and the API token are
+  # secrets, so neither is stored in this file. --force-rebuild pulls :latest again.
+  deploy:
+    if: github.actor != 'dependabot[bot]' && startsWith(github.ref, 'refs/tags/server/')
+    needs: [docker]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f # v2.5.2
+        with:
+          version: 2.12.2
+          token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+      - name: Deploy the image to App Platform
+        env:
+          DIGITALOCEAN_APP_ID: ${{ secrets.DIGITALOCEAN_APP_ID }}
+        run: |
+          if [ -z "$DIGITALOCEAN_APP_ID" ]; then
+            echo "Set GitHub Actions secrets DIGITALOCEAN_ACCESS_TOKEN and DIGITALOCEAN_APP_ID." >&2
+            exit 1
+          fi
+          doctl apps create-deployment "$DIGITALOCEAN_APP_ID" --force-rebuild --wait
+  # PyPI trusted publishing. The project passwork-bridge trusts this workflow file,
+  # the repository passwork-europe/bridge, and the environment pypi. No API token.
+  pypi:
+    if: github.actor != 'dependabot[bot]' && startsWith(github.ref, 'refs/tags/cli/')
+    needs: [check, cli, cli-package]
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/passwork-bridge
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: cli-dist
+          path: dist
+      - name: Require the tag to match the built distributions
+        run: |
+          tag="${GITHUB_REF#refs/tags/cli/}"
+          printf '%s\n' "$tag" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'
+          sdist="dist/passwork_bridge-${tag}.tar.gz"
+          wheel="dist/passwork_bridge-${tag}-py3-none-any.whl"
+          if [ ! -f "$sdist" ] || [ ! -f "$wheel" ]; then
+            echo "cli tag $tag does not match the built distributions" >&2
+            ls -la dist >&2
+            exit 1
+          fi
+          extra=$(find dist -type f ! -name "passwork_bridge-${tag}.tar.gz" ! -name "passwork_bridge-${tag}-py3-none-any.whl")
+          if [ -n "$extra" ]; then
+            echo "unexpected files in the distribution" >&2
+            printf '%s\n' "$extra" >&2
+            exit 1
+          fi
+      - name: Publish passwork-bridge
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
