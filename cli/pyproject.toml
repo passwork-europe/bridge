@@ -32,7 +32,7 @@ dependencies = ["cryptography>=50"]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
-lint = ["ruff==0.17.6", "mypy==2.4.1", "bandit==1.9.4", "pip-audit==2.10.1", "build==1.6.1", "twine==7.0.0"]
+lint = ["ruff==0.17.7", "mypy==2.4.1", "bandit==1.9.4", "pip-audit==2.10.1", "build==1.6.1", "twine==7.0.0"]
 
 [project.scripts]
 passwork-bridge = "passwork_bridge.cli:main"
