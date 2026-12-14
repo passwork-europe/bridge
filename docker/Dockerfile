@@ -9,7 +9,7 @@
 # digest: a digest does not follow its tag, so a Node security release means a
 # new tag, a new digest and a rebuild (docs/SECURITY.md, "Dependencies").
 
-FROM node:22.23.5-trixie-slim@sha256:f0960f8dc047f358e3fb428f36ccba21732194fa5f0cac849f401e63e62fb9e6 AS build
+FROM node:26.15.0-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS build
 
 WORKDIR /app
 RUN chown node:node /app
