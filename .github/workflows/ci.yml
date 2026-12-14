@@ -76,9 +76,11 @@ jobs:
           E2E_PROJECT: ${{ matrix.project }}
           E2E_SHARD: ${{ matrix.shard }}
         run: |
-          args=(--project="$E2E_PROJECT")
-          if [ -n "$E2E_SHARD" ]; then args+=(--shard="$E2E_SHARD"); fi
-          E2E_FONT_HINTING=none E2E_WORKERS=4 npm run e2e -w web -- "${args[@]}"
+          if [ -n "$E2E_SHARD" ]; then
+            E2E_FONT_HINTING=none E2E_WORKERS=4 npm run e2e -w web -- --project="$E2E_PROJECT" --shard="$E2E_SHARD"
+          else
+            E2E_FONT_HINTING=none E2E_WORKERS=4 npm run e2e -w web -- --project="$E2E_PROJECT"
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
