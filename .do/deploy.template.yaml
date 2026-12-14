@@ -7,6 +7,9 @@
 # tag is not rolled out until someone starts a deployment. HTTPS is terminated
 # in front of the container, which speaks HTTP on 8080.
 #
+# An agent that creates the app, the database and the bucket with doctl
+# follows ai-install.md in this directory.
+#
 # A dev database cannot be MongoDB, and the button cannot attach a managed
 # database. Create a Managed MongoDB 8 replica set first (one node is a replica
 # set; three before real users). Paste its connection string, user and password

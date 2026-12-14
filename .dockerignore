@@ -38,7 +38,12 @@ server/test
 
 apps
 cli
-docs
+# The image does not ship the docs tree. These three paths are read while the
+# server build copies the public pages into dist; they are not in the runtime root.
+docs/**
+!docs/agents.md
+!docs/legal/
+!docs/legal/**
 internal
 scripts
 docker

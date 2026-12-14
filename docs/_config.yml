@@ -1,0 +1,202 @@
+# GitHub Pages: Settings, Pages, "Deploy from a branch", branch main, folder /docs.
+# Pages need no front matter: GitHub Pages turns every Markdown file into a page and takes its title from the first
+# heading. The navigation below adds the order, the parents and the shorter titles, so the files read the same on GitHub.
+# Local preview: see "Documentation site" in development.md.
+
+title: Bridge documentation
+description: Zero-knowledge, one-time transfer of passwords, secrets, files and private chats between devices.
+remote_theme: just-the-docs/just-the-docs@v0.10.1
+logo: /assets/images/bridge.svg
+favicon_ico: /assets/images/bridge.svg
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-titles-from-headings
+  - jekyll-default-layout
+  - jekyll-seo-tag
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+
+relative_links:
+  enabled: true
+  collections: false
+
+optional_front_matter:
+  remove_originals: true
+
+readme_index:
+  enabled: true
+  remove_originals: true
+  with_frontmatter: true
+
+titles_from_headings:
+  enabled: true
+  strip_title: false
+  collections: false
+
+# jekyll-optional-front-matter skips these names unless they are listed here
+include:
+  - CONTRIBUTING.md
+  - CODE_OF_CONDUCT.md
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+
+search_enabled: true
+search:
+  heading_level: 3
+  previews: 3
+  preview_words_before: 5
+  preview_words_after: 10
+  rel_url: true
+  button: false
+
+heading_anchors: true
+back_to_top: true
+back_to_top_text: Back to top
+color_scheme: bridge
+
+mermaid:
+  version: "11.4.1"
+
+aux_links:
+  GitHub: https://github.com/passwork-europe/bridge
+  bridge.passwork.pro: https://bridge.passwork.pro
+aux_links_new_tab: true
+
+gh_edit_link: true
+gh_edit_link_text: View this page on GitHub
+gh_edit_repository: https://github.com/passwork-europe/bridge
+gh_edit_branch: main
+gh_edit_source: docs
+gh_edit_view_mode: tree
+
+footer_content: Bridge is free software under the GNU Affero General Public License v3.0 only. Documentation sources are in the <a href="https://github.com/passwork-europe/bridge/tree/main/docs">docs folder</a> of the repository.
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }
+
+  - scope: { path: README.md }
+    values: { title: Home, nav_order: 1 }
+
+  # Run and contribute
+  - scope: { path: self-hosting.md }
+    values: { title: Self-hosting, nav_order: 2 }
+  - scope: { path: development.md }
+    values: { title: Development, nav_order: 3 }
+  - scope: { path: CONTRIBUTING.md }
+    values: { title: Contributing, nav_order: 4 }
+  - scope: { path: CODE_OF_CONDUCT.md }
+    values: { title: Code of conduct, nav_order: 5 }
+
+  # Security and cryptography
+  - scope: { path: SECURITY.md }
+    values: { title: Security policy, nav_order: 6 }
+  - scope: { path: encryption.md }
+    values: { title: Encryption notice, nav_order: 7 }
+  - scope: { path: threat-model.md }
+    values: { title: Threat model, nav_order: 8 }
+  - scope: { path: post-quantum.md }
+    values: { title: Post-quantum key exchange, nav_order: 9 }
+  - scope: { path: asvs.md }
+    values: { title: OWASP ASVS 5.0, nav_order: 10 }
+
+  # How it is built
+  - scope: { path: architecture.md }
+    values: { title: Architecture, nav_order: 11 }
+  - scope: { path: api.md }
+    values: { title: API, nav_order: 12 }
+  - scope: { path: format.md }
+    values: { title: Data format, nav_order: 13 }
+
+  - scope: { path: decisions/README.md }
+    values: { title: Decisions, nav_order: 14, has_children: true }
+  - scope: { path: decisions/0001-in-memory-store.md }
+    values: { title: "0001 Storage in memory", parent: Decisions, nav_order: 1 }
+  - scope: { path: decisions/0002-in-process-realtime.md }
+    values: { title: "0002 Realtime in the process", parent: Decisions, nav_order: 2 }
+  - scope: { path: decisions/0003-crypto-protocol.md }
+    values: { title: "0003 Key in the fragment, hybrid pairing", parent: Decisions, nav_order: 3 }
+  - scope: { path: decisions/0004-crypto-only-in-web-src-crypto.md }
+    values: { title: "0004 Cryptography in one folder", parent: Decisions, nav_order: 4 }
+  - scope: { path: decisions/0005-format-v3.md }
+    values: { title: "0005 Format version 3", parent: Decisions, nav_order: 5 }
+  - scope: { path: decisions/0006-durable-storage.md }
+    values: { title: "0006 Durable records", parent: Decisions, nav_order: 6 }
+  - scope: { path: decisions/0007-mongodb-storage.md }
+    values: { title: "0007 MongoDB, disk or S3", parent: Decisions, nav_order: 7 }
+
+  - scope: { path: specs/README.md }
+    values: { title: Feature specs, nav_order: 15, has_children: true }
+  - scope: { path: specs/secret-chat.md }
+    values: { title: Secret chat, parent: Feature specs, nav_order: 1 }
+  - scope: { path: specs/shared.md }
+    values: { title: Shared, parent: Feature specs, nav_order: 2 }
+  - scope: { path: specs/chats-list.md }
+    values: { title: List of chats, parent: Feature specs, nav_order: 3 }
+  - scope: { path: specs/app-frame.md }
+    values: { title: Framed app, parent: Feature specs, nav_order: 4 }
+  - scope: { path: specs/storage.md }
+    values: { title: Storage, parent: Feature specs, nav_order: 5 }
+  - scope: { path: specs/folder-share.md }
+    values: { title: Folder share, parent: Feature specs, nav_order: 6 }
+  - scope: { path: specs/privacy.md }
+    values: { title: Privacy page, parent: Feature specs, nav_order: 7 }
+  - scope: { path: specs/responsible-use.md }
+    values: { title: Responsible use page, parent: Feature specs, nav_order: 8 }
+  - scope: { path: specs/discovery.md }
+    values: { title: Public pages and agents, parent: Feature specs, nav_order: 9 }
+
+  - scope: { path: design.md }
+    values: { title: Design, nav_order: 16 }
+  - scope: { path: checklists.md }
+    values: { title: Checklists, nav_order: 17 }
+  - scope: { path: map.md }
+    values: { title: Code map, nav_order: 18 }
+
+  - scope: { path: i18n/README.md }
+    values: { title: Translations, nav_order: 19, has_children: true }
+  - scope: { path: i18n/apple.md }
+    values: { title: Apple apps, parent: Translations, nav_order: 1 }
+  - scope: { path: i18n/ar.md }
+    values: { title: Arabic, parent: Translations, nav_order: 2 }
+  - scope: { path: i18n/zh-Hans.md }
+    values: { title: Chinese (Simplified), parent: Translations, nav_order: 3 }
+  - scope: { path: i18n/fr.md }
+    values: { title: French, parent: Translations, nav_order: 4 }
+  - scope: { path: i18n/de.md }
+    values: { title: German, parent: Translations, nav_order: 5 }
+  - scope: { path: i18n/hi.md }
+    values: { title: Hindi, parent: Translations, nav_order: 6 }
+  - scope: { path: i18n/ja.md }
+    values: { title: Japanese, parent: Translations, nav_order: 7 }
+  - scope: { path: i18n/ko.md }
+    values: { title: Korean, parent: Translations, nav_order: 8 }
+  - scope: { path: i18n/pt-BR.md }
+    values: { title: Portuguese (Brazil), parent: Translations, nav_order: 9 }
+  - scope: { path: i18n/es.md }
+    values: { title: Spanish, parent: Translations, nav_order: 10 }
+
+  # The official service
+  - scope: { path: legal/privacy.md }
+    values: { title: Privacy policy, nav_order: 20 }
+  - scope: { path: legal/responsible-use.md }
+    values: { title: Responsible use, nav_order: 21 }
+
+  - scope: { path: third-party.md }
+    values: { title: Third-party material, nav_order: 22 }
+  - scope: { path: CHANGELOG.md }
+    values: { title: Changelog, nav_order: 23 }
+  - scope: { path: agents.md }
+    values: { title: For AI agents, nav_order: 24 }

@@ -1,6 +1,8 @@
 # Third-party material
 
-Bridge is licensed under the AGPL-3.0 (see [LICENSE](../LICENSE)). It ships the open material below, each under its own licence. Nothing here is a commercial or paid asset.
+This page lists the open material that Bridge ships or runs with (fonts, icons, the Mac updater, MongoDB and code dependencies) and the licence of each, for anyone who checks licensing before using or redistributing Bridge.
+
+Bridge is licensed under the AGPL-3.0 (see [the LICENSE file](../LICENSE)). It ships the open material below, each under its own licence. Nothing here is a commercial or paid asset.
 
 ## Fonts (`web/public/fonts/`)
 
@@ -23,14 +25,19 @@ The fonts are served from the site itself; nothing is loaded from a font service
 
 The Bridge mark and the app icon are Passwork's own and fall under the repository licence.
 
-## Updater (the Mac app from the website)
-
-Sparkle 2.6.4 (MIT, <https://sparkle-project.org>) updates the Mac app from the website. It is added to that build only, by `apps/apple/ci_scripts/sparkle.sh`, from the pinned release with a checked sha256; the App Store and iOS builds do not contain it.
-
 ## MongoDB
 
-The Bridge image does not contain MongoDB. `docker/compose.yaml` runs the official `mongo:8` image from Docker Hub. That image is MongoDB Community Server, under the Server Side Public License (SSPL). The Node driver `mongodb`, which the server does include, is Apache-2.0.
+The Bridge image does not contain MongoDB. `docker/compose.yaml` runs the official `mongo:8` image from Docker Hub.
+
+| Component | Included in the Bridge image | Licence |
+|---|---|---|
+| MongoDB Community Server (the official `mongo:8` image) | no | Server Side Public License (SSPL) |
+| The Node driver `mongodb`, which the server does include | yes | Apache-2.0 |
 
 ## Code dependencies
 
-Runtime dependencies are `react`, `react-dom`, `react-router`, `qrcode`, `valibot`, `fastify`, `@fastify/cors`, `@fastify/rate-limit`, `@fastify/static` and `@noble/post-quantum` (ML-KEM-768 only), all permissive (MIT for the direct ones). The command-line client (`cli/`) depends on `cryptography` (Apache-2.0 or BSD-3-Clause). Development tools are listed in the `package.json` files; their licences are in `package-lock.json`'s packages.
+| Group | Packages | Licence |
+|---|---|---|
+| Runtime dependencies | `react`, `react-dom`, `react-router`, `qrcode`, `valibot`, `fastify`, `@fastify/cors`, `@fastify/rate-limit`, `@fastify/static` and `@noble/post-quantum` (ML-KEM-768 only) | all permissive (MIT for the direct ones) |
+| The command-line client (`cli/`) | depends on `cryptography` | Apache-2.0 or BSD-3-Clause |
+| Development tools | listed in the `package.json` files | their licences are in `package-lock.json`'s packages |

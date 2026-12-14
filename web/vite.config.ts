@@ -14,5 +14,9 @@ export default defineConfig({
   },
   // source maps ship with the build on purpose: the code is open, and a stack trace from a user should be readable
   build: { outDir: 'dist', sourcemap: true, target: 'es2022' },
-  server: { port: 5173, proxy: { '/api': { target: 'http://127.0.0.1:8080', changeOrigin: false } } },
+  server: {
+    port: 5173,
+    proxy: { '/api': { target: 'http://127.0.0.1:8080', changeOrigin: false } },
+    fs: { allow: [fileURLToPath(new URL('..', import.meta.url))] },
+  },
 });

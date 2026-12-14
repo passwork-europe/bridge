@@ -19,9 +19,9 @@ DEVELOPMENT_TEAM = 7FYJ4A5FZ7
 SHARE_EXTENSION_BUNDLE_IDENTIFIER = com.passwork.bridge.share
 APP_GROUP_IDENTIFIER = $(TeamIdentifierPrefix)com.passwork.bridge
 
-// A Mac build is the website's by default (notarized): BRIDGE_MAC_DISTRIBUTION gives it -DDIRECT_DISTRIBUTION, the Accessibility
-// shortcut and the updater. The Mac App Store build sets BRIDGE_MAC_DISTRIBUTION to nothing on the command line
-// (`runner_release.sh mas`). iPhone and iPad never get it.
+// A Mac build for development has -DDIRECT_DISTRIBUTION: the Accessibility shortcut that reads the selection.
+// The Mac App Store build sets BRIDGE_MAC_DISTRIBUTION to nothing on the command line (`runner_release.sh mas`).
+// iPhone and iPad never get it. The app does not update itself from a file.
 // BRIDGE_SWIFT_FLAGS (an environment variable of a workflow) adds more flags to any platform.
 BRIDGE_MAC_DISTRIBUTION = -DDIRECT_DISTRIBUTION
 OTHER_SWIFT_FLAGS = $(inherited) $(BRIDGE_SWIFT_FLAGS)

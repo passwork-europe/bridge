@@ -35,13 +35,6 @@ struct BridgeApp: App {
                 }
                 .keyboardShortcut(",", modifiers: .command)
             }
-            #if DIRECT_DISTRIBUTION
-            CommandGroup(after: .appInfo) {
-                Button("Check for Updates…") {
-                    SoftwareUpdate.shared.check()
-                }
-            }
-            #endif
             // the same as the global shortcut, from the menu: what was copied last (the shortcut itself is set in Settings)
             CommandGroup(after: .newItem) {
                 Button("Send Clipboard to Bridge") {

@@ -1,5 +1,7 @@
 # Apple apps: native strings
 
+This page is for translators and developers of the iPhone, iPad and Mac apps. It lists the app's own native strings and where they live, the rules for writing them in Swift, their wording in each language, how to add a language, and what has not been verified.
+
 Almost everything a person reads in the iPhone, iPad and Mac apps is the web client, translated in `web/src/i18n/messages/<code>.json`. The app itself has a short list of native strings; they live in String Catalogs (Xcode 15+, `LOCALIZATION_PREFERS_STRING_CATALOGS = YES`), in the same ten languages as the web client.
 
 | File | Target | What is in it |
@@ -9,7 +11,10 @@ Almost everything a person reads in the iPhone, iPad and Mac apps is the web cli
 | `apps/apple/ShareExtension/Localizable.xcstrings` | BridgeShare | the Share menu sheet: "Opening Bridge…", "Close", its error messages, the "Shared item" file name |
 | `apps/apple/ShareExtension/InfoPlist.xcstrings` | BridgeShare | `CFBundleDisplayName` "Bridge" (brand) |
 
-The project lists all ten languages in `knownRegions`. The apps ask for no permission with a usage description (`NS…UsageDescription`); a new one goes into `InfoPlist.xcstrings` of its target. The App Store listing is not in the repository. Push notification text comes from the server, not from Swift.
+- The project lists all ten languages in `knownRegions`.
+- The apps ask for no permission with a usage description (`NS…UsageDescription`); a new one goes into `InfoPlist.xcstrings` of its target.
+- The App Store listing is not in the repository.
+- Push notification text comes from the server, not from Swift.
 
 ## Rules in Swift
 

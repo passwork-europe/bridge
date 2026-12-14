@@ -39,6 +39,7 @@ describe('self-hosted instance UI', () => {
       </MemoryRouter>,
     );
     expect(screen.queryByTestId('footer-responsible')).not.toBeInTheDocument();
+    expect(screen.getByTestId('footer-agents')).toHaveAttribute('href', '/agents');
   });
 
   it('points the Mac download at the official site', () => {
@@ -48,6 +49,7 @@ describe('self-hosted instance UI', () => {
       get: () => 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15',
     });
     render(<DownloadDialog onClose={() => undefined} />);
-    expect(screen.getByTestId('download-main')).toHaveAttribute('href', 'https://bridge.passwork.pro/download/Bridge.dmg');
+    expect(screen.getByTestId('download-main')).toHaveAttribute('href', 'https://bridge.passwork.pro/download-macos');
+    expect(screen.getByTestId('download-ios')).toHaveAttribute('href', 'https://bridge.passwork.pro/download-ios');
   });
 });

@@ -122,10 +122,7 @@ test('developers: choosing an endpoint group or a language does not move the but
   }
 });
 
-test('the download window: the Mac button downloads the file, a quiet line under it, iPhone and iPad as coming, nothing else', async ({ page }) => {
-  // no note beside the dmg and no appcast: the line has no version
-  await page.route('**/download/Bridge.json', (route) => route.fulfill({ status: 404, body: '' }));
-  await page.route('**/download/appcast.xml', (route) => route.fulfill({ status: 404, body: '' }));
+test('the download window: the Mac button opens its address, iPhone and iPad have theirs, a quiet line under the Mac row, nothing else', async ({ page }) => {
   await page.goto('/');
   const menu = page.getByTestId('menu-button');
   if (await menu.isVisible()) {
@@ -139,48 +136,65 @@ test('the download window: the Mac button downloads the file, a quiet line under
   await expect(dialog.getByText('Mac app as a file')).toHaveCount(0);
   await expect(dialog.locator('a[href*="apple.com"], a[target="_blank"]')).toHaveCount(0);
   await expect(dialog.getByTestId('download-soon')).toContainText('iPhone and iPad');
-  await expect(dialog.getByTestId('download-soon')).toContainText('Soon');
+  const ios = dialog.getByTestId('download-ios');
+  await expect(ios).toHaveText('Download');
+  await expect(ios).toHaveAttribute('href', 'https://bridge.passwork.pro/download-ios');
+  await expect(dialog.getByTestId('download-later')).toHaveCount(3);
   const main = dialog.getByTestId('download-main');
-  // on a Mac the button is the file itself; elsewhere there is no button
+  // on a Mac the first row opens the Mac address; elsewhere that row is left out
   if ((await main.count()) > 0) {
-    await expect(main).toHaveAttribute('href', '/download/Bridge.dmg');
-    await expect(main).toHaveAttribute('download', 'Bridge.dmg');
-    await expect(dialog.getByTestId('download-caption')).toHaveText('Bridge.dmg · macOS 13 or later · notarized by Apple');
+    await expect(main).toHaveAttribute('href', 'https://bridge.passwork.pro/download-macos');
+    await expect(main).not.toHaveAttribute('download');
+    await expect(dialog.getByTestId('download-mac')).toContainText('macOS 13 or later');
+    await expect(dialog.getByText('Bridge.dmg')).toHaveCount(0);
   }
   await expectAccessible(page);
 });
 
-test('the download window falls back to the version the appcast publishes when there is no note beside the dmg, and to the old line when it cannot be had', async ({ browser, viewport }) => {
+test('the download window lists its rows in one shape on the window: inside it, one height of tile, the Soon pills on the end side, mirrored in Arabic', async ({ browser, viewport }) => {
   const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15';
-  const feed = (version: string): string =>
-    `<?xml version="1.0" encoding="utf-8"?><rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle"><channel><item><title>Bridge ${version}</title><sparkle:version>1</sparkle:version><sparkle:shortVersionString>${version}</sparkle:shortVersionString><sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion></item></channel></rss>`;
-  for (const scheme of ['light', 'dark'] as const) {
-    for (const answer of ['version', 'broken', 'missing'] as const) {
-      const context = await browser.newContext({ userAgent: mac, viewport: viewport ?? { width: 1280, height: 800 }, colorScheme: scheme });
-      const page = await context.newPage();
-      await page.route('**/download/Bridge.json', (route) => route.fulfill({ status: 404, body: '' }));
-      await page.route('**/download/appcast.xml', (route) =>
-        answer === 'version' ? route.fulfill({ status: 200, contentType: 'application/xml', body: feed('0.31.19') }) : answer === 'broken' ? route.fulfill({ status: 200, contentType: 'application/xml', body: feed('latest') }) : route.fulfill({ status: 404, body: '' }),
-      );
-      await page.goto('/');
-      const menu = page.getByTestId('menu-button');
-      if (await menu.isVisible()) {
-        await menu.click();
-        await page.getByRole('navigation', { name: 'Menu' }).getByRole('button', { name: /Download/ }).click();
-      } else {
-        await page.getByTestId('header-app').click();
-      }
-      const dialog = page.getByTestId('download-dialog');
-      await expect(dialog.getByTestId('download-main')).toBeVisible();
-      const caption = dialog.getByTestId('download-caption');
-      if (answer === 'version') await expect(caption).toHaveText('Bridge.dmg · 0.31.19 · macOS 13 or later · notarized by Apple');
-      else {
-        await page.waitForTimeout(400);
-        await expect(caption).toHaveText('Bridge.dmg · macOS 13 or later · notarized by Apple');
-      }
-      await expectAccessible(page);
-      await context.close();
+  for (const locale of ['en', 'ar'] as const) {
+    const context = await browser.newContext({ userAgent: mac, viewport: viewport ?? { width: 1280, height: 800 } });
+    await context.addInitScript((value) => {
+      window.localStorage.setItem('bridge.locale', value);
+    }, locale);
+    const page = await context.newPage();
+    await page.goto('/');
+    const menu = page.getByTestId('menu-button');
+    if (await menu.isVisible()) {
+      await menu.click();
+      await page.getByTestId('phone-menu').getByRole('button', { name: /Download|تنزيل/ }).click();
+    } else {
+      await page.getByTestId('header-app').click();
     }
+    const dialog = page.getByTestId('download-dialog');
+    await expect(dialog).toBeVisible();
+    const box = await dialog.boundingBox();
+    expect(box).not.toBeNull();
+    const rtl = locale === 'ar';
+    const rows = dialog.locator('[data-testid=download-mac], [data-testid=download-soon], [data-testid=download-later]');
+    expect(await rows.count()).toBe(5);
+    for (let i = 0; i < 5; i += 1) {
+      const row = await rows.nth(i).boundingBox();
+      expect(row).not.toBeNull();
+      if (!box || !row) continue;
+      expect(row.x).toBeGreaterThanOrEqual(box.x);
+      expect(row.x + row.width).toBeLessThanOrEqual(box.x + box.width + 0.5);
+      const tile = await rows.nth(i).locator('span[aria-hidden=true]').first().boundingBox();
+      // 36 px, give or take the window's last frames of settling in
+      expect(Math.abs((tile?.width ?? 0) - 36)).toBeLessThan(1);
+      expect(Math.abs((tile?.height ?? 0) - 36)).toBeLessThan(1);
+      // the tile starts the row and the pill (or the button) ends it, whichever way the language runs
+      const end = await rows.nth(i).locator('a, span').last().boundingBox();
+      if (!tile || !end) continue;
+      if (rtl) {
+        expect(tile.x).toBeGreaterThan(end.x);
+      } else {
+        expect(tile.x).toBeLessThan(end.x);
+      }
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await context.close();
   }
 });
 
@@ -981,24 +995,4 @@ test('a scanner that only loads the link twice, with no clicks, spends no view a
   await expect(reader.getByTestId('message-text')).toHaveText('scanner-proof-secret', { timeout: 10_000 });
   await expect(page.getByTestId('views')).toHaveText('1/1');
   await readerContext.close();
-});
-
-test('the download window shows the version of the file the button downloads: the note beside the dmg wins over an older appcast', async ({ browser, viewport }) => {
-  const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15';
-  const context = await browser.newContext({ userAgent: mac, viewport: viewport ?? { width: 1280, height: 800 } });
-  const page = await context.newPage();
-  await page.route('**/download/Bridge.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{ "version": "0.32.24", "os": "13.0" }' }));
-  await page.route('**/download/appcast.xml', (route) =>
-    route.fulfill({ status: 200, contentType: 'application/xml', body: '<?xml version="1.0"?><rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle"><channel><item><title>Bridge 0.32.10</title><sparkle:shortVersionString>0.32.10</sparkle:shortVersionString></item></channel></rss>' }),
-  );
-  await page.goto('/');
-  const menu = page.getByTestId('menu-button');
-  if (await menu.isVisible()) {
-    await menu.click();
-    await page.getByRole('navigation', { name: 'Menu' }).getByRole('button', { name: /Download/ }).click();
-  } else {
-    await page.getByTestId('header-app').click();
-  }
-  await expect(page.getByTestId('download-dialog').getByTestId('download-caption')).toHaveText('Bridge.dmg · 0.32.24 · macOS 13 or later · notarized by Apple');
-  await context.close();
 });

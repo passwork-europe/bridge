@@ -365,19 +365,12 @@ describe('the quick-send settings', () => {
     expect(screen.queryByTestId('quick-send-menubar')).toBeNull();
   });
 
-  it('offers Check for updates where the app carries the updater, and asks the shell to check', async () => {
-    const posted = installShell({ updates: true });
-    const user = userEvent.setup();
-    render(<QuickSendSettings />);
-    await user.click(await screen.findByRole('button', { name: 'Check for updates' }));
-    expect(posted.some((message) => message.action === 'checkUpdates')).toBe(true);
-  });
-
-  it('has no Check for updates in the App Store build', async () => {
-    installShell({ updates: false });
+  it('has no Check for updates', async () => {
+    installShell();
     render(<QuickSendSettings />);
     expect(await screen.findByTestId('quick-send-login')).toBeInTheDocument();
     expect(screen.queryByTestId('check-updates')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Check for updates' })).toBeNull();
   });
 
   it('offers Accessibility until it is allowed', async () => {

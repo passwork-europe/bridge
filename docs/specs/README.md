@@ -1,12 +1,15 @@
 # Feature specs
 
-A spec says what a feature does down to the smallest detail, so that everyone who build, review and test it work from one text instead of from memory. Quality of the feature, of its review and of its tests depends on it: a behaviour that is not written here cannot be checked, and a check that is not tied to a written behaviour proves little.
+A spec says what a feature does down to the smallest detail, so that everyone who builds, reviews and tests it works from one text instead of from memory. The quality of the feature, of its review and of its tests depends on it: a behaviour that is not written here cannot be checked, and a check that is not tied to a written behaviour proves little.
+
+This page holds the rules every spec follows, what a spec contains, how requirements are numbered, and the list of specs.
 
 ## The rule
 
 - Every feature has a spec in this folder, and every behaviour a user can see or a server can be asked about is a numbered requirement in it.
-- Code, tests and reviews point at requirement numbers (`CHAT-CP-03`). A change to behaviour changes the spec **in the same commit**; a change that the spec does not allow is a bug in the change or a spec change that is asked for first.
-- A spec states what is verified and what is not (a section called "Not verified"): a statement about a thing nobody has run is marked as such.
+- Code, tests and reviews point at requirement numbers (`CHAT-CP-03`).
+- A change to behaviour changes the spec **in the same commit**. A change that the spec does not allow is either a bug in the change or a spec change, which is asked for first.
+- A spec states what is verified and what is not, in a section called "Not verified": a statement about a thing nobody has run is marked as such.
 - Specs are English, like everything in the repository. They hold no secrets, no keys and no real links.
 
 ## What a spec holds
@@ -24,17 +27,22 @@ A spec says what a feature does down to the smallest detail, so that everyone wh
 
 ## Requirement numbers
 
-`<FEATURE>-<AREA>-<NN>`, never reused, never renumbered; a removed requirement is struck through and kept with its number. Write one testable sentence per number, using "must" for a rule and "may" for a freedom.
+A requirement number has the form `<FEATURE>-<AREA>-<NN>`.
+
+- A number is never reused and never renumbered.
+- A removed requirement is struck through and kept with its number.
+- Write one testable sentence per number, using "must" for a rule and "may" for a freedom.
 
 ## Specs
 
 | Feature | Spec |
 |---|---|
-| Secret chat (web, Mac, iPhone, iPad, ⌘⌥S shortcut) | [secret-chat.md](secret-chat.md) |
-| Responsible use (manifesto page) | [responsible-use.md](responsible-use.md) |
-| Privacy (policy page) | [privacy.md](privacy.md) |
-| The list of chats on the device (the page `/chats`; its tab was replaced by Shared) | [chats-list.md](chats-list.md) |
-| Folder share (proposal): hotkey/drop a folder, browse and download as zip | [folder-share.md](folder-share.md) |
-| Shared: the links and chats this device made, revoke at any moment (lists in the tools, the Shared page, the Mac's line, the iPhone tab) | [shared.md](shared.md) |
-| The framed app: iPhone Duo, iPad, a phone on its side (the frame, the rail, the system's strip) | [app-frame.md](app-frame.md) |
-| Storage: records in MongoDB, files on a disk or in S3, what survives a restart | [storage.md](storage.md) |
+| Secret chat (web, Mac, iPhone, iPad, ⌘⌥S shortcut) | [Secret chat](secret-chat.md) |
+| Responsible use (manifesto page) | [Responsible use](responsible-use.md) |
+| Privacy (policy page) | [Privacy](privacy.md) |
+| The list of chats on the device (the page `/chats`; its tab was replaced by Shared) | [The list of chats on this device](chats-list.md) |
+| Folder share (proposal): hotkey/drop a folder, browse and download as zip | [Folder share](folder-share.md) |
+| Shared: the links and chats this device made, revoke at any moment (lists in the tools, the Shared page, the Mac's line, the iPhone tab) | [Shared](shared.md) |
+| The framed app: iPhone Duo, iPad, a phone on its side (the frame, the rail, the system's strip) | [The framed app](app-frame.md) |
+| Storage: records in MongoDB, files on a disk or in S3, what survives a restart | [Storage](storage.md) |
+| Public pages, the sitemap, llms files, and the agent guide | [Public pages and agents](discovery.md) |

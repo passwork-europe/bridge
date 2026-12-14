@@ -18,11 +18,21 @@ const TRUSTED_TYPES_REPORT = `require-trusted-types-for 'script'; trusted-types 
  */
 export const HSTS = 'max-age=63072000; includeSubDomains';
 
+/** A bridge page and the API stay out of an index. Every other response may be indexed. */
+export const NOINDEX = 'noindex, nofollow';
+
+/**
+ * `noindex` for a bridge (`/b/<id>`, the address of one bridge) and for `/api/`, which is not a page.
+ * Absent everywhere else, so the public pages may be indexed. The key never arrives here: it stays in the fragment.
+ */
+export function robotsTag(url: string): string | undefined {
+  const { pathname } = new URL(url, 'http://localhost');
+  if (pathname === '/b' || pathname.startsWith('/b/') || pathname === '/api' || pathname.startsWith('/api/')) return NOINDEX;
+  return undefined;
+}
+
 export const SECURITY_HEADERS: Readonly<Record<string, string>> = {
   'x-content-type-options': 'nosniff',
-  // Every response, including files and the API. A robots.txt Disallow would stop a crawler from seeing this,
-  // and an address it already knew could stay in the index. The meta tag in index.html repeats it for HTML.
-  'x-robots-tag': 'noindex, nofollow',
   'x-frame-options': 'DENY',
   // a link to a bridge is a secret address: no page it leads to is told where the visitor came from
   'referrer-policy': 'no-referrer',
@@ -57,6 +67,12 @@ export function isEmbedUrl(url: string): boolean {
 
 /** A host as a browser or proxy sends it: a name or IPv4 address, or a bracketed IPv6 one, and an optional port. */
 const SAFE_HOST = /^(?:[a-z0-9-]+(?:\.[a-z0-9-]+)*|\[[0-9a-f:.]+\])(?::\d{1,5})?$/i;
+
+/** The origin of this request, or null when the protocol or the Host header is not a plain host. Never a value taken from the path. */
+export function requestOrigin(protocol: string, host: string): string | null {
+  if ((protocol !== 'http' && protocol !== 'https') || !SAFE_HOST.test(host)) return null;
+  return `${protocol}://${host}`;
+}
 
 /**
  * The page with its link-preview picture made absolute: Slack, Telegram and the rest want a full URL in

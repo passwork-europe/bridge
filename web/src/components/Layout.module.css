@@ -410,27 +410,24 @@
 @media (min-width: 600px) and (max-width: 900px) {
   :global(html[data-app='macos']) .appSidebarSettings { margin-inline: clamp(20px, 22.222vw - 136px, 28px) 0; }
 }
-/* The download window: the app icon, a line, the main button for this device, then the other apps as rows */
-.download { position: relative; width: min(100%, 420px); padding: 32px 28px 22px; text-align: center; }
+/* The download window: the app icon and a line, then the apps as rows of one shape (Mac, and iPhone and iPad, each with its button), and under a hairline the ones still to come */
+.download { position: relative; padding: 32px 28px 22px; text-align: center; }
 .downloadClose { position: absolute; top: 14px; inset-inline-end: 14px; display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--fill-soft); color: var(--ink-2); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
 .downloadClose:hover { color: var(--ink); background: var(--tint-2); }
-.downloadIcon { display: block; margin: 0 auto; border-radius: 13px; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25); }
+.downloadIcon { display: block; margin: 0 auto; }
 .downloadTitle { margin-top: 16px; font-size: 22px; line-height: 28px; font-weight: 700; }
 .downloadText { margin-top: 6px; color: var(--ink-2); font-size: 15px; line-height: 21px; }
-.downloadMain { width: 100%; margin-top: 22px; text-decoration: none; }
+.downloadMain { flex: none; text-decoration: none; }
 .downloadMain:hover { text-decoration: none; }
-.downloadCaptionIn { animation: captionIn 0.3s ease-out; }
-@keyframes captionIn { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .downloadCaptionIn { animation: none; } }
-.downloadCaption { margin-top: 12px; text-align: center; font-size: 13px; line-height: 18px; color: var(--ink-3); }
-.downloadList { margin: 18px 0 0; padding: 0; list-style: none; text-align: start; }
-/* each row keeps 4 px clear of the lines between them, so a hovered row's pill never touches a line */
-.downloadList li { padding: 4px 0; }
-.downloadList li + li { border-top: 1px solid var(--line-soft); }
-.downloadRow { display: flex; align-items: center; gap: 14px; padding-block: 8px 8px; padding-inline: 8px 4px; border-radius: 10px; color: var(--ink); }
-.downloadDevice { display: inline-flex; flex: none; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 10px; background: var(--tint); color: var(--blue-text); }
+.downloadList { margin: 20px 0 0; text-align: start; }
+.downloadGroup { margin: 0; padding: 0; list-style: none; }
+/* the apps still to come sit under a hairline, kept 4 px clear of it like the rows between the lines */
+.downloadLater { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line-soft); }
+.downloadGroup li { padding: 4px 0; }
+.downloadRow { display: flex; align-items: center; gap: 14px; padding-block: 8px; padding-inline: 8px 4px; border-radius: var(--radius-control); color: var(--ink); }
+.downloadDevice { display: inline-flex; flex: none; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: var(--radius-control); background: var(--tint); color: var(--blue-text); }
 .downloadSoon { flex: none; padding: 3px 10px; border: 1px solid var(--line-soft); border-radius: 999px; background: var(--paper-2); color: var(--ink-3); font-size: 12px; line-height: 16px; font-weight: 700; }
-.downloadName { display: flex; flex: 1; flex-direction: column; font-size: 15px; line-height: 20px; font-weight: 700; }
+.downloadName { display: flex; flex: 1; min-width: 0; flex-direction: column; font-size: 15px; line-height: 20px; font-weight: 700; }
 .downloadRequires { font-size: 13px; line-height: 18px; font-weight: 400; color: var(--ink-3); }
 /* the settings sheet: the appearance, then the server */
 /* on a phone the settings come up from the bottom, as an iOS sheet */

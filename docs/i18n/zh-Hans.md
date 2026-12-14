@@ -1,5 +1,7 @@
 # Chinese, Simplified (`zh-Hans`) — style and glossary
 
+This page sets the rules for Bridge's Simplified Chinese interface text and its glossary of agreed terms, for anyone who translates or reviews it.
+
 Catalogue: `web/src/i18n/messages/zh-Hans.json`. Source: `en.json`. Mainland usage and terminology. CLDR plural categories for `zh-Hans`: `other` only.
 
 ## Address form

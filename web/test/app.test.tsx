@@ -620,12 +620,17 @@ describe('other pages', () => {
     const user = userEvent.setup();
     renderAt('/developers');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Self-destructing links, straight from your code');
+    expect(screen.getByRole('tab', { name: 'CLI' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tabpanel', { name: 'CLI' })).toHaveTextContent(/pip install passwork-bridge/);
     await user.click(screen.getByRole('tab', { name: 'Python' }));
     expect(screen.getByRole('tabpanel', { name: 'Python' })).toHaveTextContent(/AESGCM/);
+    await user.click(screen.getByRole('tab', { name: 'CLI' }));
+    expect(screen.getByRole('tabpanel', { name: 'CLI' })).toHaveTextContent(/pip install passwork-bridge/);
     // the endpoints come in three groups; the error codes are listed under how it stays private
     expect(screen.getByText('/api/bridges')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Connect code/ }));
     expect(screen.getByText('/api/connect')).toBeInTheDocument();
+    expect(screen.getByText('/api/bridges/:id/connect-codes/:sessionId/reveal')).toBeInTheDocument();
     expect(screen.getByRole('list', { name: 'Error codes' })).toHaveTextContent(/view_limit/);
     // the embed: two lines to paste; the colours go into the frame's address
     expect(screen.getByTestId('embed-code')).toHaveTextContent(/\/embed" title="Passwork Bridge"/);
@@ -734,7 +739,7 @@ describe('other pages', () => {
     expect(screen.queryByTestId('phone-menu')).toBeNull();
   });
 
-  it('offers the apps from “Download” in the header: on a Mac the button downloads the file, a quiet line says what it is, and iPhone and iPad are listed as coming', async () => {
+  it('offers the apps from “Download” in the header: on a Mac the button opens the Mac address, iPhone and iPad have their own, and the oldest macOS sits under the name in the same type', async () => {
     const user = userEvent.setup();
     vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 Safari/605.1.15');
     renderAt('/');
@@ -745,22 +750,33 @@ describe('other pages', () => {
     expect(screen.getByText('Secure one-time sharing of passwords, secrets, files and private chats')).toBeInTheDocument();
     await user.click(open);
     const dialog = within(screen.getByRole('dialog', { name: 'Get the Bridge app' }));
-    // the blue button is the file itself: the same download, no new tab, no store
+    // the button opens the address that redirects; it does not download the file itself, and it opens no new tab
     const main = dialog.getByTestId('download-main');
-    expect(main).toHaveTextContent('Download for Mac');
-    expect(main).toHaveAttribute('href', '/download/Bridge.dmg');
-    expect(main).toHaveAttribute('download', 'Bridge.dmg');
+    expect(main).toHaveTextContent('Download');
+    expect(main).toHaveAccessibleName('Mac app Download');
+    expect(dialog.getByTestId('download-mac')).toHaveTextContent('Mac app');
+    expect(main).toHaveAttribute('href', 'https://bridge.passwork.pro/download-macos');
+    expect(main).not.toHaveAttribute('download');
     expect(main).not.toHaveAttribute('target');
-    expect(dialog.getByTestId('download-caption')).toHaveTextContent('Bridge.dmg · macOS 13 or later · notarized by Apple');
+    const macRequires = within(dialog.getByTestId('download-mac')).getByText('macOS 13 or later');
+    const iosRequires = within(dialog.getByTestId('download-soon')).getByText('iOS 16 and iPadOS 16 or later');
+    expect(macRequires.className).toBe(iosRequires.className);
     // no separate row for the file, no link to a store
     expect(dialog.queryByTestId('download-direct')).not.toBeInTheDocument();
     expect(dialog.queryByText('Mac app as a file')).not.toBeInTheDocument();
-    // iPhone and iPad: one row that is not a link, with a Soon pill
+    // iPhone and iPad: the same kind of button, to its own address
     const soon = dialog.getByTestId('download-soon');
+    const ios = dialog.getByTestId('download-ios');
     expect(soon).toHaveTextContent('iPhone and iPad');
     expect(soon).toHaveTextContent('iOS 16 and iPadOS 16 or later');
-    expect(soon).toHaveTextContent('Soon');
-    expect(dialog.queryAllByRole('link')).toHaveLength(1);
+    expect(ios).toHaveTextContent('Download');
+    expect(ios).toHaveAccessibleName('iPhone and iPad Download');
+    expect(ios).toHaveAttribute('href', 'https://bridge.passwork.pro/download-ios');
+    expect(ios).not.toHaveAttribute('target');
+    // under it, the apps still to come: Windows, Linux and Android, each with a Soon pill and no link
+    const later = dialog.getAllByTestId('download-later');
+    expect(later.map((row) => row.textContent)).toEqual(['Desktop for WindowsSoon', 'Desktop for LinuxSoon', 'Android appSoon']);
+    expect(dialog.queryAllByRole('link')).toHaveLength(2);
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
@@ -807,7 +823,7 @@ describe('other pages', () => {
     }
   });
 
-  it('the download window on an iPhone or on Windows has no download button: only the iPhone and iPad row, as coming', async () => {
+  it('the download window on an iPhone or on Windows has no Mac row: iPhone and iPad keep their Download button', async () => {
     const user = userEvent.setup();
     for (const agent of ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36']) {
       vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(agent);
@@ -815,9 +831,11 @@ describe('other pages', () => {
       await user.click(screen.getByTestId('header-app'));
       const dialog = within(screen.getByRole('dialog', { name: 'Get the Bridge app' }));
       expect(dialog.queryByTestId('download-main')).not.toBeInTheDocument();
-      expect(dialog.queryByTestId('download-caption')).not.toBeInTheDocument();
-      expect(dialog.getByTestId('download-soon')).toHaveTextContent('Soon');
-      expect(dialog.queryAllByRole('link')).toHaveLength(0);
+      expect(dialog.queryByText('macOS 13 or later')).not.toBeInTheDocument();
+      expect(dialog.queryByTestId('download-mac')).not.toBeInTheDocument();
+      expect(dialog.getAllByTestId('download-later')).toHaveLength(3);
+      expect(dialog.getByTestId('download-ios')).toHaveAttribute('href', 'https://bridge.passwork.pro/download-ios');
+      expect(dialog.queryAllByRole('link')).toHaveLength(1);
       unmount();
     }
   });

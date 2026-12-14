@@ -8,6 +8,8 @@
 **Secure one-time sharing for passwords, secrets and files.**
 Open source (AGPL-3.0), zero-knowledge, no accounts.
 
+![The Bridge window](web/src/assets/embed-light.webp)
+
 | | |
 |---|---|
 | Site | https://bridge.passwork.pro |
@@ -17,6 +19,7 @@ Open source (AGPL-3.0), zero-knowledge, no accounts.
 | Run your own copy | [docs/self-hosting.md](docs/self-hosting.md) |
 | Contribute | [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) |
 | Report a vulnerability | [docs/SECURITY.md](docs/SECURITY.md) |
+| For AI agents | [docs/agents.md](docs/agents.md) — on a running server, [/agents](https://bridge.passwork.pro/agents) and [/agents.md](https://bridge.passwork.pro/agents.md) |
 | Licence | [AGPL-3.0](LICENSE) |
 
 ## What it does

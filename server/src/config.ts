@@ -258,17 +258,6 @@ function s3Credentials(env: NodeJS.ProcessEnv): { accessKeyId: string; secretAcc
 
 /** `BRIDGE_MONGO_URL` and its siblings, `BRIDGE_BLOB_*` and `BRIDGE_S3_*`: all of the storage settings, or none of them. */
 function storageFromEnv(env: NodeJS.ProcessEnv): LoadedStorage {
-  const redisNames = Object.keys(env)
-    .filter((name) => name.startsWith('BRIDGE_REDIS_'))
-    .sort();
-  if (redisNames.length > 0) {
-    throw new Error(
-      `${redisNames.join(', ')}: Redis is no longer supported. Unset every BRIDGE_REDIS_* variable. Records are kept in MongoDB: set BRIDGE_MONGO_URL (mongodb:// or mongodb+srv://) and, when it needs a login, BRIDGE_MONGO_USERNAME with BRIDGE_MONGO_PASSWORD or BRIDGE_MONGO_PASSWORD_FILE. The database defaults to bridge (BRIDGE_MONGO_DATABASE); a user created in admin needs authSource=admin on the URL. Bridge does not start, and does not keep records in memory, while Redis settings are present: a restart would otherwise drop every bridge.`,
-    );
-  }
-  if ((env.BRIDGE_MAX_REDIS_BYTES ?? '') !== '') {
-    throw new Error('BRIDGE_MAX_REDIS_BYTES has been replaced by BRIDGE_MAX_RECORD_BYTES (ciphertext of texts over all bridges). Unset BRIDGE_MAX_REDIS_BYTES.');
-  }
   const url = (env.BRIDGE_MONGO_URL ?? '').trim();
   const named = Object.keys(env)
     .filter((name) => name !== 'BRIDGE_MONGO_URL' && (/^BRIDGE_(BLOB|S3)_/.test(name) || name.startsWith('BRIDGE_MONGO_')) && (env[name] ?? '') !== '')

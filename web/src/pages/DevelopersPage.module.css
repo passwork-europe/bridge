@@ -60,8 +60,8 @@
 
 /* Quick start: a dark code card with the languages and Copy in its head */
 .codebox { overflow: hidden; border-radius: 12px; background: var(--code-bg); color: var(--code-ink); }
-.codeHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 6px 6px; padding-inline: 6px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-.langs { display: flex; gap: 2px; }
+.codeHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 6px 6px; padding-inline: 6px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.langs { display: flex; flex-wrap: wrap; gap: 2px; }
 .lang,
 .copy {
   display: inline-flex;

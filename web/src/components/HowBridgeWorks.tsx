@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Link, Navigate } from 'react-router';
+import { Navigate } from 'react-router';
 
 import { HowDiagram } from './HowDiagram';
+import { PublicLink } from './PublicLink';
 import styles from './how.module.css';
 import { ClockIcon, CloseIcon, LockIcon, PlugIcon, ShieldCheckIcon } from './Icons';
 import { SOURCE_URL } from './sourceUrl';
@@ -103,9 +104,9 @@ function HowDialog({ onClose }: { readonly onClose: () => void }): React.JSX.Ele
               <a href={SOURCE_URL} target="_blank" rel="noreferrer">
                 {t('howBridgeWorks.source')}
               </a>
-              <Link to="/developers" onClick={onClose}>
+              <PublicLink to="/developers" onClick={onClose}>
                 {t('howBridgeWorks.api')}
-              </Link>
+              </PublicLink>
             </>
           )}
         </p>

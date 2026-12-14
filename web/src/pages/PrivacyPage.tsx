@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { useEffect } from 'react';
-import { Link } from 'react-router';
+import { PublicLink } from '@/components/PublicLink';
 
 import { ArrowRightIcon } from '@/components/Icons';
 import { Page } from '@/components/Layout';
 import ui from '@/components/ui.module.css';
 import { t, useLocale, type MessageKey } from '@/i18n';
+import { usePublicMeta } from '@/lib/pageMeta';
 
 import styles from './ResponsibleUsePage.module.css';
 
@@ -44,9 +44,7 @@ const SECTIONS: readonly Section[] = [
  */
 export function PrivacyPage(): React.JSX.Element {
   const { code: language } = useLocale();
-  useEffect(() => {
-    document.title = t('privacy.docTitle');
-  }, [language]);
+  usePublicMeta('/privacy', t('privacy.docTitle'), t('privacy.lead'), { ogType: 'article' });
   const updated = new Intl.DateTimeFormat(language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${UPDATED}T00:00:00Z`));
 
   return (
@@ -56,10 +54,10 @@ export function PrivacyPage(): React.JSX.Element {
         <h1 className={styles.title}>{t('privacy.title')}</h1>
         <p className={styles.lead}>{t('privacy.lead')}</p>
         <div className={styles.actions}>
-          <Link to="/" className={[ui.btn, ui.secondary].join(' ')}>
+          <PublicLink to="/" className={[ui.btn, ui.secondary].filter((name) => name !== undefined).join(' ')}>
             {t('responsible.back')}
             <ArrowRightIcon size={16} />
-          </Link>
+          </PublicLink>
         </div>
       </section>
 

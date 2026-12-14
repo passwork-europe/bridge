@@ -311,7 +311,6 @@ final class QuickSend {
             "accessibility": Self.accessibilityAllowed(),
             "copiesSelection": QuickSendCapture.canCopySelection,
             "login": Self.loginState(),
-            "updates": Self.hasUpdater,
             "menuBar": menuBarShown,
         ]
         if let problem {
@@ -399,15 +398,6 @@ final class QuickSend {
         #endif
     }
 
-    /// The website build carries the updater (SoftwareUpdate.swift); the App Store build does not.
-    private static var hasUpdater: Bool {
-        #if DIRECT_DISTRIBUTION
-        return SoftwareUpdate.shared.isAvailable
-        #else
-        return false
-        #endif
-    }
-
     private func setLogin(_ on: Bool) {
         do {
             if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
@@ -442,11 +432,6 @@ final class QuickSend {
                 UserDefaults.standard.set(on, forKey: "menuBar.shown")
                 applyMenuBar?(on)
             }
-            return state()
-        case "checkUpdates":
-            #if DIRECT_DISTRIBUTION
-            SoftwareUpdate.shared.check()
-            #endif
             return state()
         case "finished":
             if let request = body["request"] as? String {

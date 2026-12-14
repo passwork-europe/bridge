@@ -1,5 +1,7 @@
 # Arabic (`ar`): style and glossary
 
+This page sets the rules for Bridge's Arabic interface text and its glossary of agreed terms, for anyone who translates or reviews it.
+
 Modern Standard Arabic, neutral, readable from Morocco to the Gulf. Right-to-left. Latin digits (0-9), because `Intl` runs as `ar-u-nu-latn` and codes, times and sizes must read the same as on the other screen.
 
 ## Address

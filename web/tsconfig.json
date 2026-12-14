@@ -10,5 +10,5 @@
     "allowImportingTsExtensions": true,
     "paths": { "@/*": ["./src/*"], "@transport": ["./src/api/http.ts"], "@platform": ["./src/platform/browser.ts"] }
   },
-  "include": ["src", "test", "e2e", "*.ts"]
+    "include": ["src", "test", "e2e", "*.ts", "../server/src/public/markdown.ts"]
 }

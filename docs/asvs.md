@@ -1,43 +1,62 @@
 # OWASP ASVS 5.0: where Bridge stands
 
-Every requirement of the [OWASP Application Security Verification Standard 5.0](https://github.com/OWASP/ASVS/tree/master/5.0/en), checked against the code, the deployment files and the live site, and marked **pass**, **n/a** (not applicable), **deviation** (not met on purpose, with the reason) or **open** (not met, to do). First pass: 2026-11-17, version 0.32.58. The aim is Level 2 in full and Level 3 wherever it fits a service with no accounts.
+This page checks every requirement of the [OWASP Application Security Verification Standard 5.0](https://github.com/OWASP/ASVS/tree/master/5.0/en) against the code, the deployment files and the live site. It is for security reviewers: for each requirement it says where the control is, or why it does not apply, is not met on purpose or is still to do.
 
-This is the project's own review, not a certification: nobody outside it has verified these verdicts ([threat-model.md](threat-model.md), "Known gaps").
+Each requirement is marked with one of four verdicts:
 
-## How to keep it true
+| Verdict | Meaning |
+|---|---|
+| **pass** | met; the row names where the control is |
+| **n/a** | not applicable |
+| **deviation** | not met on purpose, with the reason |
+| **open** | not met, to do |
 
-- A change that touches a control named here re-checks the rows of its chapter in the same commit, and a row whose answer changes is rewritten.
-- A new route, header, stored value, outside connection, dependency, log line or secret is read against the chapter that covers it (V4 and V8; V3; V14; V13; V15; V16; V13) before it is released.
-- "Pass" names where the control is. A control without a test or a place in the code is not a pass.
-- A deviation is a decision: it has a reason below. An open item has an owner and a condition.
-- When ASVS publishes a new version, the table is redone from its text.
+First pass: 2026-11-17, version 0.32.58. The aim is Level 2 in full and Level 3 wherever it fits a service with no accounts.
+
+> **Important:** This is the project's own review, not a certification: nobody outside it has verified these verdicts ([the threat model, "Known gaps"](threat-model.md#known-gaps)).
+
+On this page:
+
+- [Summary](#summary): the count of verdicts per chapter and per level
+- [What the first pass found and fixed (0.32.58)](#what-the-first-pass-found-and-fixed-03258)
+- [Deviations, and why](#deviations-and-why)
+- [Open](#open): what is still to do, and whose move it is
+- [The documents ASVS asks for](#the-documents-asvs-asks-for): browsers, data, tokens, keys, outside connections, secrets, costly work, risky parts, files and logs
+- [Requirement by requirement](#requirement-by-requirement): chapter by chapter
+- [How to keep it true](#how-to-keep-it-true)
 
 ## Summary
 
 | Chapter | Requirements | Pass | Not applicable | Deviation | Open |
 |---|---|---|---|---|---|
-| V1 Encoding and Sanitization | 30 | 13 | 17 | 0 | 0 |
-| V2 Validation and Business Logic | 13 | 11 | 1 | 1 | 0 |
-| V3 Web Frontend Security | 31 | 25 | 5 | 0 | 1 |
-| V4 API and Web Service | 16 | 10 | 6 | 0 | 0 |
-| V5 File Handling | 13 | 7 | 4 | 2 | 0 |
-| V6 Authentication | 47 | 15 | 31 | 1 | 0 |
-| V7 Session Management | 19 | 12 | 4 | 3 | 0 |
-| V8 Authorization | 13 | 12 | 1 | 0 | 0 |
-| V9 Self-contained Tokens | 7 | 0 | 7 | 0 | 0 |
-| V10 OAuth and OIDC | 36 | 0 | 36 | 0 | 0 |
-| V11 Cryptography | 24 | 19 | 3 | 2 | 0 |
-| V12 Secure Communication | 12 | 6 | 2 | 3 | 1 |
-| V13 Configuration | 21 | 17 | 0 | 3 | 1 |
-| V14 Data Protection | 13 | 10 | 0 | 3 | 0 |
-| V15 Secure Coding and Architecture | 21 | 18 | 3 | 0 | 0 |
-| V16 Security Logging and Error Handling | 17 | 14 | 0 | 2 | 1 |
-| V17 WebRTC | 12 | 0 | 12 | 0 | 0 |
+| [V1 Encoding and Sanitization](#v1-encoding-and-sanitization) | 30 | 13 | 17 | 0 | 0 |
+| [V2 Validation and Business Logic](#v2-validation-and-business-logic) | 13 | 11 | 1 | 1 | 0 |
+| [V3 Web Frontend Security](#v3-web-frontend-security) | 31 | 25 | 5 | 0 | 1 |
+| [V4 API and Web Service](#v4-api-and-web-service) | 16 | 10 | 6 | 0 | 0 |
+| [V5 File Handling](#v5-file-handling) | 13 | 7 | 4 | 2 | 0 |
+| [V6 Authentication](#v6-authentication) | 47 | 15 | 31 | 1 | 0 |
+| [V7 Session Management](#v7-session-management) | 19 | 12 | 4 | 3 | 0 |
+| [V8 Authorization](#v8-authorization) | 13 | 12 | 1 | 0 | 0 |
+| [V9 Self-contained Tokens](#v9-self-contained-tokens) | 7 | 0 | 7 | 0 | 0 |
+| [V10 OAuth and OIDC](#v10-oauth-and-oidc) | 36 | 0 | 36 | 0 | 0 |
+| [V11 Cryptography](#v11-cryptography) | 24 | 19 | 3 | 2 | 0 |
+| [V12 Secure Communication](#v12-secure-communication) | 12 | 6 | 2 | 3 | 1 |
+| [V13 Configuration](#v13-configuration) | 21 | 17 | 0 | 3 | 1 |
+| [V14 Data Protection](#v14-data-protection) | 13 | 10 | 0 | 3 | 0 |
+| [V15 Secure Coding and Architecture](#v15-secure-coding-and-architecture) | 21 | 18 | 3 | 0 | 0 |
+| [V16 Security Logging and Error Handling](#v16-security-logging-and-error-handling) | 17 | 14 | 0 | 2 | 1 |
+| [V17 WebRTC](#v17-webrtc) | 12 | 0 | 12 | 0 | 0 |
 | **All** | **345** | **189** | **132** | **20** | **4** |
 
-By level: L1: 70 requirements, 44 pass, 25 not applicable, 1 deviations, 0 open; L2: 183 requirements, 95 pass, 76 not applicable, 11 deviations, 1 open; L3: 92 requirements, 50 pass, 31 not applicable, 8 deviations, 3 open.
+By level:
 
-Why so much is not applicable: Bridge has no accounts, passwords, cookies, sessions with a login, identity providers, database, server-side files, WebSocket, GraphQL or WebRTC. What takes their place is small: a random link key that never reaches the server, and random tokens that die with their bridge.
+| Level | Requirements | Pass | Not applicable | Deviations | Open |
+|---|---|---|---|---|---|
+| L1 | 70 | 44 | 25 | 1 | 0 |
+| L2 | 183 | 95 | 76 | 11 | 1 |
+| L3 | 92 | 50 | 31 | 8 | 3 |
+
+**Why so much is not applicable.** Bridge has no accounts, passwords, cookies, sessions with a login, identity providers, database, server-side files, WebSocket, GraphQL or WebRTC. What takes their place is small: a random link key that never reaches the server, and random tokens that die with their bridge.
 
 ## What the first pass found and fixed (0.32.58)
 
@@ -53,21 +72,23 @@ Why so much is not applicable: Bridge has no accounts, passwords, cookies, sessi
 | 15.2.1 | three moderate advisories in production dependencies (`glob`, `minimatch` under `@fastify/static`) | lock file updated; `npm audit` is clean |
 | 16.5.4 | no last-resort error handler; an error in the 30-second upkeep would have stopped the server and every open bridge with it | `server/src/lastResort.ts`; the upkeep logs its error and runs again |
 | 1.3.12 | the pattern that reads typed coordinates could be made slow by a long run of spaces (the person's own field only) | input longer than 80 characters is refused first |
-| 3.1.1, 11.1.1, 13.1.x, 14.1.x, 15.1.x, 16.1.1 | the documents the standard asks for were missing or scattered | the sections below, and "Dependencies" in [SECURITY.md](SECURITY.md) |
+| 3.1.1, 11.1.1, 13.1.x, 14.1.x, 15.1.x, 16.1.1 | the documents the standard asks for were missing or scattered | [the sections below](#the-documents-asvs-asks-for), and "Dependencies" in [the security policy](SECURITY.md#dependencies) |
 
 ## Deviations, and why
+
+Each deviation is a decision, and its reason is here.
 
 - **2.4.2 human timing.** The API is public and the command-line client uses it; a check for "human" speed would break that and stop no one patient. Limits per address and caps on everything stored do the work.
 - **5.2.2, 5.4.3, 14.2.8 the server cannot inspect files.** It holds ciphertext without the key, so it cannot check a type, scan for malware or strip metadata. That is the product. What stands in: a received file is only ever saved, never opened or drawn in Bridge's origin; its name is cleaned; the type is trusted for nothing.
 - **6.5.2 the connect code is not hashed.** It lives in MongoDB (in the process, without MongoDB) for 60 seconds, works once, and opens nothing by itself: the owner must confirm the device and both people compare four emoji. A hash of 27 bits would be searched in a moment by anyone who could read the store.
 - **7.3.1, 7.4.5, 7.5.2 tokens as sessions.** A token has no idle timeout: it ends with its bridge (three days at most by default), by its last view, or when the owner ends the bridge. The owner can end the bridge for everyone, not one reader. The operator has no list of bridges and cannot end one. With MongoDB a restart keeps them; wiping the MongoDB volume and the blob store ends all. Without MongoDB a restart ends all. A server that could list or pick bridges would know more than Bridge lets it know.
-- **11.2.1 ML-KEM from `@noble/post-quantum`.** The library has no independent audit and Web Crypto has no ML-KEM that works in every browser and in WKWebView. The exchange is hybrid, so P-256 still protects the key if the ML-KEM code is wrong, and known-answer vectors from other implementations are tested ([post-quantum.md](post-quantum.md)).
+- **11.2.1 ML-KEM from `@noble/post-quantum`.** The library has no independent audit and Web Crypto has no ML-KEM that works in every browser and in WKWebView. The exchange is hybrid, so P-256 still protects the key if the ML-KEM code is wrong, and known-answer vectors from other implementations are tested ([the post-quantum key exchange](post-quantum.md)).
 - **11.7.1, 13.3.3 no memory encryption, no security module.** The server never holds a key that opens content. In the client the key would sit in the same memory as whatever encrypted it; the measures are keys that cannot be exported and secrets that are dropped early.
 - **12.1.4 no OCSP stapling.** Let's Encrypt ended its OCSP service in 2025; its certificates name no responder.
 - **12.3.3, 12.3.5 plain HTTP between the proxy and the server.** Both are containers on one machine, on a private Docker network that nothing else joins; the server's port is not published. Whoever can read that network is root on the machine and can read the server's memory as well.
 - **13.3.1 no vault.** The secrets below live as secured variables of the pipeline and as root-only files on the server. On Linux the MongoDB key file and the admin password are mode 0400, owned by uid 999; the bridge password is mode 0640, group 65532; the APNs key is a separate directory. A vault would add a service to protect and a credential to reach it for no gain at this size.
 - **13.4.7, 14.2.5 unknown addresses get the page.** Bridge is a single-page app and `/b/<id>` must load it. The page is the same for everyone, holds nothing personal, is sent `no-cache`, and no cache stands in front of the server.
-- **14.3.3 the link key in `sessionStorage`.** Kept for the tab so that a reload works after the key has left the address bar ([threat-model.md](threat-model.md), "The link key in the address bar"). Tokens in browser storage are what the requirement itself allows.
+- **14.3.3 the link key in `sessionStorage`.** Kept for the tab so that a reload works after the key has left the address bar ([the threat model, "The link key in the address bar"](threat-model.md#the-link-key-in-the-address-bar)). Tokens in browser storage are what the requirement itself allows.
 - **16.2.1, 16.4.2 a log without "who".** No line carries an address, a bridge id, a token or a query, so the log cannot say who did what. That is the promise to the people who use Bridge, and it limits an investigation to routes, answers and times. The log sits on the server's own disk, readable by root.
 
 ## Open
@@ -76,7 +97,7 @@ Why so much is not applicable: Bridge has no accounts, passwords, cookies, sessi
 |---|---|---|
 | 12.1.2 | the cipher list is set in `docker/nginx/https.conf` and on the official site, but the site has not been measured from outside after a release | an outside TLS test after the next deploy |
 | 16.4.3 (L2) | the log is not copied to a separate system, so whoever takes the server can change it | the operator: a log collector, if the service grows to need one |
-| 13.3.4 (L3) | secrets are rotated by hand; nothing makes them expire | the operator, on the schedule in "Secrets" |
+| 13.3.4 (L3) | secrets are rotated by hand; nothing makes them expire | the operator, on the schedule in [“Secrets”](#secrets-1314-133x) |
 | 3.7.4 (L3) | the domain is not on the browsers' HSTS preload list; preloading covers a whole registered domain and every subdomain of it | the domain's owner, when Bridge moves to its final domain |
 | 12.1.5 (L3) | Encrypted Client Hello needs a proxy or CDN that offers it | with the same move |
 | 13.2.4 | the server opens connections only to Apple's two hosts, but no firewall rule enforces it | the operator |
@@ -85,7 +106,11 @@ Why so much is not applicable: Bridge has no accounts, passwords, cookies, sessi
 
 ### Browsers (3.1.1, 3.7.5)
 
-A browser must have HTTPS, the Web Cryptography API (AES-GCM, HKDF, ECDH P-256), `fetch` with streams, and ES2022. Bridge relies on the browser to honour `Content-Security-Policy`, `Strict-Transport-Security`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy` and to send `Sec-Fetch-Site`. Without Web Crypto the page says that it needs another browser and does nothing else. A browser that ignores a header still gets a working page; it loses that layer, not the encryption. A browser too old to send `Sec-Fetch-Site` (before 2023 for Safari) is served, and the tokens and CORS protect it as before.
+- **What a browser must have:** HTTPS, the Web Cryptography API (AES-GCM, HKDF, ECDH P-256), `fetch` with streams, and ES2022.
+- **What Bridge relies on the browser to do:** honour `Content-Security-Policy`, `Strict-Transport-Security`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, and send `Sec-Fetch-Site`.
+- **Without Web Crypto** the page says that it needs another browser and does nothing else.
+- **A browser that ignores a header** still gets a working page; it loses that layer, not the encryption.
+- **A browser too old to send `Sec-Fetch-Site`** (before 2023 for Safari) is served, and the tokens and CORS protect it as before.
 
 ### Data (14.1.1, 14.1.2)
 
@@ -100,7 +125,14 @@ A browser must have HTTPS, the Web Cryptography API (AES-GCM, HKDF, ECDH P-256),
 
 ### Tokens (7.1.1, 7.1.2)
 
-An owner token and each claim token live exactly as long as their bridge: 60 seconds to 3 days (`BRIDGE_MAX_TTL_SECONDS`), ended earlier by the owner. A bridge gives out as many claim tokens as it has views (1 to 10, `BRIDGE_MAX_VIEWS`). A poll token lives for a connect session (the code's 60 seconds plus 10 minutes); a Nearby token for the page's stream. At most 16 event streams follow one bridge and 64 come from one address.
+| Token | Lives |
+|---|---|
+| Owner token | exactly as long as its bridge: 60 seconds to 3 days (`BRIDGE_MAX_TTL_SECONDS`), ended earlier by the owner |
+| Claim token | the same as the owner token. A bridge gives out as many claim tokens as it has views (1 to 10, `BRIDGE_MAX_VIEWS`) |
+| Poll token | for a connect session (the code's 60 seconds plus 10 minutes) |
+| Nearby token | for the page's stream |
+
+At most 16 event streams follow one bridge and 64 come from one address.
 
 ### Keys (11.1.1, 11.1.2)
 
@@ -113,11 +145,15 @@ An owner token and each claim token live exactly as long as their bridge: 60 sec
 | TLS key | certbot | the server's disk, root only | HTTPS | renewed by certbot 30 days before the certificate ends |
 | Sparkle key (Ed25519) | once, by the project | a secret of the build workflow | signing Mac updates | replaced with a new app release if exposed |
 
-The link key is shared with exactly the people the owner gives the link to; no key is shared with the server. Algorithms and where each is used: [encryption.md](encryption.md); byte layouts and labels: [format.md](format.md).
+The link key is shared with exactly the people the owner gives the link to; no key is shared with the server. Algorithms and where each is used: [the encryption notice](encryption.md); byte layouts and labels: [the data format](format.md).
 
 ### What the server talks to (13.1.1 to 13.1.3)
 
-The server opens connections to `api.push.apple.com` and `api.sandbox.push.apple.com` only when an APNs key is set: one HTTP/2 session per host, reopened when it closes, 10 seconds for a request, no retry (a notification that fails is logged and dropped). When `BRIDGE_MONGO_URL` is set it also opens a connection to that MongoDB, and to S3 when the blob store is S3. No address a person supplies is ever called. The deploy pulls images from the registry and Docker Hub and asks Let's Encrypt and Cloudflare's DNS API for the certificate. Inbound: HTTPS on 443, HTTP on 80 (redirect for pages, 403 for the API); the proxy holds a stream open for up to an hour.
+- **Apple's push service.** The server opens connections to `api.push.apple.com` and `api.sandbox.push.apple.com` only when an APNs key is set: one HTTP/2 session per host, reopened when it closes, 10 seconds for a request, no retry (a notification that fails is logged and dropped).
+- **Storage.** When `BRIDGE_MONGO_URL` is set it also opens a connection to that MongoDB, and to S3 when the blob store is S3.
+- **Nothing a person supplies.** No address a person supplies is ever called.
+- **The deploy** pulls images from the registry and Docker Hub and asks Let's Encrypt and Cloudflare's DNS API for the certificate.
+- **Inbound:** HTTPS on 443, HTTP on 80 (redirect for pages, 403 for the API); the proxy holds a stream open for up to an hour.
 
 ### Secrets (13.1.4, 13.3.x)
 
@@ -134,13 +170,21 @@ No secret is in the repository or in the image.
 
 ### Costly work (15.1.3)
 
-Storing ciphertext (`BRIDGE_MAX_STORAGE_BYTES`, 2 GiB: in the process without MongoDB, and in MongoDB plus the blob store with it; 100 MB a file; 4 unfinished uploads a side; 50 000 bridges; 1 000 messages a bridge), open event streams (16 a bridge, 64 an address, a stalled reader is cut at 1 MB of backlog), connect sessions (10 000, 30 a bridge), Nearby devices (10 000, 32 a network) and notifications (limited per pair, target and sender). Repair of orphan ledger rows is batched. A contended write waits, with a cap, instead of holding the request open on MongoDB. No request waits on another service beyond that, so none outlasts a caller's timeout by more than a few seconds. Each limit answers 413, 429, 503 or 507 with a fixed message.
+| Costly work | Limit |
+|---|---|
+| Storing ciphertext | `BRIDGE_MAX_STORAGE_BYTES`, 2 GiB: in the process without MongoDB, and in MongoDB plus the blob store with it; 100 MB a file; 4 unfinished uploads a side; 50 000 bridges; 1 000 messages a bridge |
+| Open event streams | 16 a bridge, 64 an address; a stalled reader is cut at 1 MB of backlog |
+| Connect sessions | 10 000, 30 a bridge |
+| Nearby devices | 10 000, 32 a network |
+| Notifications | limited per pair, target and sender |
+
+Repair of orphan ledger rows is batched. A contended write waits, with a cap, instead of holding the request open on MongoDB. No request waits on another service beyond that, so none outlasts a caller's timeout by more than a few seconds. Each limit answers 413, 429, 503 or 507 with a fixed message.
 
 ### Risky parts (15.1.4, 15.1.5)
 
 - `@noble/post-quantum`: unaudited; pinned to an exact version; used only inside the hybrid exchange.
 - The web view shell of the Apple apps and its message handlers (`apps/apple/Bridge/*Messages.swift`): each answers only the bundled page's main frame.
-- The Mac send shortcut and Share menu: read the clipboard or a file and seal it without a screen (threat-model.md, "The Mac send shortcut").
+- The Mac send shortcut and Share menu: read the clipboard or a file and seal it without a screen ([the threat model, "The Mac send shortcut"](threat-model.md#the-mac-send-shortcut)).
 - The single line the server writes into the page from a request (`pageForRequest`).
 - Raw event streams (`eventStream.ts`), which bypass the framework's reply.
 - The deploy script of the official site: runs as root on the server.
@@ -158,9 +202,13 @@ Any type, up to 100 MB (`BRIDGE_MAX_FILE_BYTES`), cut into 4 MiB chunks sealed o
 | Proxy errors | only what stops nginx (`crit`) | text | the container's standard error, the same files | 5 files of 10 MB |
 | Pipeline | build and deploy steps; names of settings, never values | text | CI provider | the provider's own period |
 
-Read by: root on the server (`docker compose logs`). Used for: finding a fault and seeing abuse by route and status. Never logged: bodies, tokens, keys, bridge, session and offer ids, queries, network addresses. MongoDB's slow-command log is silenced (`quiet`, command verbosity 0, `slowOpThresholdMs` a day) so a disk stall does not write those documents to the container log either.
+- **Read by:** root on the server (`docker compose logs`).
+- **Used for:** finding a fault and seeing abuse by route and status.
+- **Never logged:** bodies, tokens, keys, bridge, session and offer ids, queries, network addresses. MongoDB's slow-command log is silenced (`quiet`, command verbosity 0, `slowOpThresholdMs` a day) so a disk stall does not write those documents to the container log either.
 
 ## Requirement by requirement
+
+For each chapter: the requirement, its level (L), the verdict, and where the control is or why the verdict is not a pass.
 
 ### V1 Encoding and Sanitization
 
@@ -542,3 +590,20 @@ All 36 requirements (10.1.1 to 10.7.3) are not applicable: Bridge has no OAuth o
 
 All 12 requirements (17.1.1 to 17.3.2) are not applicable: Bridge has no WebRTC.
 
+## How to keep it true
+
+- A change that touches a control named here re-checks the rows of its chapter in the same commit, and a row whose answer changes is rewritten.
+- A new route, header, stored value, outside connection, dependency, log line or secret is read against the chapter that covers it (in the table below) before it is released.
+- "Pass" names where the control is. A control without a test or a place in the code is not a pass.
+- A deviation is a decision: it has a reason in [Deviations, and why](#deviations-and-why). An open item has an owner and a condition ([Open](#open)).
+- When ASVS publishes a new version, the table is redone from its text.
+
+| New | Chapter that covers it |
+|---|---|
+| route | V4 and V8 |
+| header | V3 |
+| stored value | V14 |
+| outside connection | V13 |
+| dependency | V15 |
+| log line | V16 |
+| secret | V13 |

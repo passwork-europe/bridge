@@ -1,30 +1,5 @@
-# Search engines may fetch, so they see X-Robots-Tag: noindex on every response.
-# A Disallow for them would hide that tag, and an address they already knew could stay in the index.
+# Public pages may be indexed. A bridge (/b/) is one person's address, so it is left out.
+# The server also answers /b/ and /api/ with X-Robots-Tag: noindex, nofollow.
+# /llms.txt and /llms-full.txt are summaries for tools. They are not an access control, and a crawler may ignore this file.
 User-agent: *
-Disallow:
-
-# AI crawlers, AI search and agents that fetch for a person, and web archives: nothing at all.
-# Not a complete list, and robots.txt is a request a crawler may ignore.
-User-agent: GPTBot
-User-agent: ChatGPT-User
-User-agent: OAI-SearchBot
-User-agent: ClaudeBot
-User-agent: Claude-User
-User-agent: Claude-SearchBot
-User-agent: anthropic-ai
-User-agent: Google-Extended
-User-agent: Applebot-Extended
-User-agent: PerplexityBot
-User-agent: Perplexity-User
-User-agent: CCBot
-User-agent: Bytespider
-User-agent: Amazonbot
-User-agent: meta-externalagent
-User-agent: meta-externalfetcher
-User-agent: cohere-ai
-User-agent: MistralAI-User
-User-agent: DuckAssistBot
-User-agent: Diffbot
-User-agent: archive.org_bot
-User-agent: ia_archiver
-Disallow: /
+Disallow: /b/

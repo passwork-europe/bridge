@@ -1,5 +1,7 @@
 # Portuguese, Brazil (`pt-BR`): style and glossary
 
+This page sets the rules for Bridge's Brazilian Portuguese interface text and its glossary of agreed terms, for anyone who translates or reviews it.
+
 Catalogue: `web/src/i18n/messages/pt-BR.json`. Source: `en.json`. Brazilian Portuguese as written in Brazilian software UI (current orthography, Acordo Ortográfico de 1990). Readers in Portugal will understand it, but the vocabulary is Brazilian (celular, notebook, baixar, tela, arquivo, aplicativo/app).
 
 ## Address form: você
@@ -7,6 +9,7 @@ Catalogue: `web/src/i18n/messages/pt-BR.json`. Source: `en.json`. Brazilian Port
 One decision for the whole product: **você**, never tu, never o senhor/a senhora.
 
 Why: this is how every product Bridge's users know addresses them in Brazil.
+
 - Apple's Brazilian UI and site say você (“Você tem certeza…?”, “Tente novamente.”, apple.com/br: “Descubra…”, “Compre…”).
 - Slack, Nubank, WhatsApp, Telegram, Google and Microsoft in pt-BR all say você with the third-person imperative (“Digite seu e-mail”, “Toque para continuar”).
 - Tu is regional (South, parts of the Northeast) and reads as European Portuguese in software; o senhor is too formal for a free open-source tool.

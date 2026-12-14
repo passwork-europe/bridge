@@ -24,8 +24,7 @@ try {
 
 await rm(target, { recursive: true, force: true });
 await mkdir(target, { recursive: true });
-// The website's own downloads (the Mac app itself, its appcast) are not the app's pages: they stay out.
-await cp(dist, target, { recursive: true, filter: (source) => !source.endsWith('.map') && source !== join(dist, 'download') && !source.startsWith(`${join(dist, 'download')}/`) });
+await cp(dist, target, { recursive: true, filter: (source) => !source.endsWith('.map') });
 
 // The version: package.json's, plus a build number that grows with it (0.24.1 → 2401), which App Store Connect
 // requires to increase from upload to upload.

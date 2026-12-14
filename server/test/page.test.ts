@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { buildApp, pageForRequest } from '../src/app.js';
 import { loadConfig } from '../src/config.js';
+import { robotsTag } from '../src/headers.js';
 import { testConfig } from './helpers.js';
 
 const HTML = '<head><meta property="og:image" content="/og.png" /><meta name="twitter:image" content="/og.png" /></head><div id="root"></div>';
@@ -17,23 +19,6 @@ function publicDir(): string {
   writeFileSync(join(dir, 'og.png'), 'png');
   return dir;
 }
-
-describe('the Mac app update feed', () => {
-  it('is a static file the apps always read afresh', async () => {
-    const dir = publicDir();
-    mkdirSync(join(dir, 'download'));
-    writeFileSync(join(dir, 'download', 'appcast.xml'), '<rss version="2.0"></rss>');
-    const app = buildApp({ config: testConfig({ publicDir: dir }) });
-    try {
-      const res = await app.inject({ method: 'GET', url: '/download/appcast.xml' });
-      expect(res.statusCode).toBe(200);
-      expect(res.headers['content-type']).toMatch(/xml/);
-      expect(res.headers['cache-control']).toBe('no-cache');
-    } finally {
-      await app.close();
-    }
-  });
-});
 
 describe('the page and its link preview', () => {
   let close: (() => Promise<void>) | null = null;
@@ -54,10 +39,12 @@ describe('the page and its link preview', () => {
       expect(res.body).toContain('property="og:image" content="https://bridge.example.com/og.png"');
       expect(res.body).toContain('name="twitter:image" content="https://bridge.example.com/og.png"');
     }
-    // the picture itself is a plain static file, and it is not for an index either
+    // the picture itself is a plain static file, and a public page may be indexed
     const png = await app.inject({ method: 'GET', url: '/og.png', headers });
     expect(png.statusCode).toBe(200);
-    expect(png.headers['x-robots-tag']).toBe('noindex, nofollow');
+    expect(png.headers['x-robots-tag']).toBeUndefined();
+    const bridge = await app.inject({ method: 'GET', url: '/b/abc?from=share', headers });
+    expect(bridge.headers['x-robots-tag']).toBe('noindex, nofollow');
     // the API still answers 404 in JSON
     const api = await app.inject({ method: 'GET', url: '/api/nothing', headers });
     expect(api.statusCode).toBe(404);
@@ -102,7 +89,9 @@ describe('the page and its link preview', () => {
     const home = await app.inject({ method: 'GET', url: '/' });
     expect(home.headers['cross-origin-opener-policy']).toBe('same-origin');
     expect(home.headers['referrer-policy']).toBe('no-referrer');
-    expect(home.headers['x-robots-tag']).toBe('noindex, nofollow');
+    expect(home.headers['x-robots-tag']).toBeUndefined();
+    expect((await app.inject({ method: 'GET', url: '/connect' })).headers['x-robots-tag']).toBeUndefined();
+    expect((await app.inject({ method: 'GET', url: '/b/abc' })).headers['x-robots-tag']).toBe('noindex, nofollow');
     // the page may ask for the device's position (sharing a place in a chat); no frame it embeds may
     expect(home.headers['permissions-policy']).toBe('camera=(), microphone=(), geolocation=(self)');
     const policy = String(home.headers['content-security-policy']);
@@ -123,6 +112,9 @@ describe('the page and its link preview', () => {
     expect(home.headers['cross-origin-resource-policy']).toBeUndefined();
     const api = await app.inject({ method: 'GET', url: '/api/health' });
     expect(api.headers['x-robots-tag']).toBe('noindex, nofollow');
+    expect(robotsTag('/b/abc')).toBe('noindex, nofollow');
+    expect(robotsTag('/api/bridges/abc')).toBe('noindex, nofollow');
+    expect(robotsTag('/developers')).toBeUndefined();
     expect(api.headers['cross-origin-resource-policy']).toBe('same-origin');
     expect(api.headers['cross-origin-opener-policy']).toBe('same-origin');
     const missing = await app.inject({ method: 'GET', url: '/api/bridges/nothing/messages/x/chunks/0' });
@@ -159,6 +151,15 @@ describe('the page and its link preview', () => {
     const some = await listed.inject({ method: 'GET', url: '/embed' });
     expect(some.headers['content-security-policy']).toContain('frame-ancestors https://a.example https://b.example:8443');
     await listed.close();
+  });
+
+  it('tells every crawler to skip bridge pages and names no separate AI or archive group', () => {
+    const text = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../web/public/robots.txt'), 'utf8');
+    expect(text).toContain('User-agent: *');
+    expect(text).toContain('Disallow: /b/');
+    expect(text).not.toMatch(/^Disallow: \/\s*$/m);
+    expect(text.match(/^User-agent:.*$/gm)).toEqual(['User-agent: *']);
+    expect(text).not.toMatch(/GPTBot|ClaudeBot|Google-Extended|CCBot|Amazonbot|archive\.org_bot|ia_archiver/);
   });
 
   it('refuses to start without index.html in the public folder', () => {

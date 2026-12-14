@@ -399,6 +399,40 @@ img, svg { display: block; }
 /* spacing between letters breaks the joining of Arabic and Devanagari */
 :root:lang(ar) *, :root:lang(hi) * { letter-spacing: normal !important; }
 
+/* English text in #root for a browser with scripts off. Scripts hide it before the first paint and React then replaces #root. */
+@media (scripting: enabled) {
+  #prerender { display: none; }
+}
+#prerender {
+  box-sizing: border-box;
+  max-width: 720px;
+  margin: 32px auto 64px;
+  padding: 0 24px;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 27px;
+}
+#prerender h1 { margin: 0; font-size: 40px; line-height: 46px; font-weight: 700; letter-spacing: -0.02em; }
+#prerender h2 { margin: 36px 0 0; font-size: 24px; line-height: 30px; font-weight: 700; }
+#prerender h3 { margin: 28px 0 0; font-size: 18px; line-height: 24px; font-weight: 700; }
+#prerender p, #prerender ul, #prerender ol, #prerender pre { margin: 14px 0 0; }
+#prerender ul, #prerender ol { padding-inline-start: 22px; }
+#prerender a { color: var(--blue-text); }
+#prerender code { font-family: var(--mono); font-size: 0.92em; }
+#prerender pre {
+  padding: 16px 18px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 22px;
+  direction: ltr;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#prerender nav { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 28px; }
+
 /* Apple's text styles in the app (HIG, Typography, "Large" size): Body 17/22, Subhead 15/20, Footnote 13/18, Caption 1 12/16.
    Secondary lines are Subhead or larger, the smallest is Footnote; the site keeps its own sizes. */
 :root[data-app] [class*='_tileTitle_'], :root[data-app] [class*='_introText_'], :root[data-app] :not([class*='_appFoot_']) > [class*='_appSidebarSettings_'] { font-size: 17px; line-height: 22px; }

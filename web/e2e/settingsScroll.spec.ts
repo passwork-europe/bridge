@@ -20,7 +20,7 @@ for (const scheme of SCHEMES) {
           window.bridgeApp = { platform: 'macos', server: location.origin };
           const state = {
             enabled: true, keyCode: 8, modifiers: 6, label: '⌃⌥C', chat: { enabled: true, keyCode: 11, modifiers: 6, label: '⌃⌥B' },
-            accessibility: true, copiesSelection: true, login: 'on', menuBar: true, updates: true, problem: null, problemTarget: 'send',
+            accessibility: true, copiesSelection: true, login: 'on', menuBar: true, problem: null, problemTarget: 'send',
           };
           (window as unknown as { webkit: unknown }).webkit = { messageHandlers: { bridgeQuickSend: { postMessage: () => Promise.resolve(state) } } };
         }, code);

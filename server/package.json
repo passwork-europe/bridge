@@ -1,13 +1,13 @@
 {
   "name": "@passwork-bridge/server",
-  "version": "0.32.65",
+  "version": "0.32.67",
   "private": true,
   "type": "module",
   "license": "AGPL-3.0-only",
   "main": "dist/main.js",
   "scripts": {
     "dev": "tsx watch src/main.ts",
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-public-content.mjs",
     "start": "node dist/main.js",
     "test": "vitest run --coverage",
     "lint": "eslint src test",

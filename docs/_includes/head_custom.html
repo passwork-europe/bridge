@@ -1,0 +1,16 @@
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/images/bridge.svg' | relative_url }}">
+<script>
+  // A link that leaves docs/ (the root README, the source code) is written relative to the repository so that it works
+  // on GitHub. On this site it would point at nothing, so it is sent to the same file on GitHub.
+  document.addEventListener('DOMContentLoaded', function () {
+    var repository = 'https://github.com/passwork-europe/bridge/blob/main/';
+    var page = new URL({{ page.path | prepend: 'docs/' | jsonify }}, 'https://repository.invalid/');
+    document.querySelectorAll('.main-content a[href]').forEach(function (link) {
+      var href = link.getAttribute('href');
+      if (!href || /^([a-z][a-z0-9+.-]*:|#|\/)/i.test(href)) return;
+      var target = new URL(href, page);
+      if (target.pathname.indexOf('/docs/') === 0) return;
+      link.href = repository + target.pathname.slice(1) + target.hash;
+    });
+  });
+</script>

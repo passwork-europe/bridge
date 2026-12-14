@@ -37,7 +37,6 @@
 		B10000000000000000000164 /* QuickSendHUD.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000064 /* QuickSendHUD.swift */; };
 		B10000000000000000000166 /* KnotMorph.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000066 /* KnotMorph.swift */; };
 		B10000000000000000000170 /* MenuBarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000070 /* MenuBarItem.swift */; };
-		B10000000000000000000F41 /* SoftwareUpdate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000F40 /* SoftwareUpdate.swift */; };
 		B10000000000000000000165 /* HotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000065 /* HotKey.swift */; };
 		B10000000000000000000A11 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000A01 /* Localizable.xcstrings */; };
 		B10000000000000000000A12 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000A02 /* InfoPlist.xcstrings */; };
@@ -105,7 +104,6 @@
 		B10000000000000000000F12 /* PrivacyCover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyCover.swift; sourceTree = "<group>"; };
 		B10000000000000000000F13 /* WindowPrivacy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowPrivacy.swift; sourceTree = "<group>"; };
 		B10000000000000000000064 /* QuickSendHUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickSendHUD.swift; sourceTree = "<group>"; };
-		B10000000000000000000F40 /* SoftwareUpdate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoftwareUpdate.swift; sourceTree = "<group>"; };
 		B10000000000000000000066 /* KnotMorph.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KnotMorph.swift; sourceTree = "<group>"; };
 		B10000000000000000000070 /* MenuBarItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarItem.swift; sourceTree = "<group>"; };
 		B10000000000000000000065 /* HotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKey.swift; sourceTree = "<group>"; };
@@ -160,7 +158,6 @@
 				B10000000000000000000064 /* QuickSendHUD.swift */,
 				B10000000000000000000066 /* KnotMorph.swift */,
 				B10000000000000000000070 /* MenuBarItem.swift */,
-				B10000000000000000000F40 /* SoftwareUpdate.swift */,
 				B10000000000000000000063 /* QuickSendCapture.swift */,
 				B10000000000000000000F02 /* WindowKeeper.swift */,
 				B10000000000000000000F11 /* SecretPasteboard.swift */,
@@ -381,7 +378,6 @@
 				B10000000000000000000164 /* QuickSendHUD.swift in Sources */,
 				B10000000000000000000166 /* KnotMorph.swift in Sources */,
 				B10000000000000000000170 /* MenuBarItem.swift in Sources */,
-				B10000000000000000000F41 /* SoftwareUpdate.swift in Sources */,
 				B10000000000000000000163 /* QuickSendCapture.swift in Sources */,
 				B10000000000000000000F01 /* WindowKeeper.swift in Sources */,
 				B10000000000000000000F21 /* SecretPasteboard.swift in Sources */,

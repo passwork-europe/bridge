@@ -1,6 +1,6 @@
 {
   "name": "passwork-bridge",
-  "version": "0.32.65",
+  "version": "0.32.67",
   "private": true,
   "description": "Passwork Bridge — zero-knowledge one-time sharing of passwords, secrets and files",
   "license": "AGPL-3.0-only",

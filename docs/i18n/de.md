@@ -1,5 +1,7 @@
 # German (`de`): style and glossary
 
+This page sets the rules for Bridge's German interface text and its glossary of agreed terms, for anyone who translates or reviews it.
+
 Catalogue: `web/src/i18n/messages/de.json`. Source: `en.json`. Standard German for Germany, Austria and Switzerland (ß is used; Swiss readers accept it in software UI, as Apple ships one German).
 
 ## Address form: du
@@ -7,11 +9,12 @@ Catalogue: `web/src/i18n/messages/de.json`. Source: `en.json`. Standard German f
 One decision for the whole product: **du** (lowercase in UI text, as Apple writes it), never Sie.
 
 Why: the products Bridge's users know in this place all say du in German.
+
 - Apple moved its German UI and site to du (iOS/macOS: „„App“ möchte dir Mitteilungen senden“, „Versuche es erneut.“, apple.com/de: „Entdecke …“, „Hol dir …“).
 - Slack's German UI says du („Du hast …“, „Gib deine E-Mail-Adresse ein“). Telegram, WhatsApp and Notion in German say du as well.
 - Sie is still common in banking and enterprise software (Microsoft, SAP, Google Workspace), but Bridge is a free open-source tool with a light, direct tone; Sie would read stiff next to Apple's own system dialogs on the Mac and iPhone apps.
 
-Note: `docs/i18n/README.md` lists German as „Sie“. That line predates this decision and should be changed to „du“ by the owner (this file does not touch the README).
+> **Note:** `docs/i18n/README.md` lists German as „Sie“. That line predates this decision and should be changed to „du“ by the owner (this file does not touch the README).
 
 Forms: imperative du („Prüfe“, „Versuche es erneut“, „Gib den Code ein“), possessives „dein/deine“, „dir/dich“. „Sie“ capitalised never appears as address; where English uses „they“ for the other person, write „die andere Person“ to avoid any Sie/sie confusion.
 

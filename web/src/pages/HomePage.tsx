@@ -18,7 +18,9 @@ import { useSecretDraft } from '@/hooks/useSecretDraft';
 import { offlineChatEnabled } from '@/offline';
 import { type Kind } from '@/services/createBridge';
 import { flowOf, kindOf } from '@/services/homeKinds';
-import { t, tr, useLocale, type MessageKey } from '@/i18n';
+import { t, tr, type MessageKey } from '@/i18n';
+import { isEmbedded } from '@/lib/embed';
+import { usePublicMeta } from '@/lib/pageMeta';
 
 import styles from '@/components/Home.module.css';
 import shared from './pages.module.css';
@@ -39,8 +41,9 @@ const TITLES: Record<Kind, MessageKey> = {
  * for (password, file, secure chat, receive), then one focused panel for it.
  * Options stay out of the way until they are needed.
  */
+const HOME_DESCRIPTION = 'Passwords, secrets and files — encrypted on your device, gone after use. Free and open source, no signup.';
+
 export function HomePage(): React.JSX.Element {
-  const { code: language } = useLocale();
   const [searchParams, setSearchParams] = useSearchParams();
   const kind = kindOf(searchParams.get('do'));
   const [ttl, setTtl] = useState<number>(86_400);
@@ -57,9 +60,7 @@ export function HomePage(): React.JSX.Element {
   );
   const { file, setFile, textarea } = draft;
 
-  useEffect(() => {
-    document.title = kind ? t('homePage.docTitle', { title: t(TITLES[kind]) }) : t('homePage.docTitleHome');
-  }, [kind, language]);
+  usePublicMeta('/', kind ? t('homePage.docTitle', { title: t(TITLES[kind]) }) : t('homePage.docTitleHome'), HOME_DESCRIPTION, { ogType: 'website', enabled: !isEmbedded() });
 
   useEffect(() => {
     if (kind === 'password' && stage === 'input') textarea.current?.focus({ preventScroll: true });

@@ -9,10 +9,15 @@ test-results/
 *.tgz
 # docker/check-image.sh: the saved image and Trivy's database
 .image-check/
+# the documentation site built locally (docs/Gemfile)
+/docs/_site/
+/docs/.jekyll-cache/
+/docs/.bundle/
+/docs/vendor/
+/docs/Gemfile.lock
 # docker/compose.yaml: a certificate and key of your own
 /docker/tls/
-# docker/compose.yaml: MongoDB key file and passwords (Docker secrets). The old Redis password stays ignored so it is not committed by mistake.
-/docker/redis.password
+# docker/compose.yaml: MongoDB key file and passwords (Docker secrets).
 /docker/mongo.keyfile
 /docker/mongo.admin.password
 /docker/mongo.bridge.password

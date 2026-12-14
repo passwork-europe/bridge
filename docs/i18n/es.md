@@ -1,5 +1,7 @@
 # Spanish (`es`): style and glossary
 
+This page sets the rules for Bridge's Spanish interface text and its glossary of agreed terms, for anyone who translates or reviews it.
+
 Catalogue: `web/src/i18n/messages/es.json`. Source: `en.json`. Neutral international Spanish: one text for Spain and Latin America, no regionalisms, no vosotros.
 
 ## Address form: tú
@@ -7,6 +9,7 @@ Catalogue: `web/src/i18n/messages/es.json`. Source: `en.json`. Neutral internati
 One decision for the whole product: **tú**, never usted.
 
 Why: the products Bridge's users know in this place all say tú in Spanish.
+
 - Apple's Spanish UI (both Spain and Latin America) addresses the user with tú: “Inténtalo de nuevo”, ““App” quiere enviarte notificaciones”, apple.com/es and /mx: “Descubre…”, “Compra…”.
 - Slack's Spanish UI says tú (“Escribe tu correo electrónico”, “Ya puedes…”), as do Telegram, WhatsApp, Notion and Google.
 - Usted is still found in banking and government software; it would read stiff next to Apple's own system dialogs in the Mac and iPhone apps.

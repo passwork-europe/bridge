@@ -1,5 +1,7 @@
 # Japanese (`ja`) — style and glossary
 
+This page sets the rules for Bridge's Japanese interface text and its glossary of agreed terms, for anyone who translates or reviews it.
+
 Catalogue: `web/src/i18n/messages/ja.json`. Source: `en.json`. CLDR plural categories for `ja`: `other` only.
 
 ## Address form

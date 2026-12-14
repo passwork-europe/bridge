@@ -5,7 +5,7 @@
 	<!-- The rest of the bundle's information comes from the target's build settings (INFOPLIST_KEY_…). -->
 	<key>BridgeAppGroup</key>
 	<string>$(APP_GROUP_IDENTIFIER)</string>
-	<!-- Default API and Sparkle host; from BRIDGE_SERVER_HOST in Bridge.xcconfig (or Local.xcconfig). -->
+	<!-- Default API host; from BRIDGE_SERVER_HOST in Bridge.xcconfig (or Local.xcconfig). -->
 	<key>BridgeServer</key>
 	<string>https://$(BRIDGE_SERVER_HOST)</string>
 	<!-- Export compliance: the app uses encryption, standard algorithms only (apps/apple/README.md, "Encryption"), so App Store Connect and TestFlight do not ask on every upload. -->

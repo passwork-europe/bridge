@@ -6,9 +6,11 @@ import { Avatar } from '@/components/Avatar';
 import { Digits } from '@/components/Digits';
 import { ArrowRightIcon, BridgeMark, CheckIcon, FileIcon, LockIcon } from '@/components/Icons';
 import { Page } from '@/components/Layout';
+import { PublicLink } from '@/components/PublicLink';
 import { PasswordPlate } from '@/components/PasswordPlate';
 import { QrImage } from '@/components/QrImage';
 import { tr, useT, type MessageKey } from '@/i18n';
+import { usePublicMeta } from '@/lib/pageMeta';
 import ui from '@/components/ui.module.css';
 
 import { CasesHero } from './CasesHero';
@@ -318,6 +320,15 @@ const TILES: readonly Tile[] = [
   },
 ];
 
+const PUBLIC_PATHS = new Set(['/', '/cases', '/developers', '/agents', '/privacy', '/responsible-use']);
+
+/** Home, including `/?do=…`, and the other public pages reload when the server sent metadata. `/about` stays in the app. */
+function CaseAction({ to, className, children }: { readonly to: string; readonly className: string; readonly children: ReactNode }): React.JSX.Element {
+  const path = to.split('?')[0] ?? to;
+  if (PUBLIC_PATHS.has(path)) return <PublicLink to={to} className={className}>{children}</PublicLink>;
+  return <Link to={to} className={className}>{children}</Link>;
+}
+
 const SIZE: Record<Tile['size'], string | undefined> = {
   large: styles.large,
   side: styles.side,
@@ -328,6 +339,7 @@ const SIZE: Record<Tile['size'], string | undefined> = {
 
 export function CasesPage(): React.JSX.Element {
   const t = useT();
+  usePublicMeta('/cases', t('cases.docTitle'), t('cases.lead'), { ogType: 'website' });
   return (
     <Page>
       <section className={c(styles.hero)}>
@@ -336,10 +348,10 @@ export function CasesPage(): React.JSX.Element {
           <h1 className={c(styles.title)}>{t('cases.title')}</h1>
           <p className={c(styles.lead)}>{t('cases.lead')}</p>
           <div className={c(styles.actions)}>
-            <Link to="/" className={ui.btn}>
+            <PublicLink to="/" className={ui.btn ?? ''}>
               {t('common.tryBridge')}
               <ArrowRightIcon size={16} />
-            </Link>
+            </PublicLink>
           </div>
         </div>
         <CasesHero />
@@ -354,10 +366,10 @@ export function CasesPage(): React.JSX.Element {
                 {t(tile.title)}
               </h2>
               <p className={c(styles.text)}>{t(tile.text)}</p>
-              <Link to={tile.action.to} className={c(styles.more)}>
+              <CaseAction to={tile.action.to} className={c(styles.more)}>
                 {t(tile.action.label)}
                 <ArrowRightIcon size={14} />
-              </Link>
+              </CaseAction>
             </div>
             <div className={c(styles.stage)} aria-hidden="true" inert>
               <tile.Stage />
@@ -370,10 +382,10 @@ export function CasesPage(): React.JSX.Element {
         <h2 className={c(styles.outroTitle)}>{t('cases.outroTitle')}</h2>
         <p className={c(styles.outroText)}>{t('cases.outroText')}</p>
         <div className={c(styles.outroActions)}>
-          <Link to="/" className={ui.btn}>
+          <PublicLink to="/" className={ui.btn ?? ''}>
             {t('common.tryBridge')}
             <ArrowRightIcon size={16} />
-          </Link>
+          </PublicLink>
         </div>
       </section>
     </Page>

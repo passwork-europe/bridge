@@ -1,27 +1,25 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { t } from '@/i18n';
-import { isOfficialInstance } from '@/lib/instance';
 
 /**
- * The Mac app as a file. On Passwork's instance it comes from this site; on a self-hosted copy the button
- * points at the official download (CSP would block a cross-origin version check).
+ * Where the download window sends a person. The addresses live on the official site and redirect from there;
+ * this page does not choose the file or the store, on Passwork's instance or on a self-hosted copy.
  */
-const OFFICIAL_MAC_DMG_URL = 'https://bridge.passwork.pro/download/Bridge.dmg';
-const LOCAL_MAC_DMG_URL = '/download/Bridge.dmg';
+export const MAC_DOWNLOAD_URL = 'https://bridge.passwork.pro/download-macos';
+export const IOS_DOWNLOAD_URL = 'https://bridge.passwork.pro/download-ios';
 
+/** The Mac app. `requires` is the line under the name, not the address the button opens. */
 export const MAC_DIRECT = {
-  get href(): string {
-    return isOfficialInstance() ? LOCAL_MAC_DMG_URL : OFFICIAL_MAC_DMG_URL;
-  },
-  file: 'Bridge.dmg',
-  /** Read when the window renders, so it follows the language; `os` is the oldest macOS the published build runs on. */
+  href: MAC_DOWNLOAD_URL,
+  /** Read when the window renders, so it follows the language. `os` is the deployment target, macOS 13. */
   requires(os = '13'): string {
     return t('appLinks.macRequires', { os });
   },
 };
 
-/** The iPhone and iPad apps are not out yet: the download window lists them as coming, with no link. */
-export const IOS_SOON = {
+/** The iPhone and iPad apps. The button opens `IOS_DOWNLOAD_URL`. */
+export const IOS_APP = {
+  href: IOS_DOWNLOAD_URL,
   get name(): string {
     return t('appLinks.iosName');
   },

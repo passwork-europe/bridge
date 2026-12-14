@@ -80,4 +80,13 @@ describe('the For developers samples', () => {
       if (lang !== 'curl') expect(sample, lang).toContain('passwork-bridge/message');
     }
   });
+
+  it('the CLI sample installs from pip and keeps the secret off the command line', () => {
+    const sample = SAMPLES.cli('https://bridge.example.com');
+    expect(sample).toContain('pip install passwork-bridge');
+    expect(sample).toContain("printf '%s' 'hunter2' | passwork-bridge send --server https://bridge.example.com");
+    expect(sample).toContain('passwork-bridge get');
+    expect(sample).toContain('format.md');
+    expect(sample).not.toMatch(/passwork-bridge send\s+['"]/);
+  });
 });

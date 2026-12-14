@@ -149,5 +149,5 @@ run the app on each platform and go through the site's flows: send a text, a fil
 Save panel on the Mac, the share sheet on iPhone and iPad); open a link from a message; change the server in the
 footer and back. Also: on iPhone or iPad, open a secret and swipe up to the app switcher (the card shows the cover, not the secret), then start a screen recording (the cover shows); on the Mac, start a screen share and see the window blank, and switch it off in Settings; copy a secret and a link, see the clipboard empty after 90 seconds, and on iPhone check that a second device on the same Apple Account does not receive it.
 
-`Checks/secret-pasteboard.sh` checks the Mac clipboard logic. `Checks/update-check.sh` checks how «Check for Updates…» reads the appcast when the app has no Sparkle.
+`Checks/secret-pasteboard.sh` checks the Mac clipboard logic.
 `Checks/bundle-name.sh` keeps the iOS bundle name `Passwork Bridge` (a taken name is rejected by App Store Connect, ITMS-90129).

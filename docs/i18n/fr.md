@@ -1,5 +1,7 @@
 # French (`fr`): style and glossary
 
+This page sets the rules for Bridge's French interface text and its glossary of agreed terms, for anyone who translates or reviews it.
+
 French of France, neutral and current, readable in Belgium, Switzerland and Quebec too. Left-to-right. Written so that it reads like a French app written from scratch, not like a translation.
 
 ## Address

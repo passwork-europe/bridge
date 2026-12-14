@@ -238,7 +238,6 @@
   "connectPage.letterLabel": "Accessible name of one cell of the six-letter code; {n} is the cell (1–6), {total} is 6.",
   "connectPage.checkEmoji": "'They match' is the button below (connectPage.match).",
   "connectPage.help": "Help under the code field. <receive> is the name of a button on the other device (homePage.titleReceive); <share> is the path Share → Code in the share menu of a bridge; non-breaking spaces around the arrow.",
-  "downloadDialog.caption": "Small print under the download button; {file} is the file name (Bridge.dmg), {requires} is appLinks.macRequires.",
   "downloadDialog.soon": "Badge next to the iPhone and iPad row: the app is not out yet.",
   "howDiagram.decrypted": "Small tag inside a drawing of a phone showing the opened secret. Must stay very short.",
   "howDiagram.upload": "Label of arrow 2 in the diagram (to the server). One word; space is tight.",
@@ -267,5 +266,12 @@
   "developers.step2": "Technical; text inside <code> is a data layout and a file name and stays untranslated.",
   "developers.groupConnect": "Tab name for the endpoints about the six-letter connect code.",
   "developers.endpointsOf": "Accessible name of the list of endpoints; {group} is the selected tab name (Bridges, Messages and files, Connect code).",
-  "developers.themeAuto": "Option of a colour choice for the embedded tool: follow the visitor's system light/dark setting."
+  "developers.themeAuto": "Option of a colour choice for the embedded tool: follow the visitor's system light/dark setting.",
+  "nav.agents": "Footer link, and a button on the For developers page, to the English guide for an assistant. Short, like nav.developers.",
+  "agents.docTitle": "Browser tab title of /agents.",
+  "agents.lead": "One line above the English guide. Says the guide itself is in English; do not translate the guide.",
+  "agents.copy": "Button that copies the raw Markdown of the guide. Sits first, beside agents.viewMarkdown.",
+  "agents.copyFailed": "The same button after the copy did not work.",
+  "agents.viewMarkdown": "Button that opens /agents.md, the same guide as a Markdown file. The word Markdown stays.",
+  "cases.docTitle": "Browser tab title of /cases."
 }

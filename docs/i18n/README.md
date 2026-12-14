@@ -1,6 +1,10 @@
 # Translations
 
+This page is for translators and for contributors who add or change interface text. It lists Bridge's languages, explains how the interface is translated in code and catalogues, and names the checks that run on every translation.
+
 Bridge speaks ten languages. English is the source; the other nine are translations written to each language's style file and glossary and not yet read by a native speaker: corrections from native speakers are welcome (see the glossary and each language's style file in this folder).
+
+Style files and glossaries: [Arabic](ar.md), [Chinese (Simplified)](zh-Hans.md), [French](fr.md), [German](de.md), [Hindi](hi.md), [Japanese](ja.md), [Korean](ko.md), [Portuguese (Brazil)](pt-BR.md), [Spanish](es.md). The native strings of the Apple apps are described in [Apple apps: native strings](apple.md).
 
 | Language | Code | Direction | Note |
 |---|---|---|---|
@@ -15,7 +19,13 @@ Bridge speaks ten languages. English is the source; the other nine are translati
 | Portuguese (Brazil) | `pt-BR` | LTR | você |
 | German | `de` | LTR | du, as Apple and Slack |
 
-New languages are added by the project owner only: add a row to this table, to `web/src/i18n/locales.ts`, a catalogue in `web/src/i18n/messages/<code>.json`, a style file `docs/i18n/<code>.md` and the Apple strings.
+New languages are added by the project owner only. Adding one means:
+
+- a row in this table;
+- a row in `web/src/i18n/locales.ts`;
+- a catalogue in `web/src/i18n/messages/<code>.json`;
+- a style file `docs/i18n/<code>.md`;
+- the Apple strings (see [Apple apps: native strings](apple.md#adding-a-language)).
 
 ## How the interface is translated
 
@@ -32,4 +42,11 @@ New languages are added by the project owner only: add a row to this table, to `
 
 ## Checks
 
-`web/test/i18n.test.ts` (part of `npm test`): every catalogue has exactly the keys of `en.json`, every message parses, placeholders, plural arguments and tags match the English, every plural carries the forms its language needs, a written line break has a space before it in a language written with spaces and none in Japanese and Chinese, and no message is identical to English unless it is listed in `untranslated.json`.
+`web/test/i18n.test.ts` (part of `npm test`) checks that:
+
+- every catalogue has exactly the keys of `en.json`;
+- every message parses;
+- placeholders, plural arguments and tags match the English;
+- every plural carries the forms its language needs;
+- a written line break has a space before it in a language written with spaces and none in Japanese and Chinese;
+- no message is identical to English unless it is listed in `untranslated.json`.

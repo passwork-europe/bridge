@@ -8,6 +8,11 @@ For every component, page, hook, service and library module: its style file, who
 
 ### pages
 
+- `pages/AgentsPage.tsx`
+  - styles: `components/ui.module.css`, `pages/AgentsPage.module.css`
+  - used by: `App.tsx`
+  - messages: `common.copied`, `agents.copy`, `agents.copyFailed`, `agents.docTitle`, `agents.lead`, `agents.viewMarkdown`, `nav.agents`
+  - test ids set: `agents-copy`, `agents-markdown`, `agents-article`
 - `pages/BridgePage.tsx`
   - styles: `components/ui.module.css`, `pages/BridgePage.module.css`, `pages/pages.module.css`
   - used by: `App.tsx`
@@ -21,7 +26,7 @@ For every component, page, hook, service and library module: its style file, who
 - `pages/CasesPage.tsx`
   - styles: `components/ui.module.css`, `pages/CasesPage.module.css`
   - used by: `App.tsx`
-  - messages: `cases.accept`, `cases.askPassword`, `cases.bridgeLink`, `cases.chatAction`, `cases.chatText`, `cases.chatTitle`, `cases.days`, `cases.decline`, `cases.devText`, `cases.devTitle`, `cases.erasedIn`, `cases.expiresIn` and 42 more
+  - messages: `cases.accept`, `cases.askPassword`, `cases.bridgeLink`, `cases.chatAction`, `cases.chatText`, `cases.chatTitle`, `cases.days`, `cases.decline`, `cases.devText`, `cases.devTitle`, `cases.erasedIn`, `cases.expiresIn` and 43 more
   - test ids set: `cases-clock`, `case`
 - `pages/ChatsPage.tsx`
   - styles: `pages/ChatsPage.module.css`, `pages/pages.module.css`
@@ -38,8 +43,8 @@ For every component, page, hook, service and library module: its style file, who
   - styles: `components/ui.module.css`, `pages/DevelopersPage.module.css`
   - used by: `App.tsx`
   - tests: `web/test/embed.test.ts`
-  - messages: `common.copied`, `common.copy`, `common.tryBridge`, `developers.apiReference`, `developers.copyCode`, `developers.copyCodeFailed`, `developers.copySample`, `developers.copySampleFailed`, `developers.docTitle`, `developers.docs`, `developers.embedAlt`, `developers.embedCode` and 62 more
-  - test ids set: `back-to-app`, `copy-embed`, `embed-code`
+  - messages: `common.copied`, `common.copy`, `common.tryBridge`, `developers.apiReference`, `developers.copyCode`, `developers.copyCodeFailed`, `developers.copySample`, `developers.copySampleFailed`, `developers.docTitle`, `developers.docs`, `developers.embedAlt`, `developers.embedCode` and 66 more
+  - test ids set: `copy-embed`, `embed-code`
 - `pages/HomePage.tsx`
   - styles: `components/Home.module.css`, `pages/pages.module.css`
   - used by: `App.tsx`
@@ -142,9 +147,9 @@ For every component, page, hook, service and library module: its style file, who
 - `components/DownloadDialog.tsx`
   - styles: `components/Layout.module.css`, `components/ui.module.css`
   - used by: `components/Layout.tsx`
-  - tests: `web/test/instance.test.tsx`, `web/test/macRelease.test.tsx`, `web/test/windowFocusOnce.test.tsx`
-  - messages: `common.close`, `downloadDialog.caption`, `downloadDialog.comingSoon`, `downloadDialog.soon`, `downloadDialog.text`, `downloadDialog.title`
-  - test ids set: `download-dialog`, `download-main`, `download-caption`, `download-soon`
+  - tests: `web/test/instance.test.tsx`, `web/test/windowFocusOnce.test.tsx`
+  - messages: `common.close`, `downloadDialog.comingSoon`, `downloadDialog.soon`, `downloadDialog.text`, `downloadDialog.title`, `downloadDialog.mac`, `downloadDialog.download`, `downloadDialog.windows`, `downloadDialog.linux`, `downloadDialog.android`
+  - test ids set: `download-dialog`, `download-mac`, `download-main`, `download-soon`, `download-ios`, `download-later`
 - `components/EmbeddedLink.tsx`
   - styles: `pages/pages.module.css`, `components/ui.module.css`
   - used by: `pages/BridgePage.tsx`
@@ -179,7 +184,7 @@ For every component, page, hook, service and library module: its style file, who
   - used by: `components/HowBridgeWorks.tsx`
   - messages: `howDiagram.caption`, `howDiagram.decrypted`, `howDiagram.download`, `howDiagram.inLink`, `howDiagram.keyTag`, `howDiagram.legendData`, `howDiagram.legendKey`, `howDiagram.row1a`, `howDiagram.row1b`, `howDiagram.row3a`, `howDiagram.row3b`, `howDiagram.row4a` and 10 more
 - `components/Icons.tsx`
-  - used by: `components/AppCard.tsx`, `components/AppSettings.tsx`, `components/BackButton.tsx`, `components/ChatCopiedNotice.tsx`, `components/ChatDetails.tsx`, `components/ChatMessage.tsx`, `components/ChatView.tsx`, `components/DownloadDialog.tsx`, `components/ErrorNote.tsx`, `components/HomeTiles.tsx`, `components/HowBridgeWorks.tsx`, `components/LanguagePicker.tsx`, `components/Layout.tsx`, `components/LinkOptions.tsx`, `components/LocationCard.tsx`, `components/LocationMap.tsx`, `components/NearbySend.tsx`, `components/NewBridgeLink.tsx`, `components/OfflineCopyNote.tsx`, `components/OpenGate.tsx`, `components/PasswordPlate.tsx`, `components/PlacePicker.tsx`, `components/ScanButton.tsx`, `components/SealedSecret.tsx`, `components/SecretForm.tsx`, `components/SecretView.tsx`, `components/Select.tsx`, `components/ShareCodePanel.tsx`, `components/ShareOverlay.tsx`, `components/SharePending.tsx`, `components/SharePopover.tsx`, `components/ThemeSwitch.tsx`, `components/Toast.tsx`, `components/shareWording.tsx`, `pages/CasesHero.tsx`, `pages/CasesPage.tsx`, `pages/ChatsPage.tsx`, `pages/ConnectPage.tsx`, `pages/DevelopersPage.tsx`, `pages/HomePage.tsx`, `pages/PrivacyPage.tsx`, `pages/ResponsibleUsePage.tsx`, `pages/SharedPage.tsx`
+  - used by: `components/AppCard.tsx`, `components/AppSettings.tsx`, `components/BackButton.tsx`, `components/ChatCopiedNotice.tsx`, `components/ChatDetails.tsx`, `components/ChatMessage.tsx`, `components/ChatView.tsx`, `components/DownloadDialog.tsx`, `components/ErrorNote.tsx`, `components/HomeTiles.tsx`, `components/HowBridgeWorks.tsx`, `components/LanguagePicker.tsx`, `components/Layout.tsx`, `components/LinkOptions.tsx`, `components/LocationCard.tsx`, `components/LocationMap.tsx`, `components/NearbySend.tsx`, `components/NewBridgeLink.tsx`, `components/OfflineCopyNote.tsx`, `components/OpenGate.tsx`, `components/PasswordPlate.tsx`, `components/PlacePicker.tsx`, `components/ScanButton.tsx`, `components/SealedSecret.tsx`, `components/SecretForm.tsx`, `components/SecretView.tsx`, `components/Select.tsx`, `components/ShareCodePanel.tsx`, `components/ShareOverlay.tsx`, `components/SharePending.tsx`, `components/SharePopover.tsx`, `components/ThemeSwitch.tsx`, `components/Toast.tsx`, `components/shareWording.tsx`, `pages/AgentsPage.tsx`, `pages/CasesHero.tsx`, `pages/CasesPage.tsx`, `pages/ChatsPage.tsx`, `pages/ConnectPage.tsx`, `pages/DevelopersPage.tsx`, `pages/HomePage.tsx`, `pages/PrivacyPage.tsx`, `pages/ResponsibleUsePage.tsx`, `pages/SharedPage.tsx`
   - tests: `web/test/tile.test.tsx`
 - `components/IncomingDialog.tsx`
   - styles: `components/nearby.module.css`, `components/ui.module.css`
@@ -203,9 +208,9 @@ For every component, page, hook, service and library module: its style file, who
   - test ids set: `language-menu`, `language-list`
 - `components/Layout.tsx`
   - styles: `components/Layout.module.css`
-  - used by: `pages/BridgePage.tsx`, `pages/CasesPage.tsx`, `pages/ChatsPage.tsx`, `pages/ConnectPage.tsx`, `pages/DevelopersPage.tsx`, `pages/HomePage.tsx`, `pages/NotFoundPage.tsx`, `pages/PrivacyPage.tsx`, `pages/ResponsibleUsePage.tsx`, `pages/SharedPage.tsx`
-  - messages: `brand.full`, `footer.madeWith`, `nav.byPassworkShort`, `nav.cases`, `nav.closeMenu`, `nav.developers`, `nav.download`, `nav.home`, `nav.main`, `nav.menu`, `nav.source`, `nav.sourceLabel` and 2 more
-  - test ids set: `phone-menu`, `nav-cases`, `header-app`, `menu-button`, `source-link`, `footer-responsible`, `made-by`
+  - used by: `pages/AgentsPage.tsx`, `pages/BridgePage.tsx`, `pages/CasesPage.tsx`, `pages/ChatsPage.tsx`, `pages/ConnectPage.tsx`, `pages/DevelopersPage.tsx`, `pages/HomePage.tsx`, `pages/NotFoundPage.tsx`, `pages/PrivacyPage.tsx`, `pages/ResponsibleUsePage.tsx`, `pages/SharedPage.tsx`
+  - messages: `brand.full`, `footer.madeWith`, `nav.byPassworkShort`, `nav.cases`, `nav.closeMenu`, `nav.developers`, `nav.download`, `nav.home`, `nav.main`, `nav.menu`, `nav.source`, `nav.sourceLabel` and 3 more
+  - test ids set: `phone-menu`, `header-app`, `menu-button`, `source-link`, `made-by`
 - `components/LinkOptions.tsx`
   - styles: `components/linkOptions.module.css`
   - used by: `components/AppSettings.tsx`, `components/PlacePicker.tsx`, `pages/HomePage.tsx`
@@ -268,6 +273,9 @@ For every component, page, hook, service and library module: its style file, who
   - used by: `components/ChatView.tsx`
   - messages: `chatView.locationDenied`, `chatView.locationUnavailable`, `placePicker.label`, `placePicker.here`, `placePicker.typed`, `placePicker.hereNote`, `placePicker.useHere`, `placePicker.locating`, `placePicker.coordinates`, `placePicker.add`, `placePicker.typedNote`, `placePicker.invalid`
   - test ids set: `place-picker`, `place-here`, `place-input`, `place-add`
+- `components/PublicLink.tsx`
+  - used by: `components/HowBridgeWorks.tsx`, `components/Layout.tsx`, `pages/CasesPage.tsx`, `pages/DevelopersPage.tsx`, `pages/PrivacyPage.tsx`, `pages/ResponsibleUsePage.tsx`
+  - test ids set: `testId`
 - `components/QrImage.tsx`
   - used by: `components/ShareOverlay.tsx`, `pages/CasesPage.tsx`
 - `components/QuickSendHost.tsx`
@@ -278,8 +286,8 @@ For every component, page, hook, service and library module: its style file, who
   - styles: `components/QuickSendSettings.module.css`, `components/ui.module.css`
   - used by: `components/AppSettings.tsx`
   - tests: `web/test/quickSend.test.tsx`
-  - messages: `quickSendSettings.allow`, `quickSendSettings.canRead`, `quickSendSettings.chatHint`, `quickSendSettings.chatLabel`, `quickSendSettings.intro`, `quickSendSettings.loginApprove`, `quickSendSettings.loginHint`, `quickSendSettings.loginLabel`, `quickSendSettings.menuBarHint`, `quickSendSettings.menuBarLabel`, `quickSendSettings.noAccessibility`, `quickSendSettings.sendHint` and 6 more
-  - test ids set: `quick-send-settings`, `quick-send-accessibility`, `quick-send-menubar`, `quick-send-login`, `updates-settings`, `check-updates`
+  - messages: `quickSendSettings.allow`, `quickSendSettings.canRead`, `quickSendSettings.chatHint`, `quickSendSettings.chatLabel`, `quickSendSettings.intro`, `quickSendSettings.loginApprove`, `quickSendSettings.loginHint`, `quickSendSettings.loginLabel`, `quickSendSettings.menuBarHint`, `quickSendSettings.menuBarLabel`, `quickSendSettings.noAccessibility`, `quickSendSettings.sendHint` and 3 more
+  - test ids set: `quick-send-settings`, `quick-send-accessibility`, `quick-send-menubar`, `quick-send-login`
 - `components/ScanButton.tsx`
   - used by: `components/AppSettings.tsx`
   - messages: `scan.title`, `scan.denied`, `scan.unavailable`, `scan.notBridge`
@@ -401,9 +409,6 @@ For every component, page, hook, service and library module: its style file, who
 - `hooks/useJoinWithCode.ts`
   - used by: `pages/ConnectPage.tsx`
   - messages: `common.connect`, `share.noViewsLeft`, `useJoinWithCode.failed`, `useJoinWithCode.mismatch`, `useJoinWithCode.rateLimited`, `useJoinWithCode.timeout`, `useJoinWithCode.wrongCode`
-- `hooks/useMacRelease.ts`
-  - used by: `components/DownloadDialog.tsx`
-  - tests: `web/test/macRelease.test.tsx`, `web/test/windowFocusOnce.test.tsx`
 - `hooks/useMessageContent.ts`
   - used by: `components/ChatMessage.tsx`, `components/SecretView.tsx`
   - tests: `web/test/secretHide.test.tsx`
@@ -454,7 +459,7 @@ For every component, page, hook, service and library module: its style file, who
 ### lib
 
 - `lib/app.ts`
-  - used by: `api/http.ts`, `api/types.ts`, `components/AppSettings.tsx`, `components/HowBridgeWorks.tsx`, `components/Layout.tsx`, `components/ScanButton.tsx`, `hooks/useMacRelease.ts`, `lib/appShare.ts`, `lib/clipboard.ts`, `lib/haptics.ts`, `lib/links.ts`, `lib/location.ts`, `lib/nearby.ts`, `lib/qrScan.ts`, `lib/quickSend.ts`, `lib/shellTheme.ts`, `lib/useAppPush.ts`, `lib/windowPrivacy.ts`, `main.tsx`, `offline/index.ts`, `offline/vault.ts`, `pages/DevelopersPage.tsx`, `services/quickSend.ts`
+  - used by: `api/http.ts`, `api/types.ts`, `components/AppSettings.tsx`, `components/HowBridgeWorks.tsx`, `components/Layout.tsx`, `components/ScanButton.tsx`, `lib/appShare.ts`, `lib/clipboard.ts`, `lib/haptics.ts`, `lib/links.ts`, `lib/location.ts`, `lib/nearby.ts`, `lib/qrScan.ts`, `lib/quickSend.ts`, `lib/shellTheme.ts`, `lib/useAppPush.ts`, `lib/windowPrivacy.ts`, `main.tsx`, `offline/index.ts`, `offline/vault.ts`, `pages/DevelopersPage.tsx`, `services/quickSend.ts`
   - tests: `web/test/nativeApp.test.ts`, `web/test/nativeFeel.test.ts`
 - `lib/appFrame.ts`
   - used by: `lib/app.ts`
@@ -469,12 +474,12 @@ For every component, page, hook, service and library module: its style file, who
   - used by: `hooks/useShared.ts`, `pages/ChatsPage.tsx`, `pages/useBridge.ts`, `services/createBridge.ts`
   - tests: `web/test/chatsList.test.tsx`, `web/test/shared.test.tsx`
 - `lib/clipboard.ts`
-  - used by: `components/ChatMessage.tsx`, `components/EmbeddedLink.tsx`, `components/SecretView.tsx`, `components/ShareOverlay.tsx`, `pages/DevelopersPage.tsx`
+  - used by: `components/ChatMessage.tsx`, `components/EmbeddedLink.tsx`, `components/SecretView.tsx`, `components/ShareOverlay.tsx`, `pages/AgentsPage.tsx`, `pages/DevelopersPage.tsx`
   - tests: `web/test/clipboard.test.tsx`, `web/test/nativeFeel.test.ts`
 - `lib/download.ts`
   - used by: `components/useFileDownload.ts`
 - `lib/embed.ts`
-  - used by: `components/HomeTiles.tsx`, `components/Layout.tsx`, `components/Nearby.tsx`, `components/SharedLine.tsx`, `main.tsx`, `pages/BridgePage.tsx`, `pages/ConnectPage.tsx`
+  - used by: `components/HomeTiles.tsx`, `components/Layout.tsx`, `components/Nearby.tsx`, `components/SharedLine.tsx`, `main.tsx`, `pages/BridgePage.tsx`, `pages/ConnectPage.tsx`, `pages/HomePage.tsx`
   - tests: `web/test/embed.test.ts`
 - `lib/errors.ts`
   - used by: `components/ChatView.tsx`, `components/ErrorNote.tsx`, `components/IntroPanel.types.ts`, `components/SecretForm.types.ts`, `hooks/useCreateBridge.ts`, `hooks/useJoinWithCode.ts`, `services/quickSend.ts`
@@ -494,7 +499,7 @@ For every component, page, hook, service and library module: its style file, who
   - used by: `components/Toast.tsx`, `lib/clipboard.ts`, `main.tsx`
   - tests: `web/test/nativeFeel.test.ts`
 - `lib/instance.ts`
-  - used by: `App.tsx`, `components/Layout.tsx`, `components/appLinks.ts`, `hooks/useMacRelease.ts`
+  - used by: `App.tsx`, `components/Layout.tsx`
   - tests: `web/test/instance.test.tsx`
 - `lib/linkList.ts`
   - used by: `hooks/useShared.ts`, `pages/useBridge.ts`, `services/createBridge.ts`
@@ -529,6 +534,8 @@ For every component, page, hook, service and library module: its style file, who
   - used by: `hooks/useMessageOrder.ts`, `pages/BridgePage.tsx`
   - tests: `web/test/messageOrder.test.tsx`
   - messages: `order.altered`, `order.missing`, `order.reordered`
+- `lib/pageMeta.ts`
+  - used by: `App.tsx`, `pages/AgentsPage.tsx`, `pages/CasesPage.tsx`, `pages/DevelopersPage.tsx`, `pages/HomePage.tsx`, `pages/PrivacyPage.tsx`, `pages/ResponsibleUsePage.tsx`
 - `lib/qrScan.ts`
   - used by: `components/ScanButton.tsx`
   - tests: `web/test/qrScan.test.ts`
@@ -624,7 +631,8 @@ For every component, page, hook, service and library module: its style file, who
 - `components/offlineCopyNote.module.css`: `components/OfflineCopyNote.tsx`
 - `components/passwordPlate.module.css`: `components/PasswordPlate.tsx`
 - `components/popover.module.css`: `components/SharePopover.tsx`
-- `components/ui.module.css`: `components/AppSettings.tsx`, `components/Button.tsx`, `components/ConfirmDialog.tsx`, `components/DownloadDialog.tsx`, `components/EmbeddedLink.tsx`, `components/IncomingDialog.tsx`, `components/QuickSendSettings.tsx`, `components/ShareOverlay.tsx`, `components/SharePending.tsx`, `components/ShortcutBlock.tsx`, `components/Toast.tsx`, `pages/BridgePage.tsx`, `pages/CasesPage.tsx`, `pages/DevelopersPage.tsx`, `pages/PrivacyPage.tsx`, `pages/ResponsibleUsePage.tsx`
+- `components/ui.module.css`: `components/AppSettings.tsx`, `components/Button.tsx`, `components/ConfirmDialog.tsx`, `components/DownloadDialog.tsx`, `components/EmbeddedLink.tsx`, `components/IncomingDialog.tsx`, `components/QuickSendSettings.tsx`, `components/ShareOverlay.tsx`, `components/SharePending.tsx`, `components/ShortcutBlock.tsx`, `components/Toast.tsx`, `pages/AgentsPage.tsx`, `pages/BridgePage.tsx`, `pages/CasesPage.tsx`, `pages/DevelopersPage.tsx`, `pages/PrivacyPage.tsx`, `pages/ResponsibleUsePage.tsx`
+- `pages/AgentsPage.module.css`: `pages/AgentsPage.tsx`
 - `pages/BridgePage.module.css`: `components/SealedSecret.tsx`, `pages/BridgePage.tsx`
 - `pages/CasesHero.module.css`: `pages/CasesHero.tsx`
 - `pages/CasesPage.module.css`: `pages/CasesPage.tsx`
@@ -641,14 +649,14 @@ A token is changed in both themes (light and dark blocks) and the users are chec
 
 - `--backdrop`: `components/how.module.css`, `components/ui.module.css`
 - `--bg-gradient`: `components/Layout.module.css`
-- `--blue`: `components/AppCard.module.css`, `components/ChatDetails.module.css`, `components/Home.module.css`, `components/Layout.module.css`, `components/LocationCard.module.css`, `components/LocationMap.module.css`, `components/PlacePicker.module.css`, `components/QuickSendSettings.module.css`, `components/SecretView.module.css`, `components/Select.module.css`, `components/Share.module.css`, `components/appIcons.module.css`, `components/chat.module.css`, `components/how.module.css`, `components/linkOptions.module.css`, `components/nearby.module.css`, `components/offlineCopyNote.module.css`, `components/ui.module.css`, `pages/CasesHero.module.css`, `pages/CasesHero.tsx`, `pages/CasesPage.module.css`, `pages/ConnectPage.module.css`, `pages/DevelopersPage.module.css`, `pages/ResponsibleUsePage.module.css`, `pages/pages.module.css`, `styles/global.css`
+- `--blue`: `components/AppCard.module.css`, `components/ChatDetails.module.css`, `components/Home.module.css`, `components/Layout.module.css`, `components/LocationCard.module.css`, `components/LocationMap.module.css`, `components/PlacePicker.module.css`, `components/QuickSendSettings.module.css`, `components/SecretView.module.css`, `components/Select.module.css`, `components/Share.module.css`, `components/appIcons.module.css`, `components/chat.module.css`, `components/how.module.css`, `components/linkOptions.module.css`, `components/nearby.module.css`, `components/offlineCopyNote.module.css`, `components/ui.module.css`, `pages/AgentsPage.module.css`, `pages/CasesHero.module.css`, `pages/CasesHero.tsx`, `pages/CasesPage.module.css`, `pages/ConnectPage.module.css`, `pages/DevelopersPage.module.css`, `pages/ResponsibleUsePage.module.css`, `pages/pages.module.css`, `styles/global.css`
 - `--blue-deep`: `components/Layout.module.css`, `components/Share.module.css`, `components/chat.module.css`, `components/how.module.css`, `pages/CasesPage.module.css`, `pages/pages.module.css`, `styles/global.css`
-- `--blue-text`: `components/AppCard.module.css`, `components/Home.module.css`, `components/Layout.module.css`, `components/LocationCard.module.css`, `components/LocationMap.module.css`, `components/PlacePicker.module.css`, `components/Select.module.css`, `components/Share.module.css`, `components/appIcons.module.css`, `components/chat.module.css`, `components/how.module.css`, `components/linkOptions.module.css`, `components/nearby.module.css`, `components/offlineCopyNote.module.css`, `components/ui.module.css`, `pages/CasesHero.module.css`, `pages/CasesPage.module.css`, `pages/DevelopersPage.module.css`, `pages/ResponsibleUsePage.module.css`, `pages/pages.module.css`, `styles/global.css`
+- `--blue-text`: `components/AppCard.module.css`, `components/Home.module.css`, `components/Layout.module.css`, `components/LocationCard.module.css`, `components/LocationMap.module.css`, `components/PlacePicker.module.css`, `components/Select.module.css`, `components/Share.module.css`, `components/appIcons.module.css`, `components/chat.module.css`, `components/how.module.css`, `components/linkOptions.module.css`, `components/nearby.module.css`, `components/offlineCopyNote.module.css`, `components/ui.module.css`, `pages/AgentsPage.module.css`, `pages/CasesHero.module.css`, `pages/CasesPage.module.css`, `pages/DevelopersPage.module.css`, `pages/ResponsibleUsePage.module.css`, `pages/pages.module.css`, `styles/global.css`
 - `--btn`: `components/PlacePicker.module.css`, `components/chat.module.css`, `components/ui.module.css`, `pages/CasesPage.module.css`, `pages/pages.module.css`
 - `--btn-hover`: `components/ui.module.css`, `pages/pages.module.css`
 - `--btn-ink`: `components/PlacePicker.module.css`, `components/chat.module.css`, `components/ui.module.css`, `pages/CasesPage.module.css`, `pages/pages.module.css`
-- `--code-bg`: `pages/CasesPage.module.css`, `pages/DevelopersPage.module.css`
-- `--code-ink`: `pages/CasesPage.module.css`, `pages/DevelopersPage.module.css`
+- `--code-bg`: `pages/AgentsPage.module.css`, `pages/CasesPage.module.css`, `pages/DevelopersPage.module.css`, `styles/global.css`
+- `--code-ink`: `pages/AgentsPage.module.css`, `pages/CasesPage.module.css`, `pages/DevelopersPage.module.css`, `styles/global.css`
 - `--danger-soft`: `components/chat.module.css`, `components/ui.module.css`, `pages/pages.module.css`
 - `--dot`: `components/chat.module.css`, `components/passwordPlate.module.css`
 - `--error-bg`: `components/ErrorNote.module.css`, `components/ui.module.css`
@@ -686,15 +694,15 @@ A token is changed in both themes (light and dark blocks) and the users are chec
 - `--guide-tint`: `pages/pages.module.css`
 - `--guide-tint-2`: `pages/pages.module.css`
 - `--hint-opacity`: `components/AppCard.module.css`, `components/ChatDetails.module.css`, `components/nearby.module.css`
-- `--ink`: `components/AppCard.module.css`, `components/ChatDetails.module.css`, `components/Home.module.css`, `components/LanguagePicker.module.css`, `components/Layout.module.css`, `components/LocationCard.module.css`, `components/LocationMap.module.css`, `components/MetaLine.module.css`, `components/OpenGate.module.css`, `components/PlacePicker.module.css`, `components/QuickSendSettings.module.css`, `components/SecretView.module.css`, `components/Select.module.css`, `components/Share.module.css`, `components/SharedList.module.css`, `components/SwitchRow.module.css`, `components/chat.module.css`, `components/how.module.css`, `components/infoTip.module.css`, `components/linkOptions.module.css`, `components/nearby.module.css`, `components/offlineCopyNote.module.css`, `components/passwordPlate.module.css`, `components/popover.module.css`, `components/ui.module.css`, `pages/BridgePage.module.css`, `pages/CasesHero.module.css`, `pages/CasesPage.module.css`, `pages/ChatsPage.module.css`, `pages/ConnectPage.module.css`, `pages/DevelopersPage.module.css`, `pages/ResponsibleUsePage.module.css`, `pages/pages.module.css`, `styles/global.css`
-- `--ink-2`: `components/Home.module.css`, `components/LanguagePicker.module.css`, `components/Layout.module.css`, `components/LocationCard.module.css`, `components/LocationMap.module.css`, `components/SecretView.module.css`, `components/Select.module.css`, `components/Share.module.css`, `components/SharedList.module.css`, `components/chat.module.css`, `components/how.module.css`, `components/infoTip.module.css`, `components/linkOptions.module.css`, `components/nearby.module.css`, `components/passwordPlate.module.css`, `components/popover.module.css`, `components/ui.module.css`, `pages/BridgePage.module.css`, `pages/CasesPage.module.css`, `pages/ChatsPage.module.css`, `pages/ConnectPage.module.css`, `pages/DevelopersPage.module.css`, `pages/ResponsibleUsePage.module.css`, `pages/pages.module.css`, `styles/global.css`
+- `--ink`: `components/AppCard.module.css`, `components/ChatDetails.module.css`, `components/Home.module.css`, `components/LanguagePicker.module.css`, `components/Layout.module.css`, `components/LocationCard.module.css`, `components/LocationMap.module.css`, `components/MetaLine.module.css`, `components/OpenGate.module.css`, `components/PlacePicker.module.css`, `components/QuickSendSettings.module.css`, `components/SecretView.module.css`, `components/Select.module.css`, `components/Share.module.css`, `components/SharedList.module.css`, `components/SwitchRow.module.css`, `components/chat.module.css`, `components/how.module.css`, `components/infoTip.module.css`, `components/linkOptions.module.css`, `components/nearby.module.css`, `components/offlineCopyNote.module.css`, `components/passwordPlate.module.css`, `components/popover.module.css`, `components/ui.module.css`, `pages/AgentsPage.module.css`, `pages/BridgePage.module.css`, `pages/CasesHero.module.css`, `pages/CasesPage.module.css`, `pages/ChatsPage.module.css`, `pages/ConnectPage.module.css`, `pages/DevelopersPage.module.css`, `pages/ResponsibleUsePage.module.css`, `pages/pages.module.css`, `styles/global.css`
+- `--ink-2`: `components/Home.module.css`, `components/LanguagePicker.module.css`, `components/Layout.module.css`, `components/LocationCard.module.css`, `components/LocationMap.module.css`, `components/SecretView.module.css`, `components/Select.module.css`, `components/Share.module.css`, `components/SharedList.module.css`, `components/chat.module.css`, `components/how.module.css`, `components/infoTip.module.css`, `components/linkOptions.module.css`, `components/nearby.module.css`, `components/passwordPlate.module.css`, `components/popover.module.css`, `components/ui.module.css`, `pages/AgentsPage.module.css`, `pages/BridgePage.module.css`, `pages/CasesPage.module.css`, `pages/ChatsPage.module.css`, `pages/ConnectPage.module.css`, `pages/DevelopersPage.module.css`, `pages/ResponsibleUsePage.module.css`, `pages/pages.module.css`, `styles/global.css`
 - `--ink-3`: `components/AppCard.module.css`, `components/ChatDetails.module.css`, `components/Home.module.css`, `components/LanguagePicker.module.css`, `components/Layout.module.css`, `components/LocationCard.module.css`, `components/LocationMap.module.css`, `components/MetaLine.module.css`, `components/OpenGate.module.css`, `components/PlacePicker.module.css`, `components/QuickSendSettings.module.css`, `components/SecretView.module.css`, `components/Select.module.css`, `components/Share.module.css`, `components/SharedList.module.css`, `components/SwitchRow.module.css`, `components/chat.module.css`, `components/how.module.css`, `components/infoTip.module.css`, `components/linkOptions.module.css`, `components/nearby.module.css`, `components/passwordPlate.module.css`, `components/popover.module.css`, `components/ui.module.css`, `pages/BridgePage.module.css`, `pages/CasesPage.module.css`, `pages/ChatsPage.module.css`, `pages/ConnectPage.module.css`, `pages/DevelopersPage.module.css`, `pages/ResponsibleUsePage.module.css`, `pages/pages.module.css`
 - `--line`: `components/AppCard.module.css`, `components/ChatDetails.module.css`, `components/Home.module.css`, `components/LanguagePicker.module.css`, `components/Layout.module.css`, `components/LocationCard.module.css`, `components/LocationMap.module.css`, `components/MetaLine.module.css`, `components/OpenGate.module.css`, `components/PlacePicker.module.css`, `components/QuickSendSettings.module.css`, `components/SecretView.module.css`, `components/Select.module.css`, `components/Share.module.css`, `components/SharedList.module.css`, `components/chat.module.css`, `components/infoTip.module.css`, `components/linkOptions.module.css`, `components/nearby.module.css`, `components/offlineCopyNote.module.css`, `components/passwordPlate.module.css`, `components/popover.module.css`, `components/ui.module.css`, `pages/CasesHero.module.css`, `pages/CasesPage.module.css`, `pages/ChatsPage.module.css`, `pages/ConnectPage.module.css`, `pages/DevelopersPage.module.css`, `pages/ResponsibleUsePage.module.css`, `pages/pages.module.css`
 - `--line-card`: `components/Layout.module.css`, `components/linkOptions.module.css`, `pages/CasesHero.module.css`, `pages/CasesPage.module.css`, `pages/ConnectPage.module.css`, `pages/pages.module.css`
 - `--line-soft`: `components/AppCard.module.css`, `components/ChatDetails.module.css`, `components/Home.module.css`, `components/Layout.module.css`, `components/LocationCard.module.css`, `components/LocationMap.module.css`, `components/OpenGate.module.css`, `components/PlacePicker.module.css`, `components/SecretView.module.css`, `components/Select.module.css`, `components/Share.module.css`, `components/SharedList.module.css`, `components/chat.module.css`, `components/infoTip.module.css`, `components/nearby.module.css`, `pages/CasesPage.module.css`, `pages/ChatsPage.module.css`, `pages/ConnectPage.module.css`, `pages/DevelopersPage.module.css`, `pages/ResponsibleUsePage.module.css`, `pages/pages.module.css`
 - `--logo`: `components/Layout.module.css`
 - `--logo-ink`: `components/Layout.module.css`
-- `--mono`: `pages/CasesPage.module.css`, `pages/DevelopersPage.module.css`
+- `--mono`: `pages/AgentsPage.module.css`, `pages/CasesPage.module.css`, `pages/DevelopersPage.module.css`, `styles/global.css`
 - `--muted`: `components/MetaLine.module.css`, `components/chat.module.css`, `components/ui.module.css`, `pages/CasesPage.module.css`
 - `--notice-bg`: `components/ChatCopiedNotice.module.css`, `components/Home.module.css`, `pages/ChatsPage.module.css`
 - `--notice-dot`: `components/ChatCopiedNotice.module.css`, `components/Home.module.css`
@@ -705,7 +713,7 @@ A token is changed in both themes (light and dark blocks) and the users are chec
 - `--paper`: `components/Home.module.css`, `components/LanguagePicker.module.css`, `components/Layout.module.css`, `components/LocationCard.module.css`, `components/LocationMap.module.css`, `components/OpenGate.module.css`, `components/PlacePicker.module.css`, `components/QuickSendSettings.module.css`, `components/SecretView.module.css`, `components/Select.module.css`, `components/Share.module.css`, `components/SharedList.module.css`, `components/chat.module.css`, `components/how.module.css`, `components/linkOptions.module.css`, `components/nearby.module.css`, `components/offlineCopyNote.module.css`, `components/passwordPlate.module.css`, `components/popover.module.css`, `components/ui.module.css`, `pages/CasesHero.module.css`, `pages/CasesPage.module.css`, `pages/ChatsPage.module.css`, `pages/ConnectPage.module.css`, `pages/DevelopersPage.module.css`, `pages/ResponsibleUsePage.module.css`, `pages/pages.module.css`
 - `--paper-2`: `components/Home.module.css`, `components/Layout.module.css`, `components/LocationCard.module.css`, `components/LocationMap.module.css`, `components/OpenGate.module.css`, `components/PlacePicker.module.css`, `components/SecretView.module.css`, `components/Share.module.css`, `components/SharedList.module.css`, `components/chat.module.css`, `components/how.module.css`, `components/linkOptions.module.css`, `components/nearby.module.css`, `components/popover.module.css`, `pages/CasesHero.module.css`, `pages/CasesPage.module.css`, `pages/ChatsPage.module.css`, `pages/DevelopersPage.module.css`, `pages/pages.module.css`
 - `--radius-card`: `pages/pages.module.css`
-- `--radius-control`: `components/Select.module.css`, `components/Share.module.css`, `components/linkOptions.module.css`, `components/ui.module.css`, `pages/ConnectPage.module.css`, `styles/global.css`
+- `--radius-control`: `components/Layout.module.css`, `components/Select.module.css`, `components/Share.module.css`, `components/linkOptions.module.css`, `components/ui.module.css`, `pages/ConnectPage.module.css`, `styles/global.css`
 - `--radius-field`: `components/Home.module.css`, `components/SecretView.module.css`
 - `--radius-pill`: `components/Layout.module.css`, `components/Select.module.css`, `pages/DevelopersPage.module.css`
 - `--red`: `components/Layout.module.css`, `components/PlacePicker.module.css`, `components/QuickSendSettings.module.css`, `components/SecretView.module.css`, `components/Share.module.css`, `components/SharedList.module.css`, `components/chat.module.css`, `components/ui.module.css`, `pages/DevelopersPage.module.css`, `pages/pages.module.css`
@@ -765,6 +773,14 @@ A token is changed in both themes (light and dark blocks) and the users are chec
 ## Messages (English catalogue) by group, and where each is read
 
 A message is added to `en.json` and the nine other catalogues; the readers below are the places to check when its wording or meaning changes. "unused" means nothing in `web/src` names the key literally (it may be built from parts: search the group name).
+
+### agents
+
+- `agents.copy`: `pages/AgentsPage.tsx`
+- `agents.copyFailed`: `pages/AgentsPage.tsx`
+- `agents.docTitle`: `pages/AgentsPage.tsx`
+- `agents.lead`: `pages/AgentsPage.tsx`
+- `agents.viewMarkdown`: `pages/AgentsPage.tsx`
 
 ### apiError
 
@@ -913,6 +929,7 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 - `cases.title`: `pages/CasesPage.tsx`
 - `cases.vpnPlease`: `pages/CasesPage.tsx`
 - `cases.wantsToSend`: `pages/CasesPage.tsx`
+- `cases.docTitle`: `pages/CasesPage.tsx`
 
 ### chatCopied
 
@@ -1020,7 +1037,7 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 - `common.cancel`: `components/ConfirmDialog.tsx`, `components/IncomingDialog.tsx`, `components/NearbySend.tsx`
 - `common.close`: `components/DownloadDialog.tsx`, `components/HowBridgeWorks.tsx`, `components/IncomingDialog.tsx`, `components/SharePopover.tsx`
 - `common.connect`: `hooks/useJoinWithCode.ts`
-- `common.copied`: `components/ChatMessage.tsx`, `components/EmbeddedLink.tsx`, `components/SecretView.tsx`, `components/ShareCodePanel.tsx`, `components/ShareOverlay.tsx`, `pages/DevelopersPage.tsx`
+- `common.copied`: `components/ChatMessage.tsx`, `components/EmbeddedLink.tsx`, `components/SecretView.tsx`, `components/ShareCodePanel.tsx`, `components/ShareOverlay.tsx`, `pages/AgentsPage.tsx`, `pages/DevelopersPage.tsx`
 - `common.copy`: `components/ChatMessage.tsx`, `components/SecretView.tsx`, `pages/DevelopersPage.tsx`
 - `common.createBridge`: `components/SecretForm.tsx`, `hooks/useCreateBridge.ts`
 - `common.decline`: `components/IncomingDialog.tsx`
@@ -1088,11 +1105,13 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 - `developers.epDelete`: `pages/DevelopersPage.tsx`
 - `developers.epEvents`: `pages/DevelopersPage.tsx`
 - `developers.epGet`: `pages/DevelopersPage.tsx`
+- `developers.epGuestKey`: `pages/DevelopersPage.tsx`
 - `developers.epHealth`: `pages/DevelopersPage.tsx`
 - `developers.epKey`: `pages/DevelopersPage.tsx`
 - `developers.epPoll`: `pages/DevelopersPage.tsx`
 - `developers.epPost`: `pages/DevelopersPage.tsx`
 - `developers.epRemove`: `pages/DevelopersPage.tsx`
+- `developers.epReveal`: `pages/DevelopersPage.tsx`
 - `developers.epUpload`: `pages/DevelopersPage.tsx`
 - `developers.errorCodes`: `pages/DevelopersPage.tsx`
 - `developers.errors`: `pages/DevelopersPage.tsx`
@@ -1125,6 +1144,7 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 - `developers.takesOwnerBody`: `pages/DevelopersPage.tsx`
 - `developers.takesOwnerOrClaim`: `pages/DevelopersPage.tsx`
 - `developers.takesPoll`: `pages/DevelopersPage.tsx`
+- `developers.takesPollBody`: `pages/DevelopersPage.tsx`
 - `developers.takesRaw`: `pages/DevelopersPage.tsx`
 - `developers.takesTextOrFile`: `pages/DevelopersPage.tsx`
 - `developers.takesToken`: `pages/DevelopersPage.tsx`
@@ -1134,11 +1154,15 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 
 ### downloadDialog
 
-- `downloadDialog.caption`: `components/DownloadDialog.tsx`
 - `downloadDialog.comingSoon`: `components/DownloadDialog.tsx`
 - `downloadDialog.soon`: `components/DownloadDialog.tsx`
 - `downloadDialog.text`: `components/DownloadDialog.tsx`
 - `downloadDialog.title`: `components/DownloadDialog.tsx`
+- `downloadDialog.mac`: `components/DownloadDialog.tsx`
+- `downloadDialog.download`: `components/DownloadDialog.tsx`
+- `downloadDialog.windows`: `components/DownloadDialog.tsx`
+- `downloadDialog.linux`: `components/DownloadDialog.tsx`
+- `downloadDialog.android`: `components/DownloadDialog.tsx`
 
 ### embeddedLink
 
@@ -1472,6 +1496,7 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 - `nav.source`: `components/Layout.tsx`
 - `nav.sourceLabel`: `components/Layout.tsx`
 - `nav.responsible`: `components/Layout.tsx`
+- `nav.agents`: `components/Layout.tsx`, `pages/AgentsPage.tsx`, `pages/DevelopersPage.tsx`
 
 ### nearby
 
@@ -1641,9 +1666,6 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 - `quickSendSettings.sendLabel`: `components/QuickSendSettings.tsx`
 - `quickSendSettings.sendsClipboard`: `components/QuickSendSettings.tsx`
 - `quickSendSettings.title`: `components/QuickSendSettings.tsx`
-- `quickSendSettings.updatesButton`: `components/QuickSendSettings.tsx`
-- `quickSendSettings.updatesHint`: `components/QuickSendSettings.tsx`
-- `quickSendSettings.updatesLabel`: `components/QuickSendSettings.tsx`
 
 ### responsible
 
@@ -1925,7 +1947,7 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 - `passwork-bridge/v3/key/file` (`FILE_KEY_INFO` in `crypto/labels.ts`): also read in `crypto/subkeys.ts`
 - `passwork-bridge/v3/key/message` (`MESSAGE_KEY_INFO` in `crypto/labels.ts`): also read in `crypto/subkeys.ts`
 
-- `isApp`: `components/HowBridgeWorks.tsx`, `components/Layout.tsx`, `hooks/useMacRelease.ts`, `lib/app.ts`
+- `isApp`: `components/HowBridgeWorks.tsx`, `components/Layout.tsx`, `lib/app.ts`
 - `isPreview`: `components/ShareOverlay.tsx`, `platform/browser.ts`, `platform/types.ts`
 
 Settings that exist in more than one place (a window, a menu, the native app) are listed here so that hiding or removing one is checked in all: `settings.*` and `quickSend.*` messages above, `QuickSendSettings`, `WindowPrivacySettings`, `AppSettings`, `lib/app.ts`, `lib/quickSend.ts`, `lib/windowPrivacy.ts`, `apps/apple`.
@@ -1963,17 +1985,20 @@ Every route is implemented in `server/src/routes/`, typed in `shared/contract.d.
 
 An id set in `web/src` and the tests that read it. Renaming an id changes both.
 
+- `agents-article`: set in `pages/AgentsPage.tsx`; read in `web/e2e/agents.spec.ts`, `web/test/agents.test.tsx`
+- `agents-copy`: set in `pages/AgentsPage.tsx`; read in `web/e2e/agents.spec.ts`, `web/test/agents.test.tsx`
+- `agents-markdown`: set in `pages/AgentsPage.tsx`; read in `web/e2e/agents.spec.ts`, `web/test/agents.test.tsx`
 - `app-how-row`: set in `components/AppSettings.tsx`; read in `web/e2e/appPhoneHome.spec.ts`, `web/e2e/duo.spec.ts`, `web/e2e/duoNarrow.spec.ts`, `web/e2e/shared.spec.ts`, `web/test/app.test.tsx`
 - `app-rail`: set in `components/AppSettings.tsx`; read in `web/e2e/duo.spec.ts`, `web/e2e/duoKeyboard.spec.ts`, `web/e2e/shared.spec.ts`
 - `app-scan-row`: set in `components/AppSettings.tsx`; read in `web/e2e/appPhoneHome.spec.ts`, `web/e2e/duo.spec.ts`, `web/e2e/duoNarrow.spec.ts`, `web/e2e/shared.spec.ts`, `web/test/app.test.tsx`
 - `app-settings-row`: set in `components/AppSettings.tsx`; read in `web/e2e/appPhoneHome.spec.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/duo.spec.ts`, `web/e2e/duoNarrow.spec.ts`, `web/e2e/duoPanes.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/safeAreas.spec.ts`, `web/e2e/select.spec.ts`, `web/e2e/settingsOpen.spec.ts`, `web/e2e/settingsScroll.spec.ts`, `web/e2e/shared.spec.ts`, `web/test/app.test.tsx`, `web/test/language.test.tsx`, `web/test/nativeApp.test.ts`
 - `app-shared-row`: set in `components/AppSettings.tsx`; read in `web/e2e/duoNarrow.spec.ts`, `web/e2e/shared.spec.ts`, `web/test/app.test.tsx`, `web/test/shared.test.tsx`
-- `back`: set in `pages/ChatsPage.tsx`, `pages/ConnectPage.tsx`, `pages/HomePage.tsx`, `pages/SharedPage.tsx`; read in `server/test/bridges.test.ts`, `server/test/eventStream.test.ts`, `server/test/limits.test.ts`, `server/test/page.test.ts`, `server/test/push.test.ts`, `server/test/support/storageSuite.ts`, `web/e2e/appFeel.spec.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/chatNative.spec.ts`, `web/e2e/chatWindow.spec.ts`, `web/e2e/duo.spec.ts`, `web/e2e/duoFit.spec.ts`, `web/e2e/duoKeyboard.spec.ts`, `web/e2e/duoMap.spec.ts`, `web/e2e/duoSheets.spec.ts`, `web/e2e/duoShell.ts`, `web/e2e/header.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/rtl.spec.ts`, `web/e2e/sheetOverHeader.spec.ts`, `web/test/app.test.tsx`, `web/test/clipboard.test.tsx`, `web/test/conformanceSuite.ts`, `web/test/dots.test.ts`, `web/test/files.test.ts`, `web/test/format.test.ts`, `web/test/frameFit.test.tsx`, `web/test/language.test.tsx`, `web/test/lib.test.ts`, `web/test/location.test.tsx`, `web/test/macRelease.test.tsx`, `web/test/markDraw.test.ts`, `web/test/modalFocus.test.tsx`, `web/test/more.test.tsx`, `web/test/nativeApp.test.ts`, `web/test/nativeFeel.test.ts`, `web/test/nearby.test.tsx`, `web/test/nearbyOwner.test.ts`, `web/test/offlineStore.test.ts`, `web/test/popoverPlacement.test.tsx`, `web/test/responsibleUse.test.tsx`, `web/test/secretHide.test.tsx`, `web/test/tipPlacement.test.tsx`, `web/test/windowFocusOnce.test.tsx`
+- `back`: set in `pages/ChatsPage.tsx`, `pages/ConnectPage.tsx`, `pages/HomePage.tsx`, `pages/SharedPage.tsx`; read in `server/test/bridges.test.ts`, `server/test/eventStream.test.ts`, `server/test/limits.test.ts`, `server/test/page.test.ts`, `server/test/publicSite.test.ts`, `server/test/push.test.ts`, `server/test/support/storageSuite.ts`, `web/e2e/appFeel.spec.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/chatNative.spec.ts`, `web/e2e/chatWindow.spec.ts`, `web/e2e/duo.spec.ts`, `web/e2e/duoFit.spec.ts`, `web/e2e/duoKeyboard.spec.ts`, `web/e2e/duoMap.spec.ts`, `web/e2e/duoSheets.spec.ts`, `web/e2e/duoShell.ts`, `web/e2e/header.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/rtl.spec.ts`, `web/e2e/sheetOverHeader.spec.ts`, `web/test/app.test.tsx`, `web/test/clipboard.test.tsx`, `web/test/conformanceSuite.ts`, `web/test/dots.test.ts`, `web/test/files.test.ts`, `web/test/format.test.ts`, `web/test/frameFit.test.tsx`, `web/test/language.test.tsx`, `web/test/lib.test.ts`, `web/test/location.test.tsx`, `web/test/markDraw.test.ts`, `web/test/modalFocus.test.tsx`, `web/test/more.test.tsx`, `web/test/nativeApp.test.ts`, `web/test/nativeFeel.test.ts`, `web/test/nearby.test.tsx`, `web/test/nearbyOwner.test.ts`, `web/test/offlineStore.test.ts`, `web/test/popoverPlacement.test.tsx`, `web/test/responsibleUse.test.tsx`, `web/test/secretHide.test.tsx`, `web/test/tipPlacement.test.tsx`, `web/test/windowFocusOnce.test.tsx`
 - `back-to-app`: set in `pages/DevelopersPage.tsx`; read in none
 - `bridge-card`: set in `components/SealedSecret.tsx`, `pages/BridgePage.tsx`; read in `web/e2e/chatWindow.spec.ts`, `web/e2e/location.spec.ts`, `web/test/app.test.tsx`
 - `bridge-skeleton`: set in `pages/BridgePage.tsx`; read in `web/test/app.test.tsx`
 - `cancel-upload`: set in `components/SecretForm.tsx`; read in none
-- `case`: set in `pages/CasesPage.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/casesGlow.spec.ts`, `web/e2e/countdown.spec.ts`, `web/e2e/header.spec.ts`, `web/e2e/layout.spec.ts`, `web/e2e/rtl.spec.ts`, `web/test/app.test.tsx`, `web/test/digits.test.tsx`, `web/test/format.test.ts`, `web/test/i18n.test.ts`, `web/test/lib.test.ts`, `web/test/responsibleUse.test.tsx`
+- `case`: set in `pages/CasesPage.tsx`; read in `server/test/markdown.test.ts`, `server/test/publicSite.test.ts`, `web/e2e/agents.spec.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/casesGlow.spec.ts`, `web/e2e/countdown.spec.ts`, `web/e2e/header.spec.ts`, `web/e2e/layout.spec.ts`, `web/e2e/rtl.spec.ts`, `web/test/app.test.tsx`, `web/test/digits.test.tsx`, `web/test/format.test.ts`, `web/test/i18n.test.ts`, `web/test/lib.test.ts`, `web/test/responsibleUse.test.tsx`
 - `cases-clock`: set in `pages/CasesPage.tsx`; read in `web/e2e/countdown.spec.ts`
 - `cases-hub`: set in `pages/CasesHero.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/casesGlow.spec.ts`, `web/e2e/rtl.spec.ts`, `web/test/app.test.tsx`
 - `chat-copied-close`: set in `components/ChatCopiedNotice.tsx`; read in `web/e2e/chatWindow.spec.ts`
@@ -1989,10 +2014,9 @@ An id set in `web/src` and the tests that read it. Renaming an id changes both.
 - `chats-card`: set in `pages/ChatsPage.tsx`; read in none
 - `chats-empty`: set in `pages/ChatsPage.tsx`; read in `web/test/chatsList.test.tsx`
 - `chats-offline`: set in `pages/ChatsPage.tsx`; read in `web/test/chatsList.test.tsx`
-- `check-updates`: set in `components/QuickSendSettings.tsx`; read in `web/test/quickSend.test.tsx`
 - `choose-file`: set in `components/SecretForm.tsx`; read in none
 - `composer`: set in `components/ChatView.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/chatNative.spec.ts`, `web/e2e/duoPanes.spec.ts`, `web/test/openGate.test.tsx`
-- `connect`: set in `pages/ConnectPage.tsx`; read in `server/test/connect.test.ts`, `server/test/contract.test.ts`, `server/test/errorHandler.test.ts`, `server/test/eventStream.test.ts`, `server/test/events.test.ts`, `server/test/limits.test.ts`, `server/test/ops.test.ts`, `server/test/page.test.ts`, `server/test/push.test.ts`, `server/test/storage.mongo.test.ts`, `server/test/support/mongoServer.ts`, `server/test/support/storageSuite.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/duo.spec.ts`, `web/e2e/duoFit.spec.ts`, `web/e2e/duoFoot.spec.ts`, `web/e2e/duoNarrow.spec.ts`, `web/e2e/duoPanes.spec.ts`, `web/e2e/duoSheets.spec.ts`, `web/e2e/layout.spec.ts`, `web/e2e/rtl.spec.ts`, `web/test/app.test.tsx`, `web/test/conformanceSuite.ts`, `web/test/embedded.test.tsx`, `web/test/errorNote.test.tsx`, `web/test/exchange.test.ts`, `web/test/files.test.ts`, `web/test/frameFit.test.tsx`, `web/test/labels.test.ts`, `web/test/lib.test.ts`, `web/test/more.test.tsx`, `web/test/nativeApp.test.ts`, `web/test/nearby.test.tsx`, `web/test/offlineChat.test.tsx`, `web/test/qrScan.test.ts`, `web/test/sse.test.ts`
+- `connect`: set in `pages/ConnectPage.tsx`; read in `server/test/connect.test.ts`, `server/test/contract.test.ts`, `server/test/errorHandler.test.ts`, `server/test/eventStream.test.ts`, `server/test/events.test.ts`, `server/test/limits.test.ts`, `server/test/ops.test.ts`, `server/test/page.test.ts`, `server/test/publicSite.test.ts`, `server/test/push.test.ts`, `server/test/storage.mongo.test.ts`, `server/test/support/mongoServer.ts`, `server/test/support/storageSuite.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/duo.spec.ts`, `web/e2e/duoFit.spec.ts`, `web/e2e/duoFoot.spec.ts`, `web/e2e/duoNarrow.spec.ts`, `web/e2e/duoPanes.spec.ts`, `web/e2e/duoSheets.spec.ts`, `web/e2e/layout.spec.ts`, `web/e2e/rtl.spec.ts`, `web/test/app.test.tsx`, `web/test/conformanceSuite.ts`, `web/test/embedded.test.tsx`, `web/test/errorNote.test.tsx`, `web/test/exchange.test.ts`, `web/test/files.test.ts`, `web/test/frameFit.test.tsx`, `web/test/labels.test.ts`, `web/test/lib.test.ts`, `web/test/more.test.tsx`, `web/test/nativeApp.test.ts`, `web/test/nearby.test.tsx`, `web/test/offlineChat.test.tsx`, `web/test/qrScan.test.ts`, `web/test/sse.test.ts`
 - `connect-allow`: set in `components/ShareCodePanel.tsx`; read in none
 - `connect-cancel`: set in `pages/ConnectPage.tsx`; read in `web/test/app.test.tsx`
 - `connect-card`: set in `pages/ConnectPage.tsx`; read in none
@@ -2010,11 +2034,14 @@ An id set in `web/src` and the tests that read it. Renaming an id changes both.
 - `countdown`: set in `components/MetaLine.tsx`, `components/SealedSecret.tsx`; read in `web/e2e/countdown.spec.ts`, `web/e2e/duoSheets.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/test/chat.test.tsx`, `web/test/digits.test.tsx`, `web/test/lib.test.ts`
 - `create`: set in `components/SecretForm.tsx`; read in `server/test/bridges.test.ts`, `server/test/connect.test.ts`, `server/test/eventStream.test.ts`, `server/test/events.test.ts`, `server/test/helpers.ts`, `server/test/limits.test.ts`, `server/test/nearby.test.ts`, `server/test/ops.test.ts`, `server/test/originGuard.test.ts`, `server/test/page.test.ts`, `server/test/preview.test.ts`, `server/test/push.test.ts`, `server/test/storage.minio.test.ts`, `server/test/storage.mongo.test.ts`, `server/test/storage.s3.test.ts`, `server/test/support/fakeS3.ts`, `server/test/support/mongoServer.ts`, `server/test/support/storageSuite.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/chatNative.spec.ts`, `web/e2e/chatWindow.spec.ts`, `web/e2e/countdown.spec.ts`, `web/e2e/duo.spec.ts`, `web/e2e/duoKeyboard.spec.ts`, `web/e2e/duoMap.spec.ts`, `web/e2e/duoNarrow.spec.ts`, `web/e2e/duoPanes.spec.ts`, `web/e2e/duoSheets.spec.ts`, `web/e2e/duoShell.ts`, `web/e2e/header.spec.ts`, `web/e2e/layout.spec.ts`, `web/e2e/location.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/modals.spec.ts`, `web/e2e/rtl.spec.ts`, `web/test/app.test.tsx`, `web/test/chat.test.tsx`, `web/test/chatsList.test.tsx`, `web/test/conformanceSuite.ts`, `web/test/developersSamples.test.ts`, `web/test/embedded.test.tsx`, `web/test/exchange.test.ts`, `web/test/files.test.ts`, `web/test/frameFit.test.tsx`, `web/test/lib.test.ts`, `web/test/location.test.tsx`, `web/test/messageOrder.test.tsx`, `web/test/more.test.tsx`, `web/test/nativeApp.test.ts`, `web/test/nativeFeel.test.ts`, `web/test/nearby.test.tsx`, `web/test/offlineChat.test.tsx`, `web/test/offlineOutbox.test.ts`, `web/test/offlineStore.test.ts`, `web/test/quickSend.test.tsx`, `web/test/quickSendService.test.ts`, `web/test/secretHide.test.tsx`, `web/test/setup.ts`, `web/test/shared.test.tsx`
 - `delete-bridge`: set in `components/ChatView.tsx`, `pages/BridgePage.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/modals.spec.ts`, `web/e2e/safeAreas.spec.ts`
+- `developers-agents`: set in `pages/DevelopersPage.tsx`; read in `web/test/agents.test.tsx`
 - `dot-field`: set in `components/DotField.tsx`; read in `web/test/app.test.tsx`, `web/test/ui.test.tsx`
-- `download-caption`: set in `components/DownloadDialog.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/app.test.tsx`, `web/test/macRelease.test.tsx`
-- `download-dialog`: set in `components/DownloadDialog.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/modals.spec.ts`, `web/test/macRelease.test.tsx`, `web/test/windowFocusOnce.test.tsx`
+- `download-dialog`: set in `components/DownloadDialog.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/modals.spec.ts`, `web/test/windowFocusOnce.test.tsx`
 - `download-hint`: set in `components/SecretView.tsx`; read in `web/test/more.test.tsx`
-- `download-main`: set in `components/DownloadDialog.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/app.test.tsx`, `web/test/instance.test.tsx`, `web/test/macRelease.test.tsx`, `web/test/windowFocusOnce.test.tsx`
+- `download-ios`: set in `components/DownloadDialog.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/app.test.tsx`, `web/test/instance.test.tsx`
+- `download-later`: set in `components/DownloadDialog.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/app.test.tsx`
+- `download-mac`: set in `components/DownloadDialog.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/app.test.tsx`, `web/test/instance.test.tsx`
+- `download-main`: set in `components/DownloadDialog.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/app.test.tsx`, `web/test/instance.test.tsx`, `web/test/windowFocusOnce.test.tsx`
 - `download-sealed`: set in `components/SealedSecret.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/more.test.tsx`
 - `download-soon`: set in `components/DownloadDialog.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/app.test.tsx`
 - `embed-code`: set in `pages/DevelopersPage.tsx`; read in `web/test/app.test.tsx`
@@ -2028,6 +2055,7 @@ An id set in `web/src` and the tests that read it. Renaming an id changes both.
 - `flow-guide-toggle`: set in `components/AppCard.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/duoPanes.spec.ts`
 - `flow-step`: set in `components/AppCard.tsx`; read in `web/e2e/duoPanes.spec.ts`, `web/test/app.test.tsx`, `web/test/openGate.test.tsx`, `web/test/ui.test.tsx`
 - `fly`: set in `components/ExpiredFlies.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/app.test.tsx`, `web/test/expiredFlies.test.tsx`
+- `footer-agents`: set in `components/Layout.tsx`; read in `web/e2e/agents.spec.ts`, `web/test/agents.test.tsx`, `web/test/instance.test.tsx`
 - `footer-responsible`: set in `components/Layout.tsx`; read in `web/test/instance.test.tsx`, `web/test/responsibleUse.test.tsx`
 - `go-connect`: set in `components/HomeTiles.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/duoFit.spec.ts`, `web/e2e/duoFoot.spec.ts`, `web/e2e/duoNarrow.spec.ts`, `web/test/embedded.test.tsx`
 - `guide-skeleton`: set in `components/AppCard.tsx`; read in `web/test/app.test.tsx`
@@ -2054,10 +2082,11 @@ An id set in `web/src` and the tests that read it. Renaming an id changes both.
 - `locked-chat`: set in `components/OpenGate.tsx`; read in `web/test/openGate.test.tsx`
 - `made-by`: set in `components/Layout.tsx`; read in none
 - `mask-toggle`: set in `components/SecretForm.tsx`; read in `web/test/app.test.tsx`
-- `menu-button`: set in `components/Layout.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/header.spec.ts`, `web/e2e/modals.spec.ts`, `web/test/app.test.tsx`
-- `message`: set in `components/ChatMessage.tsx`, `components/SecretView.tsx`; read in `server/test/bridges.test.ts`, `server/test/connect.test.ts`, `server/test/errorHandler.test.ts`, `server/test/eventStream.test.ts`, `server/test/events.test.ts`, `server/test/helpers.ts`, `server/test/lastResort.test.ts`, `server/test/limits.test.ts`, `server/test/nearby.test.ts`, `server/test/ops.test.ts`, `server/test/originGuard.test.ts`, `server/test/page.test.ts`, `server/test/preview.test.ts`, `server/test/push.test.ts`, `server/test/storage.mongo.test.ts`, `server/test/storageConfig.test.ts`, `server/test/support/storageSuite.ts`, `web/e2e/appPhoneHome.spec.ts`, `web/e2e/appScroll.spec.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/chatNative.spec.ts`, `web/e2e/chatWindow.spec.ts`, `web/e2e/duoNarrow.spec.ts`, `web/e2e/duoPanes.spec.ts`, `web/e2e/layout.spec.ts`, `web/e2e/location.spec.ts`, `web/e2e/modals.spec.ts`, `web/e2e/rtl.spec.ts`, `web/e2e/settingsScroll.spec.ts`, `web/test/app.test.tsx`, `web/test/chat.test.tsx`, `web/test/chatsList.test.tsx`, `web/test/clipboard.test.tsx`, `web/test/conformanceSuite.ts`, `web/test/crypto.test.ts`, `web/test/developersSamples.test.ts`, `web/test/digits.test.tsx`, `web/test/exchange.test.ts`, `web/test/files.test.ts`, `web/test/format.test.ts`, `web/test/i18n.test.ts`, `web/test/lib.test.ts`, `web/test/location.test.tsx`, `web/test/messageOrder.test.tsx`, `web/test/more.test.tsx`, `web/test/nativeFeel.test.ts`, `web/test/nearby.test.tsx`, `web/test/nearbyOwner.test.ts`, `web/test/offlineChat.test.tsx`, `web/test/offlineOutbox.test.ts`, `web/test/offlineStore.test.ts`, `web/test/offlineVault.test.ts`, `web/test/openGate.test.tsx`, `web/test/privacy.test.tsx`, `web/test/quickSend.test.tsx`, `web/test/quickSendService.test.ts`, `web/test/responsibleUse.test.tsx`, `web/test/secretHide.test.tsx`, `web/test/sse.test.ts`, `web/test/support/binding.ts`
+- `menu-button`: set in `components/Layout.tsx`; read in `web/e2e/agents.spec.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/header.spec.ts`, `web/e2e/modals.spec.ts`, `web/test/app.test.tsx`
+- `message`: set in `components/ChatMessage.tsx`, `components/SecretView.tsx`; read in `server/test/bridges.test.ts`, `server/test/connect.test.ts`, `server/test/errorHandler.test.ts`, `server/test/eventStream.test.ts`, `server/test/events.test.ts`, `server/test/helpers.ts`, `server/test/lastResort.test.ts`, `server/test/limits.test.ts`, `server/test/nearby.test.ts`, `server/test/ops.test.ts`, `server/test/originGuard.test.ts`, `server/test/page.test.ts`, `server/test/preview.test.ts`, `server/test/push.test.ts`, `server/test/storage.mongo.test.ts`, `server/test/storageConfig.test.ts`, `server/test/support/storageSuite.ts`, `web/e2e/appPhoneHome.spec.ts`, `web/e2e/appScroll.spec.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/chatNative.spec.ts`, `web/e2e/chatWindow.spec.ts`, `web/e2e/duoNarrow.spec.ts`, `web/e2e/duoPanes.spec.ts`, `web/e2e/layout.spec.ts`, `web/e2e/location.spec.ts`, `web/e2e/modals.spec.ts`, `web/e2e/rtl.spec.ts`, `web/e2e/settingsScroll.spec.ts`, `web/test/agents.test.tsx`, `web/test/app.test.tsx`, `web/test/chat.test.tsx`, `web/test/chatsList.test.tsx`, `web/test/clipboard.test.tsx`, `web/test/conformanceSuite.ts`, `web/test/crypto.test.ts`, `web/test/developersSamples.test.ts`, `web/test/digits.test.tsx`, `web/test/exchange.test.ts`, `web/test/files.test.ts`, `web/test/format.test.ts`, `web/test/i18n.test.ts`, `web/test/lib.test.ts`, `web/test/location.test.tsx`, `web/test/messageOrder.test.tsx`, `web/test/more.test.tsx`, `web/test/nativeFeel.test.ts`, `web/test/nearby.test.tsx`, `web/test/nearbyOwner.test.ts`, `web/test/offlineChat.test.tsx`, `web/test/offlineOutbox.test.ts`, `web/test/offlineStore.test.ts`, `web/test/offlineVault.test.ts`, `web/test/openGate.test.tsx`, `web/test/privacy.test.tsx`, `web/test/quickSend.test.tsx`, `web/test/quickSendService.test.ts`, `web/test/responsibleUse.test.tsx`, `web/test/secretHide.test.tsx`, `web/test/sse.test.ts`, `web/test/support/binding.ts`
 - `message-text`: set in `components/ChatMessage.tsx`, `components/SecretView.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/layout.spec.ts`, `web/test/app.test.tsx`, `web/test/chat.test.tsx`, `web/test/location.test.tsx`, `web/test/nearby.test.tsx`, `web/test/secretHide.test.tsx`
 - `nav-cases`: set in `components/Layout.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/header.spec.ts`
+- `nav-developers`: set in `components/Layout.tsx`; read in `web/e2e/agents.spec.ts`
 - `nearby`: set in `components/NearbySend.tsx`; read in `server/test/events.test.ts`, `server/test/lastResort.test.ts`, `server/test/nearby.test.ts`, `server/test/push.test.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/duo.spec.ts`, `web/e2e/duoFit.spec.ts`, `web/e2e/duoFoot.spec.ts`, `web/e2e/duoKeyboard.spec.ts`, `web/e2e/duoMap.spec.ts`, `web/e2e/duoNarrow.spec.ts`, `web/e2e/duoPanes.spec.ts`, `web/e2e/duoSheets.spec.ts`, `web/e2e/duoShell.ts`, `web/e2e/layout.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/network.ts`, `web/test/app.test.tsx`, `web/test/characters.test.ts`, `web/test/embedded.test.tsx`, `web/test/exchange.test.ts`, `web/test/labels.test.ts`, `web/test/more.test.tsx`, `web/test/nativeApp.test.ts`, `web/test/nearby.test.tsx`, `web/test/nearbyGuest.test.ts`, `web/test/nearbyOwner.test.ts`, `web/test/sse.test.ts`, `web/test/windowFocusOnce.test.tsx`
 - `nearby-accept`: set in `components/IncomingDialog.tsx`; read in none
 - `nearby-badge`: set in `components/Nearby.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/duoFit.spec.ts`, `web/e2e/duoFoot.spec.ts`, `web/e2e/duoPanes.spec.ts`, `web/test/nearby.test.tsx`
@@ -2091,7 +2120,7 @@ An id set in `web/src` and the tests that read it. Renaming an id changes both.
 - `password-note`: set in `components/SecretView.tsx`; read in `web/e2e/bridge.spec.ts`
 - `password-plate`: set in `components/SecretForm.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/duoPanes.spec.ts`, `web/test/app.test.tsx`
 - `password-text`: set in `components/PasswordPlate.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/app.test.tsx`
-- `phone-menu`: set in `components/Layout.tsx`; read in `web/e2e/header.spec.ts`, `web/e2e/modals.spec.ts`, `web/test/app.test.tsx`
+- `phone-menu`: set in `components/Layout.tsx`; read in `web/e2e/agents.spec.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/header.spec.ts`, `web/e2e/modals.spec.ts`, `web/test/app.test.tsx`
 - `place-add`: set in `components/PlacePicker.tsx`; read in `web/e2e/chatNative.spec.ts`, `web/e2e/duoMap.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/test/location.test.tsx`
 - `place-chip`: set in `components/ChatView.tsx`; read in `web/e2e/location.spec.ts`, `web/test/location.test.tsx`
 - `place-here`: set in `components/PlacePicker.tsx`; read in `web/e2e/location.spec.ts`, `web/test/location.test.tsx`
@@ -2115,9 +2144,9 @@ An id set in `web/src` and the tests that read it. Renaming an id changes both.
 - `sealed-file`: set in `components/SealedSecret.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/more.test.tsx`
 - `sealed-text`: set in `components/SealedSecret.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/app.test.tsx`
 - `secret-input`: set in `components/SecretForm.tsx`; read in none
-- `send`: set in `components/ChatView.tsx`; read in `server/test/bridges.test.ts`, `server/test/connect.test.ts`, `server/test/helpers.ts`, `server/test/limits.test.ts`, `server/test/nearby.test.ts`, `server/test/page.test.ts`, `server/test/preview.test.ts`, `server/test/push.test.ts`, `server/test/storage.minio.test.ts`, `server/test/storage.mongo.test.ts`, `server/test/support/storageSuite.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/chatNative.spec.ts`, `web/e2e/duo.spec.ts`, `web/e2e/duoFit.spec.ts`, `web/e2e/duoMap.spec.ts`, `web/e2e/duoShell.ts`, `web/e2e/location.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/settingsScroll.spec.ts`, `web/test/app.test.tsx`, `web/test/appShare.test.tsx`, `web/test/chat.test.tsx`, `web/test/chatCopiedNotice.test.tsx`, `web/test/conformanceSuite.ts`, `web/test/errorNote.test.tsx`, `web/test/files.test.ts`, `web/test/format.test.ts`, `web/test/frameFit.test.tsx`, `web/test/language.test.tsx`, `web/test/lib.test.ts`, `web/test/location.test.tsx`, `web/test/messageOrder.test.tsx`, `web/test/more.test.tsx`, `web/test/nearby.test.tsx`, `web/test/nearbyGuest.test.ts`, `web/test/nearbyOwner.test.ts`, `web/test/offlineChat.test.tsx`, `web/test/privacy.test.tsx`, `web/test/quickSend.test.tsx`, `web/test/quickSendService.test.ts`, `web/test/sse.test.ts`
+- `send`: set in `components/ChatView.tsx`; read in `server/test/bridges.test.ts`, `server/test/connect.test.ts`, `server/test/helpers.ts`, `server/test/limits.test.ts`, `server/test/nearby.test.ts`, `server/test/page.test.ts`, `server/test/preview.test.ts`, `server/test/publicSite.test.ts`, `server/test/push.test.ts`, `server/test/storage.minio.test.ts`, `server/test/storage.mongo.test.ts`, `server/test/support/storageSuite.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/chatNative.spec.ts`, `web/e2e/duo.spec.ts`, `web/e2e/duoFit.spec.ts`, `web/e2e/duoMap.spec.ts`, `web/e2e/duoShell.ts`, `web/e2e/location.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/settingsScroll.spec.ts`, `web/test/app.test.tsx`, `web/test/appShare.test.tsx`, `web/test/chat.test.tsx`, `web/test/chatCopiedNotice.test.tsx`, `web/test/conformanceSuite.ts`, `web/test/developersSamples.test.ts`, `web/test/errorNote.test.tsx`, `web/test/files.test.ts`, `web/test/format.test.ts`, `web/test/frameFit.test.tsx`, `web/test/language.test.tsx`, `web/test/lib.test.ts`, `web/test/location.test.tsx`, `web/test/messageOrder.test.tsx`, `web/test/more.test.tsx`, `web/test/nearby.test.tsx`, `web/test/nearbyGuest.test.ts`, `web/test/nearbyOwner.test.ts`, `web/test/offlineChat.test.tsx`, `web/test/privacy.test.tsx`, `web/test/quickSend.test.tsx`, `web/test/quickSendService.test.ts`, `web/test/sse.test.ts`
 - `settings-dialog`: set in `components/AppSettings.tsx`; read in `web/e2e/duo.spec.ts`, `web/e2e/duoMap.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/safeAreas.spec.ts`, `web/e2e/select.spec.ts`, `web/e2e/settingsOpen.spec.ts`, `web/e2e/settingsScroll.spec.ts`
-- `share`: set in `components/SharePopover.tsx`; read in `server/test/contract.test.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/chatNative.spec.ts`, `web/e2e/chatWindow.spec.ts`, `web/e2e/countdown.spec.ts`, `web/e2e/duo.spec.ts`, `web/e2e/duoFit.spec.ts`, `web/e2e/duoFoot.spec.ts`, `web/e2e/duoKeyboard.spec.ts`, `web/e2e/duoMap.spec.ts`, `web/e2e/duoNarrow.spec.ts`, `web/e2e/duoPanes.spec.ts`, `web/e2e/duoSheets.spec.ts`, `web/e2e/duoShell.ts`, `web/e2e/layout.spec.ts`, `web/e2e/location.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/modals.spec.ts`, `web/e2e/rtl.spec.ts`, `web/e2e/safeAreas.spec.ts`, `web/e2e/shared.spec.ts`, `web/e2e/sheetOverHeader.spec.ts`, `web/test/app.test.tsx`, `web/test/appShare.test.tsx`, `web/test/chat.test.tsx`, `web/test/embedded.test.tsx`, `web/test/exchange.test.ts`, `web/test/labels.test.ts`, `web/test/lib.test.ts`, `web/test/location.test.tsx`, `web/test/more.test.tsx`, `web/test/nativeApp.test.ts`, `web/test/nearby.test.tsx`, `web/test/offlineChat.test.tsx`, `web/test/openGate.test.tsx`, `web/test/qrScan.test.ts`, `web/test/sharePopover.test.tsx`, `web/test/shared.test.tsx`
+- `share`: set in `components/SharePopover.tsx`; read in `server/test/contract.test.ts`, `server/test/page.test.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/chatNative.spec.ts`, `web/e2e/chatWindow.spec.ts`, `web/e2e/countdown.spec.ts`, `web/e2e/duo.spec.ts`, `web/e2e/duoFit.spec.ts`, `web/e2e/duoFoot.spec.ts`, `web/e2e/duoKeyboard.spec.ts`, `web/e2e/duoMap.spec.ts`, `web/e2e/duoNarrow.spec.ts`, `web/e2e/duoPanes.spec.ts`, `web/e2e/duoSheets.spec.ts`, `web/e2e/duoShell.ts`, `web/e2e/layout.spec.ts`, `web/e2e/location.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/modals.spec.ts`, `web/e2e/rtl.spec.ts`, `web/e2e/safeAreas.spec.ts`, `web/e2e/shared.spec.ts`, `web/e2e/sheetOverHeader.spec.ts`, `web/test/app.test.tsx`, `web/test/appShare.test.tsx`, `web/test/chat.test.tsx`, `web/test/embedded.test.tsx`, `web/test/exchange.test.ts`, `web/test/labels.test.ts`, `web/test/lib.test.ts`, `web/test/location.test.tsx`, `web/test/more.test.tsx`, `web/test/nativeApp.test.ts`, `web/test/nearby.test.tsx`, `web/test/offlineChat.test.tsx`, `web/test/openGate.test.tsx`, `web/test/qrScan.test.ts`, `web/test/sharePopover.test.tsx`, `web/test/shared.test.tsx`
 - `share-blocked-tip`: set in `components/SharePopover.tsx`; read in `web/e2e/duoSheets.spec.ts`, `web/test/chat.test.tsx`, `web/test/sharePopover.test.tsx`
 - `share-done`: set in `components/ShareOverlay.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/countdown.spec.ts`, `web/e2e/duoMap.spec.ts`, `web/e2e/duoPanes.spec.ts`, `web/e2e/duoSheets.spec.ts`, `web/e2e/duoShell.ts`, `web/e2e/location.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/test/nearby.test.tsx`
 - `share-link`: set in `components/ShareOverlay.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/rtl.spec.ts`
@@ -2129,14 +2158,13 @@ An id set in `web/src` and the tests that read it. Renaming an id changes both.
 - `shared-line`: set in `components/SharedLine.tsx`; read in `web/e2e/duoFit.spec.ts`, `web/e2e/duoFoot.spec.ts`, `web/e2e/duoNarrow.spec.ts`, `web/e2e/shared.spec.ts`, `web/test/shared.test.tsx`
 - `shared-list`: set in `components/SharedList.tsx`; read in `web/test/shared.test.tsx`
 - `source-link`: set in `components/Layout.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/header.spec.ts`, `web/e2e/rtl.spec.ts`, `web/test/app.test.tsx`
-- `status`: set in `pages/BridgePage.tsx`; read in `server/test/bridges.test.ts`, `server/test/connect.test.ts`, `server/test/errorHandler.test.ts`, `server/test/eventStream.test.ts`, `server/test/events.test.ts`, `server/test/helpers.ts`, `server/test/lastResort.test.ts`, `server/test/limits.test.ts`, `server/test/nearby.test.ts`, `server/test/ops.test.ts`, `server/test/originGuard.test.ts`, `server/test/page.test.ts`, `server/test/preview.test.ts`, `server/test/push.test.ts`, `server/test/reports.test.ts`, `server/test/storage.mongo.test.ts`, `server/test/support/fakeS3.ts`, `server/test/support/mongoServer.ts`, `server/test/support/storageSuite.ts`, `web/e2e/appFeel.spec.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/duoKeyboard.spec.ts`, `web/e2e/duoNarrow.spec.ts`, `web/e2e/duoShell.ts`, `web/e2e/rtl.spec.ts`, `web/e2e/safeAreas.spec.ts`, `web/test/appShare.test.tsx`, `web/test/chatCopiedNotice.test.tsx`, `web/test/conformanceSuite.ts`, `web/test/files.test.ts`, `web/test/format.test.ts`, `web/test/lib.test.ts`, `web/test/macRelease.test.tsx`, `web/test/more.test.tsx`, `web/test/nativeApp.test.ts`, `web/test/offlineChat.test.tsx`, `web/test/shared.test.tsx`, `web/test/sse.test.ts`, `web/test/tipPlacement.test.tsx`, `web/test/windowFocusOnce.test.tsx`
+- `status`: set in `pages/BridgePage.tsx`; read in `server/test/bridges.test.ts`, `server/test/connect.test.ts`, `server/test/errorHandler.test.ts`, `server/test/eventStream.test.ts`, `server/test/events.test.ts`, `server/test/helpers.ts`, `server/test/lastResort.test.ts`, `server/test/limits.test.ts`, `server/test/nearby.test.ts`, `server/test/ops.test.ts`, `server/test/originGuard.test.ts`, `server/test/page.test.ts`, `server/test/preview.test.ts`, `server/test/publicSite.test.ts`, `server/test/push.test.ts`, `server/test/reports.test.ts`, `server/test/storage.mongo.test.ts`, `server/test/support/fakeS3.ts`, `server/test/support/mongoServer.ts`, `server/test/support/storageSuite.ts`, `web/e2e/appFeel.spec.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/duoKeyboard.spec.ts`, `web/e2e/duoNarrow.spec.ts`, `web/e2e/duoShell.ts`, `web/e2e/rtl.spec.ts`, `web/e2e/safeAreas.spec.ts`, `web/test/appShare.test.tsx`, `web/test/chatCopiedNotice.test.tsx`, `web/test/conformanceSuite.ts`, `web/test/files.test.ts`, `web/test/format.test.ts`, `web/test/lib.test.ts`, `web/test/more.test.tsx`, `web/test/nativeApp.test.ts`, `web/test/offlineChat.test.tsx`, `web/test/shared.test.tsx`, `web/test/sse.test.ts`, `web/test/tipPlacement.test.tsx`
 - `step-note`: set in `components/AppCard.tsx`; read in `web/test/ui.test.tsx`
 - `testId`: set in `components/EmojiReels.tsx`; read in `web/e2e/duoPanes.spec.ts`, `web/e2e/duoShell.ts`, `web/e2e/network.ts`, `web/test/select.test.tsx`
 - `theme-peek`: set in `components/ThemeSwitch.tsx`; read in `web/e2e/bridge.spec.ts`
 - `theme-switch`: set in `components/ThemeSwitch.tsx`; read in none
 - `tile-receive`: set in `components/HomeTiles.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/duoFoot.spec.ts`, `web/test/app.test.tsx`, `web/test/embedded.test.tsx`
 - `unplate`: set in `components/SecretForm.tsx`; read in none
-- `updates-settings`: set in `components/QuickSendSettings.tsx`; read in none
 - `views`: set in `components/MetaLine.tsx`; read in `server/test/bridges.test.ts`, `server/test/connect.test.ts`, `server/test/events.test.ts`, `server/test/nearby.test.ts`, `server/test/ops.test.ts`, `server/test/originGuard.test.ts`, `server/test/preview.test.ts`, `server/test/push.test.ts`, `server/test/storage.mongo.test.ts`, `server/test/support/storageSuite.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/layout.spec.ts`, `web/test/app.test.tsx`, `web/test/chat.test.tsx`, `web/test/chatsList.test.tsx`, `web/test/conformanceSuite.ts`, `web/test/digits.test.tsx`, `web/test/embedded.test.tsx`, `web/test/lib.test.ts`, `web/test/location.test.tsx`, `web/test/messageOrder.test.tsx`, `web/test/more.test.tsx`, `web/test/nearby.test.tsx`, `web/test/offlineChat.test.tsx`, `web/test/offlineOutbox.test.ts`, `web/test/offlineStore.test.ts`, `web/test/shared.test.tsx`, `web/test/sse.test.ts`
 - `waiting`: set in `components/ShareOverlay.tsx`; read in `server/test/connect.test.ts`, `server/test/ops.test.ts`, `server/test/push.test.ts`, `server/test/storage.mongo.test.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/chatWindow.spec.ts`, `web/test/app.test.tsx`, `web/test/chat.test.tsx`, `web/test/chatsList.test.tsx`, `web/test/conformanceSuite.ts`, `web/test/more.test.tsx`, `web/test/offlineChat.test.tsx`, `web/test/offlineOutbox.test.ts`
 - `window-privacy-settings`: set in `components/WindowPrivacySettings.tsx`; read in `web/test/clipboard.test.tsx`
@@ -2165,6 +2193,7 @@ Every window follows the one frame (head and buttons fixed, only the body scroll
 - `docs/CONTRIBUTING.md`: Contributing
 - `docs/README.md`: Documentation
 - `docs/SECURITY.md`: Security policy
+- `docs/agents.md`: For AI agents
 - `docs/api.md`: Bridge API
 - `docs/architecture.md`: Architecture
 - `docs/asvs.md`: OWASP ASVS 5.0: where Bridge stands
@@ -2174,7 +2203,7 @@ Every window follows the one frame (head and buttons fixed, only the body scroll
 - `docs/decisions/0003-crypto-protocol.md`: 0003 — The bridge key stays in the link fragment; pairing is hybrid ECDH and ML-KEM
 - `docs/decisions/0004-crypto-only-in-web-src-crypto.md`: 0004 — The client's cryptography lives only in `web/src/crypto/`
 - `docs/decisions/0005-format-v3.md`: 0005 — Format version 3: an envelope, derived keys, padding, order and four emoji
-- `docs/decisions/0006-durable-storage.md`: 0006 — Records in Redis, files on a disk or in S3
+- `docs/decisions/0006-durable-storage.md`: 0006 — Durable records outside the process
 - `docs/decisions/0007-mongodb-storage.md`: 0007 — Records in MongoDB, files on a disk or in S3
 - `docs/decisions/README.md`: Architecture decision records
 - `docs/design.md`: Design
@@ -2189,6 +2218,7 @@ Every window follows the one frame (head and buttons fixed, only the body scroll
 - `docs/specs/README.md`: Feature specs
 - `docs/specs/app-frame.md`: The framed app: iPhone Duo, iPad and a phone on its side
 - `docs/specs/chats-list.md`: The list of chats on this device
+- `docs/specs/discovery.md`: Public pages, sitemap, and the agent guide
 - `docs/specs/folder-share.md`: Folder share
 - `docs/specs/privacy.md`: Privacy (the policy page)
 - `docs/specs/responsible-use.md`: Responsible use (the manifesto page)

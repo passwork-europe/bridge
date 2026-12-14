@@ -2,7 +2,8 @@
 /**
  * Whether this page is Passwork's public instance. The server sets
  * `<meta name="bridge-instance" content="official">` when `BRIDGE_OFFICIAL_INSTANCE=1`.
- * Self-hosted copies leave the meta empty: no Passwork privacy pages, Mac downloads go to bridge.passwork.pro.
+ * Self-hosted copies leave the meta empty: no Passwork privacy pages. The download buttons go to
+ * bridge.passwork.pro on either instance.
  */
 export function isOfficialInstance(): boolean {
   if (typeof document === 'undefined') return false;

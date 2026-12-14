@@ -69,9 +69,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Notifications.shared.start()
-        #if DIRECT_DISTRIBUTION
-        SoftwareUpdate.shared.start()
-        #endif
     }
 
     /// The send shortcut lives in the app: without a window it goes on (⌘Q quits).

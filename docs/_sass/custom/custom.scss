@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Small additions to the just-the-docs theme: the app's type, rounded cards and readable wide tables.
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+code,
+pre,
+kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.site-title {
+  font-weight: 700;
+}
+
+.main-content {
+  h1 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  blockquote {
+    margin-inline: 0;
+    padding: 0.75rem 1rem;
+    border-inline-start: 4px solid #2563eb;
+    border-radius: 8px;
+    background: #eef4ff;
+    color: #1c1d21;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .table-wrapper {
+    border-radius: 8px;
+  }
+
+  th,
+  td {
+    min-width: 6rem;
+  }
+
+  div.highlighter-rouge,
+  figure.highlight {
+    border-radius: 8px;
+  }
+
+  .mermaid {
+    margin-block: 1rem;
+    text-align: center;
+  }
+}

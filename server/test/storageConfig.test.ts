@@ -80,10 +80,7 @@ describe('storage settings', () => {
     });
   });
 
-  it('refuses Redis settings, the old text budget name, and files without the records that name them', () => {
-    expect(() => loadConfig({ BRIDGE_REDIS_URL: 'redis://localhost:6379' })).toThrow(/Redis is no longer supported/);
-    expect(() => loadConfig({ BRIDGE_REDIS_PREFIX: '', BRIDGE_MONGO_URL: 'mongodb://mongo:27017' })).toThrow(/BRIDGE_REDIS_PREFIX/);
-    expect(() => loadConfig({ BRIDGE_MAX_REDIS_BYTES: '10' })).toThrow(/BRIDGE_MAX_RECORD_BYTES/);
+  it('refuses files without the records that name them', () => {
     expect(() => loadConfig({ BRIDGE_BLOB_DIR: '/data' })).toThrow(/need BRIDGE_MONGO_URL/);
     expect(() => loadConfig({ BRIDGE_S3_BUCKET: 'b' })).toThrow(/need BRIDGE_MONGO_URL/);
     expect(() => loadConfig({ BRIDGE_MONGO_PASSWORD: 'pw' })).toThrow(/need BRIDGE_MONGO_URL/);

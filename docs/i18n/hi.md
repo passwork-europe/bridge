@@ -1,5 +1,7 @@
 # Hindi (`hi`): style and glossary
 
+This page sets the rules for Bridge's Hindi interface text and its glossary of agreed terms, for anyone who translates or reviews it.
+
 Catalogue: `web/src/i18n/messages/hi.json`. Source: `en.json`. Standard Hindi in Devanagari, in the mixed Hindi-English register that Indian users see every day on their phones (Google, Android, WhatsApp, YouTube, Paytm in Hindi), not the Sanskritised register of government forms. Digits are Latin (0-9): the app formats with `hi-u-nu-latn`, as Google and Apple Hindi UIs do.
 
 ## Address form: आप
@@ -7,6 +9,7 @@ Catalogue: `web/src/i18n/messages/hi.json`. Source: `en.json`. Standard Hindi in
 One decision for the whole product: **आप**, never तुम or तू.
 
 Why: every interface Bridge's users know addresses them with आप in Hindi.
+
 - Apple iOS/macOS Hindi: "आप … कर सकते हैं", "फिर से कोशिश करें".
 - Google (Android, Gmail, Google Pay, Chrome) Hindi: "आपका डिवाइस", "शेयर करें", "फिर से कोशिश करें".
 - Slack, WhatsApp and Microsoft Hindi: आप with the -एं/-ें imperative.
@@ -41,7 +44,7 @@ Errors follow Google/Apple Hindi: what happened in the passive ("… नही�
 - Nasalisation uses the anusvara (Google style): यहां, वहां, पाएं, दबाएं, कहां, चांद. One spelling everywhere.
 - No ZWJ/ZWNJ or other invisible characters.
 - Phone-only breaks (`<break></break>`, `<br></br>`) sit at a phrase boundary: "किसी ने आपके साथ / सुरक्षित चैट खोली है", "आप क्या / भेजना चाहेंगे?", "पासवर्ड, / टेक्स्ट या फ़ाइल शेयर करें".
-- `<rest>` parts (dropped on phones) are put first in Hindi word order, so the verb that remains works alone: "<rest>इस डिवाइस पर </rest>पाएं" → "पाएं".
+- `<rest>` parts (dropped on phones) are put first in Hindi word order, so the verb that remains works alone: "`<rest>इस डिवाइस पर </rest>पाएं`" → "पाएं".
 
 ## Numbers and units
 

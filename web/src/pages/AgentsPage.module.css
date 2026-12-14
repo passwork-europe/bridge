@@ -1,0 +1,43 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/*
+ * For AI agents: a short line in the page's language, then the English guide. The buttons sit at the start,
+ * the main one first, and share the control height.
+ */
+.wrap { max-width: 760px; padding-top: 40px; }
+.title { margin: 0; font-size: 48px; line-height: 54px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+.lead { margin-top: 18px; font-size: 18px; line-height: 28px; color: var(--ink-2); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 22px; }
+
+.article { margin-top: 36px; font-size: 17px; line-height: 27px; color: var(--ink-2); }
+.article h2 { margin: 40px 0 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; }
+.article h3 { margin: 28px 0 0; font-size: 20px; line-height: 26px; font-weight: 700; color: var(--ink); }
+.article p, .article ul, .article ol, .article pre { margin: 14px 0 0; }
+.article ul, .article ol { padding-inline-start: 22px; }
+.article li { margin-top: 6px; }
+.article li::marker { color: var(--blue-text); }
+.article a { color: var(--blue-text); }
+.article code { font-family: var(--mono); font-size: 0.92em; }
+.article pre {
+  padding: 16px 18px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 22px;
+  direction: ltr;
+  text-align: start;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .title { font-size: 40px; line-height: 46px; }
+  .article h2 { font-size: 24px; line-height: 30px; }
+}
+@media (max-width: 599px) {
+  .wrap { padding-top: 24px; }
+  .title { font-size: 32px; line-height: 38px; }
+  .lead { font-size: 17px; line-height: 26px; }
+  .article h2 { font-size: 22px; line-height: 28px; }
+}

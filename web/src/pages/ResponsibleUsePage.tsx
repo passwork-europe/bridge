@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { useEffect } from 'react';
-import { Link } from 'react-router';
+import { PublicLink } from '@/components/PublicLink';
 
 import { ArrowRightIcon, LockIcon, ShieldCheckIcon, AlertCircleIcon } from '@/components/Icons';
 import { Page } from '@/components/Layout';
 import ui from '@/components/ui.module.css';
 import { t, useLocale, type MessageKey } from '@/i18n';
+import { usePublicMeta } from '@/lib/pageMeta';
 
 import styles from './ResponsibleUsePage.module.css';
 
@@ -83,9 +83,7 @@ function SectionView({ section }: { readonly section: Section }): React.JSX.Elem
  */
 export function ResponsibleUsePage(): React.JSX.Element {
   const { code: language } = useLocale();
-  useEffect(() => {
-    document.title = t('responsible.docTitle');
-  }, [language]);
+  usePublicMeta('/responsible-use', t('responsible.docTitle'), t('responsible.lead'), { ogType: 'article' });
   const updated = new Intl.DateTimeFormat(language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${UPDATED}T00:00:00Z`));
   const [purpose, stand, misuse, responsibility] = SECTIONS;
 
@@ -99,10 +97,10 @@ export function ResponsibleUsePage(): React.JSX.Element {
           <a href={`mailto:${REPORT_ADDRESS}?subject=Bridge%20abuse%20report`} className={ui.btn} data-testid="report-abuse">
             {t('responsible.report')}
           </a>
-          <Link to="/" className={[ui.btn, ui.secondary].join(' ')}>
+          <PublicLink to="/" className={[ui.btn, ui.secondary].filter((name) => name !== undefined).join(' ')}>
             {t('responsible.back')}
             <ArrowRightIcon size={16} />
-          </Link>
+          </PublicLink>
         </div>
         <ul className={styles.glance} aria-label={t('responsible.glanceLabel')}>
           {GLANCE.map((item, index) => (

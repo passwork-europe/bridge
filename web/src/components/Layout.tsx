@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link, NavLink } from 'react-router';
 
 import { isApp } from '@/lib/app';
 import { tr, useT } from '@/i18n';
@@ -14,6 +13,7 @@ import { LanguageMenu } from './LanguagePicker';
 import styles from './Layout.module.css';
 import { AppSettings } from './AppSettings';
 import { SOURCE_URL } from './sourceUrl';
+import { PublicLink } from './PublicLink';
 import { ThemeSwitch } from './ThemeSwitch';
 
 export { README_URL } from './sourceUrl';
@@ -73,9 +73,9 @@ function PhoneMenu({ onClose, onDownload }: { readonly onClose: () => void; read
       <ul className={styles.menuList}>
         {MENU.map((item, index) => (
           <li key={item.to} style={{ '--i': index } as React.CSSProperties}>
-            <Link to={item.to} className={styles.menuRow} onClick={onClose}>
+            <PublicLink to={item.to} className={styles.menuRow} onClick={onClose}>
               {t(item.title)}
-            </Link>
+            </PublicLink>
           </li>
         ))}
         <li style={{ '--i': MENU.length } as React.CSSProperties}>
@@ -114,14 +114,14 @@ function Header(): React.JSX.Element {
   }, [menu]);
   return (
     <header className={styles.header} data-site-header>
-      <Link to="/" className={styles.brand} aria-label={t('nav.home')}>
+      <PublicLink to="/" className={styles.brand} label={t('nav.home')}>
         <Logo />
         <span className={styles.by}>{t('nav.byPassworkShort')}</span>
-      </Link>
+      </PublicLink>
       <nav className={styles.nav} aria-label={t('nav.main')}>
-        <NavLink to="/cases" className={({ isActive }) => [styles.navLink, styles.navCases, isActive ? styles.navLinkActive : ''].join(' ')} data-testid="nav-cases">
+        <PublicLink to="/cases" className={[styles.navLink, styles.navCases].join(' ')} activeClass={styles.navLinkActive} testId="nav-cases">
           {t('nav.cases')}
-        </NavLink>
+        </PublicLink>
         <button
           type="button"
           className={[styles.navLink, styles.navApp].join(' ')}
@@ -135,9 +135,9 @@ function Header(): React.JSX.Element {
           <DownloadIcon size={20} className={styles.navAppGlyph} />
           <span className={styles.navAppText}>{t('nav.download')}</span>
         </button>
-        <NavLink to="/developers" className={({ isActive }) => [styles.navLink, isActive ? styles.navLinkActive : ''].join(' ')}>
+        <PublicLink to="/developers" className={styles.navLink} activeClass={styles.navLinkActive} testId="nav-developers">
           {t('nav.developers')}
-        </NavLink>
+        </PublicLink>
         {/* in a window too narrow for them (900 px and under) the links above give way to one menu button beside the source */}
         <button
           type="button"
@@ -204,10 +204,13 @@ function Footer(): React.JSX.Element {
             <ThemeSwitch />
             <LanguageMenu />
             {isOfficialInstance() ? (
-              <Link to="/responsible-use" className={styles.footerLink} data-testid="footer-responsible">
+              <PublicLink to="/responsible-use" className={styles.footerLink} testId="footer-responsible">
                 {t('nav.responsible')}
-              </Link>
+              </PublicLink>
             ) : null}
+            <PublicLink to="/agents" className={styles.footerLink} testId="footer-agents">
+              {t('nav.agents')}
+            </PublicLink>
           </div>
           <a className={styles.footerLove} href="https://passwork.pro" target="_blank" rel="noreferrer" data-testid="made-by">
             {tr('footer.madeWith', {

@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { DownloadDialog } from '@/components/DownloadDialog';
 import { IncomingDialog } from '@/components/IncomingDialog';
 import { LocationMap } from '@/components/LocationMap';
-import { forgetMacRelease } from '@/hooks/useMacRelease';
 import type { Incoming } from '@/lib/nearbyGuest';
 
 /*
@@ -28,15 +27,8 @@ const offer: Incoming = {
   phase: 'ask',
 };
 
-beforeEach(() => {
-  forgetMacRelease();
-  // the download window asks for the appcast; no answer is needed here
-  vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response('', { status: 404 }))));
-});
-
 afterEach(() => {
   vi.restoreAllMocks();
-  vi.unstubAllGlobals();
 });
 
 describe('a window drawn again by the page behind it', () => {

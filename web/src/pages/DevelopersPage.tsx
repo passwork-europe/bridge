@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import { useState } from 'react';
+import { PublicLink } from '@/components/PublicLink';
 
 import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, CopyIcon, LinkIcon, PlugIcon, ShieldCheckIcon } from '@/components/Icons';
 import { Page, README_URL } from '@/components/Layout';
@@ -8,7 +8,8 @@ import ui from '@/components/ui.module.css';
 import { useToast } from '@/components/Toast';
 import { publicOrigin } from '@/lib/app';
 import { copyText } from '@/lib/clipboard';
-import { t, tr, useLocale, type MessageKey } from '@/i18n';
+import { t, tr, type MessageKey } from '@/i18n';
+import { usePublicMeta } from '@/lib/pageMeta';
 
 import embedDark from '@/assets/embed-dark.webp';
 import embedLight from '@/assets/embed-light.webp';
@@ -21,6 +22,7 @@ function origin(): string {
 }
 
 const LANGS: readonly { id: Lang; label: string }[] = [
+  { id: 'cli', label: 'CLI' },
   { id: 'curl', label: 'cURL' },
   { id: 'python', label: 'Python' },
   { id: 'node', label: 'Node.js' },
@@ -64,8 +66,10 @@ const ENDPOINT_GROUPS: readonly { id: string; label: MessageKey; items: readonly
     id: 'connect',
     label: 'developers.groupConnect',
     items: [
-      { method: 'POST', path: '/api/bridges/:id/connect-codes', takes: { key: 'developers.takesOwnerBody', params: { body: '{ ownerPublicKey }' } }, does: 'developers.epCodeStart' },
-      { method: 'POST', path: '/api/connect', takes: { code: '{ code, publicKey, device? }' }, does: 'developers.epConnect' },
+      { method: 'POST', path: '/api/bridges/:id/connect-codes', takes: { key: 'developers.takesOwnerBody', params: { body: '{ ownerKeyHash }' } }, does: 'developers.epCodeStart' },
+      { method: 'POST', path: '/api/connect', takes: { code: '{ code }' }, does: 'developers.epConnect' },
+      { method: 'POST', path: '/api/connect/:sessionId/key', takes: { key: 'developers.takesPollBody', params: { body: '{ publicKey, device? }' } }, does: 'developers.epGuestKey' },
+      { method: 'POST', path: '/api/bridges/:id/connect-codes/:sessionId/reveal', takes: { key: 'developers.takesOwnerBody', params: { body: '{ ownerPublicKey }' } }, does: 'developers.epReveal' },
       { method: 'POST', path: '/api/bridges/:id/connect-codes/:sessionId/key', takes: { key: 'developers.takesOwnerBody', params: { body: '{ wrappedKey }' } }, does: 'developers.epKey' },
       { method: 'GET', path: '/api/connect/:sessionId', takes: { key: 'developers.takesPoll' }, does: 'developers.epPoll' },
     ],
@@ -101,9 +105,8 @@ const GLANCE: readonly { readonly title: MessageKey; readonly text: MessageKey }
  * endpoints in three groups, and how it stays private with the error codes.
  */
 export function DevelopersPage(): React.JSX.Element {
-  const { code: language } = useLocale();
   const toast = useToast();
-  const [lang, setLang] = useState<Lang>('curl');
+  const [lang, setLang] = useState<Lang>('cli');
   const [group, setGroup] = useState<string>('bridges');
   const [copied, setCopied] = useState(false);
   const [embedTheme, setEmbedTheme] = useState<EmbedTheme>('auto');
@@ -121,9 +124,7 @@ export function DevelopersPage(): React.JSX.Element {
     } else toast.error(t('developers.copyCodeFailed'));
   };
 
-  useEffect(() => {
-    document.title = t('developers.docTitle');
-  }, [language]);
+  usePublicMeta('/developers', t('developers.docTitle'), t('developers.lead'), { ogType: 'article' });
 
   const copy = async (): Promise<void> => {
     const ok = await copyText(SAMPLES[lang](base));
@@ -146,10 +147,13 @@ export function DevelopersPage(): React.JSX.Element {
           <h1 className={styles.title}>{t('developers.title')}</h1>
           <p className={styles.lead}>{t('developers.lead')}</p>
           <div className={styles.actions}>
-            <Link to="/" className={ui.btn} data-testid="back-to-app">
+            <PublicLink to="/" className={ui.btn ?? ''} testId="back-to-app">
               {t('common.tryBridge')}
               <ArrowRightIcon size={16} />
-            </Link>
+            </PublicLink>
+            <PublicLink to="/agents" className={[ui.btn, ui.secondary].filter((name) => name !== undefined).join(' ')} testId="developers-agents">
+              {t('nav.agents')}
+            </PublicLink>
             <a href={README_URL} target="_blank" rel="noreferrer" className={[ui.btn, ui.secondary].join(' ')}>
               {t('developers.docs')}
               <ArrowUpRightIcon size={16} />
@@ -192,7 +196,7 @@ export function DevelopersPage(): React.JSX.Element {
             <span className={styles.prompt}>$</span> curl -X POST $BRIDGE/api/bridges/$ID/messages \{'\n'}
             {'    '}-H {'"authorization: Bearer $OWNER_TOKEN"'} \{'\n'}
             {'    '}-H {"'content-type: application/json'"} \{'\n'}
-            {'    '}-d {"'{\"kind\": \"text\", \"body\": \"…\"}'"}
+            {'    '}-d {"'{\"id\": \"…\", \"kind\": \"text\", \"body\": \"…\"}'"}
             {'\n\n'}
             <span className={styles.comment}># 3 · share the link; the key stays after #</span>
             {'\n'}
