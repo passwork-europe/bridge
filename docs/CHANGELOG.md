@@ -6,6 +6,8 @@ The history before the first public release is kept privately. Entries on this p
 
 ## Unreleased
 
+- **Runtime image.** The container is built on the current distroless Debian 13 index. glibc and OpenSSL in it are the fixed packages.
+
 - **Indexing.** Search engines and other crawlers may index the public pages. `robots.txt` has one rule for every crawler: skip `/b/` only. There is no separate disallow list for AI crawlers, AI search, or web archives. A bridge page and `/api/` still send `X-Robots-Tag: noindex, nofollow`. `index.html` has no robots meta. `/sitemap.xml` lists the public pages of this host. `/privacy` and `/responsible-use` are on that list only when `BRIDGE_OFFICIAL_INSTANCE` is set. `/`, `/cases`, `/developers`, `/agents`, and, on the official site, the two Passwork pages, answer with a title, description, canonical link, Open Graph tags, JSON-LD, and the same text inside `#root` for a browser with scripts off. `/llms.txt` and `/llms-full.txt` are summaries for tools. They are not an access control and they do not promise indexing.
 
 - **For AI agents.** `/agents` is an English guide for an assistant that would use the `passwork-bridge` command, with Copy instructions and View as Markdown. The same text is `/agents.md` (`text/markdown`). Headings in the page and in the file share ids, so links inside the guide work. Links to product pages in that file are absolute and name Passwork's site. The footer links to it, next to Responsible use, and so does the For developers page. On the website those are normal links, so each public page arrives with its own title, description, and share tags. The button labels are translated; the guide stays English. A browser with scripts off reads the English article inside `#root`.

@@ -1,7 +1,2 @@
 # Findings docker/check-image.sh lets through, each with a reason and an expiry date.
 # After the date Trivy reports the finding again and the push stops.
-
-# libzstd1 in gcr.io/distroless/nodejs22-debian13:nonroot. Debian fixed it in
-# 1.5.7+dfsg-1+deb13u1. The runtime digest was moved to the current nonroot
-# index on 2026-12-01; this stays until a scan shows the package is gone.
-CVE-2026-124851 exp:2026-12-09
