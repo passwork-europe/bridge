@@ -191,7 +191,7 @@ services:
   # Let's Encrypt (docker/lego/run.sh). Its account key and the certificates stay in the lego volume.
   lego:
     <<: *hardening
-    image: goacme/lego:v5.7.0@sha256:9fe6151508c0e1ddc51a6d3e474353520f4b008782bf0c6d31676da72e6d4766
+    image: goacme/lego:v5.10.0@sha256:433f118def4a00a75abe7737ae28e26f03e5250ae14a5f5195b471371c0eaef2
     profiles: [letsencrypt]
     user: "101:101"
     entrypoint: ["/bin/sh", "/etc/bridge/lego/run.sh"]
