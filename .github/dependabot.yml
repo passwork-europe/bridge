@@ -6,11 +6,20 @@ updates:
     directory: /docker
     schedule:
       interval: weekly
-  # nginx and lego in docker/compose.yaml
+    ignore:
+      # Node stays on 22. A major tag such as 26 is not proposed.
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
+  # nginx and lego in docker/compose.yaml. MongoDB stays on 8, nginx on 1.30.
   - package-ecosystem: docker-compose
     directory: /docker
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: mongo
+        update-types: ["version-update:semver-major"]
+      - dependency-name: nginx
+        update-types: ["version-update:semver-major"]
   # the command-line client's cryptography and its pinned check tools
   - package-ecosystem: pip
     directory: /cli

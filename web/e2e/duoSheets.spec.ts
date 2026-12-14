@@ -149,8 +149,24 @@ async function dropdownAt(page: Page): Promise<{ panel: Box; button: Box; positi
   await page.getByTestId('share').click();
   const share = page.getByTestId('share-popover');
   await expect(share).toBeVisible();
-  // its entrance moves it down a few points: measured where it comes to rest
-  await page.waitForTimeout(250);
+  // popIn starts 4 px up and lasts 0.16 s. A fixed pause still reads that first frame when the
+  // runner is busy, and the dropdown then looks 4 px short of the 8 px it keeps at rest.
+  await share.evaluate(async (el) => {
+    const finite = (): Animation[] => el.getAnimations({ subtree: true }).filter((animation) => animation.effect?.getTiming().iterations !== Infinity);
+    const atRest = (): boolean => getComputedStyle(el).transform === 'none';
+    for (let frame = 0; frame < 10; frame += 1) {
+      const running = finite();
+      if (running.length > 0) {
+        for (const animation of running) animation.finish();
+        return;
+      }
+      if (frame >= 2 && atRest()) return;
+      await new Promise<void>((resolve) => {
+        requestAnimationFrame(() => resolve());
+      });
+    }
+    for (const animation of finite()) animation.finish();
+  });
   const got = await page.evaluate(() => {
     const box = (el: Element): Box => {
       const r = el.getBoundingClientRect();
