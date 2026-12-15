@@ -151,21 +151,27 @@ async function dropdownAt(page: Page): Promise<{ panel: Box; button: Box; positi
   await expect(share).toBeVisible();
   // popIn starts 4 px up and lasts 0.16 s. A fixed pause still reads that first frame when the
   // runner is busy, and the dropdown then looks 4 px short of the 8 px it keeps at rest.
+  // The frame log samples every paint while the menu is open, and it needs more than three.
+  // Closing on the paint that ends the entrance leaves that log one sample.
   await share.evaluate(async (el) => {
     const finite = (): Animation[] => el.getAnimations({ subtree: true }).filter((animation) => animation.effect?.getTiming().iterations !== Infinity);
     const atRest = (): boolean => getComputedStyle(el).transform === 'none';
+    const paint = (): Promise<void> => new Promise((resolve) => {
+      requestAnimationFrame(() => resolve());
+    });
     for (let frame = 0; frame < 10; frame += 1) {
-      const running = finite();
+      const running = finite().filter((animation) => animation.playState === 'running');
       if (running.length > 0) {
         for (const animation of running) animation.finish();
-        return;
+        break;
       }
-      if (frame >= 2 && atRest()) return;
-      await new Promise<void>((resolve) => {
-        requestAnimationFrame(() => resolve());
-      });
+      if (frame >= 2 && atRest()) break;
+      await paint();
     }
-    for (const animation of finite()) animation.finish();
+    for (const animation of finite()) {
+      if (animation.playState === 'running') animation.finish();
+    }
+    for (let frame = 0; frame < 4; frame += 1) await paint();
   });
   const got = await page.evaluate(() => {
     const box = (el: Element): Box => {

@@ -30,6 +30,8 @@ async function createBridge(page: Page, secret: string): Promise<string> {
 }
 
 test('home, about, developers and connect pages render without accessibility violations', async ({ page }) => {
+  // Ten passes of axe. On a runner shared by four workers the tour crosses 60 s while axe is still reading the page.
+  test.setTimeout(180_000);
   await page.goto('/');
   await expect(page.getByText('What would you like to send?')).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(0);
