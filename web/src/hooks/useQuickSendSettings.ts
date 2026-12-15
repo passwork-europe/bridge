@@ -47,5 +47,6 @@ export function useQuickSendSettings() {
     allowAccessibility: (): void => void send({ action: 'accessibility' }),
     setLogin: (on: boolean): void => void send({ action: 'login', on }),
     setMenuBar: (on: boolean): void => void send({ action: 'menuBar', on }),
+    setDock: (on: boolean): void => void send({ action: 'dock', on }),
   };
 }

@@ -16,3 +16,4 @@
 .switch[aria-checked='true']:active .knob { transform: translateX(12px); }
 [dir='rtl'] .switch[aria-checked='true']:active .knob { transform: translateX(-12px); }
 @media (prefers-reduced-motion: reduce) { .track, .knob { transition: none; } }
+.switch:disabled { cursor: default; opacity: 0.5; }

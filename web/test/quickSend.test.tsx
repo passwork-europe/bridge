@@ -30,7 +30,7 @@ interface Posted {
 function installShell(state: Record<string, unknown> = {}): Posted[] {
   const posted: Posted[] = [];
   const current = {
-    enabled: true, keyCode: 8, modifiers: 3, label: '⌘⌥C', accessibility: false, login: 'off', menuBar: undefined as boolean | undefined,
+    enabled: true, keyCode: 8, modifiers: 3, label: '⌘⌥C', accessibility: false, login: 'off', menuBar: undefined as boolean | undefined, dock: undefined as boolean | undefined,
     chat: { enabled: true, keyCode: 1, modifiers: 3, label: '⌘⌥S' },
     ...state,
   };
@@ -39,7 +39,11 @@ function installShell(state: Record<string, unknown> = {}): Posted[] {
       bridgeQuickSend: {
         postMessage: (message: Posted & Record<string, unknown>) => {
           posted.push(message);
-          if (message.action === 'menuBar') current.menuBar = message.on as boolean;
+          if (message.action === 'menuBar' && current.dock !== false) current.menuBar = message.on as boolean;
+          if (message.action === 'dock') {
+            current.dock = message.on as boolean;
+            if (!current.dock) current.menuBar = true;
+          }
           if (message.action === 'set') {
             const next = { enabled: message.enabled, keyCode: message.keyCode, modifiers: message.modifiers, label: message.label };
             if (message.target === 'chat') current.chat = next as typeof current.chat;
@@ -356,6 +360,29 @@ describe('the quick-send settings', () => {
     expect(toggle).toHaveAttribute('aria-checked', 'true');
     await user.click(toggle);
     expect(posted.find((message) => message.action === 'menuBar')).toMatchObject({ on: false });
+  });
+
+  it('shows the Dock switch; turning it off tells the shell, and the menu bar switch is then fixed on', async () => {
+    const posted = installShell({ menuBar: true, dock: true });
+    const user = userEvent.setup();
+    render(<QuickSendSettings />);
+    const dock = await screen.findByRole('switch', { name: 'Show Bridge in the Dock' });
+    expect(dock).toHaveAttribute('aria-checked', 'true');
+    const bar = screen.getByRole('switch', { name: 'Show icon in the menu bar' });
+    expect(bar).toBeEnabled();
+    await user.click(dock);
+    expect(posted.find((message) => message.action === 'dock')).toMatchObject({ on: false });
+    await waitFor(() => { expect(dock).toHaveAttribute('aria-checked', 'false'); });
+    expect(bar).toBeDisabled();
+    expect(bar).toHaveAttribute('aria-checked', 'true');
+    expect(bar).toHaveAccessibleDescription('Stays on while Bridge is hidden from the Dock.');
+  });
+
+  it('draws no Dock switch when the app does not report one', async () => {
+    installShell({ menuBar: true });
+    render(<QuickSendSettings />);
+    expect(await screen.findByTestId('quick-send-menubar')).toBeInTheDocument();
+    expect(screen.queryByTestId('quick-send-dock')).toBeNull();
   });
 
   it('draws no menu bar switch when the app does not report one', async () => {

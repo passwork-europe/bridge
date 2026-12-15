@@ -17,7 +17,7 @@ import ui from './ui.module.css';
  * selection; show the icon in the menu bar; open Bridge at login. Where the shell does not offer them (a browser, iPhone, iPad) it draws nothing.
  */
 export function QuickSendSettings(): React.JSX.Element | null {
-  const { state, setEnabled, setRecording, allowAccessibility, setLogin, setMenuBar } = useQuickSendSettings();
+  const { state, setEnabled, setRecording, allowAccessibility, setLogin, setMenuBar, setDock } = useQuickSendSettings();
   const t = useT();
   const id = useId();
   const setSend = useCallback((enabled: boolean, shortcut: Shortcut): void => {
@@ -73,10 +73,20 @@ export function QuickSendSettings(): React.JSX.Element | null {
       {state.menuBar === null ? null : (
         <SwitchRow
           label={t('quickSendSettings.menuBarLabel')}
-          hint={t('quickSendSettings.menuBarHint')}
+          hint={state.dock === false ? t('quickSendSettings.menuBarLocked') : t('quickSendSettings.menuBarHint')}
           checked={state.menuBar}
           onChange={setMenuBar}
+          disabled={state.dock === false}
           data-testid="quick-send-menubar"
+        />
+      )}
+      {state.dock === null ? null : (
+        <SwitchRow
+          label={t('quickSendSettings.dockLabel')}
+          hint={t('quickSendSettings.dockHint')}
+          checked={state.dock}
+          onChange={setDock}
+          data-testid="quick-send-dock"
         />
       )}
       <SwitchRow

@@ -67,6 +67,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Takes a `bridge-share://` link from the Share menu's extension; set by the WebController.
     static var openShare: ((URL) -> Void)?
 
+    /// No Dock icon when the person turned it off (Settings); QuickSend keeps the menu bar icon on in that case.
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        if !QuickSend.storedDockShown { QuickSend.applyDock(false) }
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         Notifications.shared.start()
     }

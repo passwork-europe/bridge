@@ -1,48 +1,53 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { t } from '@/i18n';
 
-/**
- * Where the download window sends a person. The addresses live on the official site and redirect from there;
- * this page does not choose the file or the store, on Passwork's instance or on a self-hosted copy.
- */
-export const MAC_DOWNLOAD_URL = 'https://bridge.passwork.pro/download-macos';
-export const IOS_DOWNLOAD_URL = 'https://bridge.passwork.pro/download-ios';
-
-/** The Mac app. `requires` is the line under the name, not the address the button opens. */
-export const MAC_DIRECT = {
-  href: MAC_DOWNLOAD_URL,
-  /** Read when the window renders, so it follows the language. `os` is the deployment target, macOS 13. */
-  requires(os = '13'): string {
-    return t('appLinks.macRequires', { os });
-  },
-};
-
-/** The iPhone and iPad apps. The button opens `IOS_DOWNLOAD_URL`. */
-export const IOS_APP = {
-  href: IOS_DOWNLOAD_URL,
-  get name(): string {
-    return t('appLinks.iosName');
-  },
-  get requires(): string {
-    return t('appLinks.iosRequires');
-  },
-};
+/** The App Store pages on the official site. iPhone and iPad share one; the Mac app has its own. */
+const STORE_IOS = 'https://bridge.passwork.pro/download-ios';
+const STORE_MAC = 'https://bridge.passwork.pro/download-macos';
 
 export type Platform = 'mac' | 'iphone' | 'ipad';
 type Device = Platform | 'other';
 
 export interface AppPlatform {
   readonly id: Platform;
+  /** The App Store page for this device. */
+  readonly href: string;
   /** What the main button says when this is the visitor's device. */
   readonly action: string;
+  /** The quiet line under the button. */
+  readonly requires: string;
 }
 
-/** The apps the main button downloads: only the Mac app. */
-const DOWNLOADABLE: readonly AppPlatform[] = [
+/** The apps the main button installs from the App Store. */
+const INSTALLABLE: readonly AppPlatform[] = [
   {
     id: 'mac',
+    href: STORE_MAC,
     get action(): string {
-      return t('appLinks.downloadMac');
+      return t('appLinks.installStore');
+    },
+    get requires(): string {
+      return t('appLinks.macRequires', { os: '13' });
+    },
+  },
+  {
+    id: 'iphone',
+    href: STORE_IOS,
+    get action(): string {
+      return t('appLinks.installStore');
+    },
+    get requires(): string {
+      return t('appLinks.iphoneRequires');
+    },
+  },
+  {
+    id: 'ipad',
+    href: STORE_IOS,
+    get action(): string {
+      return t('appLinks.installStore');
+    },
+    get requires(): string {
+      return t('appLinks.ipadRequires');
     },
   },
 ];
@@ -55,9 +60,9 @@ export function deviceOf(userAgent: string, maxTouchPoints: number): Device {
   return 'other';
 }
 
-/** The app to download on this device, or null where there is none to download (Windows, Android, Linux, iPhone, iPad). */
+/** The app to install on this device, or null where there is none (Windows, Android, Linux). */
 export function platformFor(device: Device): AppPlatform | null {
-  return DOWNLOADABLE.find((platform) => platform.id === device) ?? null;
+  return INSTALLABLE.find((platform) => platform.id === device) ?? null;
 }
 
 /** The app for the browser this page runs in. */

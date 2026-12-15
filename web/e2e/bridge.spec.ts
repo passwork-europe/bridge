@@ -124,7 +124,7 @@ test('developers: choosing an endpoint group or a language does not move the but
   }
 });
 
-test('the download window: the Mac button opens its address, iPhone and iPad have theirs, a quiet line under the Mac row, nothing else', async ({ page }) => {
+test('the download window offers the App Store on a Mac, iPhone or iPad, and no install button elsewhere', async ({ page }) => {
   await page.goto('/');
   const menu = page.getByTestId('menu-button');
   if (await menu.isVisible()) {
@@ -135,67 +135,47 @@ test('the download window: the Mac button opens its address, iPhone and iPad hav
   }
   const dialog = page.getByTestId('download-dialog');
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByText('Mac app as a file')).toHaveCount(0);
-  await expect(dialog.locator('a[href*="apple.com"], a[target="_blank"]')).toHaveCount(0);
-  await expect(dialog.getByTestId('download-soon')).toContainText('iPhone and iPad');
-  const ios = dialog.getByTestId('download-ios');
-  await expect(ios).toHaveText('Download');
-  await expect(ios).toHaveAttribute('href', 'https://bridge.passwork.pro/download-ios');
-  await expect(dialog.getByTestId('download-later')).toHaveCount(3);
+  await expect(dialog.getByTestId('download-soon')).toContainText('Android, Windows and Linux');
+  await expect(dialog.getByTestId('download-soon')).toContainText('Soon');
+  await expect(dialog.locator('a[download]')).toHaveCount(0);
+  const kind = await page.evaluate(() => {
+    const agent = navigator.userAgent;
+    if (/iPhone|iPod|iPad/.test(agent) || (agent.includes('Macintosh') && navigator.maxTouchPoints > 1)) return 'ios';
+    if (agent.includes('Macintosh')) return 'mac';
+    return 'other';
+  });
   const main = dialog.getByTestId('download-main');
-  // on a Mac the first row opens the Mac address; elsewhere that row is left out
-  if ((await main.count()) > 0) {
-    await expect(main).toHaveAttribute('href', 'https://bridge.passwork.pro/download-macos');
-    await expect(main).not.toHaveAttribute('download');
-    await expect(dialog.getByTestId('download-mac')).toContainText('macOS 13 or later');
-    await expect(dialog.getByText('Bridge.dmg')).toHaveCount(0);
+  if (kind === 'other') {
+    await expect(main).toHaveCount(0);
+  } else {
+    await expect(main).toHaveAttribute('href', kind === 'mac' ? 'https://bridge.passwork.pro/download-macos' : 'https://bridge.passwork.pro/download-ios');
+    await expect(main).toContainText('Install from the App Store');
+    await expect(dialog.getByTestId('download-caption')).toContainText(kind === 'mac' ? 'macOS 13 or later' : /iOS 16 or later|iPadOS 16 or later/);
   }
   await expectAccessible(page);
 });
 
-test('the download window lists its rows in one shape on the window: inside it, one height of tile, the Soon pills on the end side, mirrored in Arabic', async ({ browser, viewport }) => {
+test('the download window on a Mac installs from the App Store', async ({ browser, viewport }) => {
   const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15';
-  for (const locale of ['en', 'ar'] as const) {
-    const context = await browser.newContext({ userAgent: mac, viewport: viewport ?? { width: 1280, height: 800 } });
-    await context.addInitScript((value) => {
-      window.localStorage.setItem('bridge.locale', value);
-    }, locale);
+  for (const scheme of ['light', 'dark'] as const) {
+    const context = await browser.newContext({ userAgent: mac, viewport: viewport ?? { width: 1280, height: 800 }, colorScheme: scheme });
     const page = await context.newPage();
     await page.goto('/');
     const menu = page.getByTestId('menu-button');
     if (await menu.isVisible()) {
       await menu.click();
-      await page.getByTestId('phone-menu').getByRole('button', { name: /Download|تنزيل/ }).click();
+      await page.getByRole('navigation', { name: 'Menu' }).getByRole('button', { name: /Download/ }).click();
     } else {
       await page.getByTestId('header-app').click();
     }
     const dialog = page.getByTestId('download-dialog');
-    await expect(dialog).toBeVisible();
-    const box = await dialog.boundingBox();
-    expect(box).not.toBeNull();
-    const rtl = locale === 'ar';
-    const rows = dialog.locator('[data-testid=download-mac], [data-testid=download-soon], [data-testid=download-later]');
-    expect(await rows.count()).toBe(5);
-    for (let i = 0; i < 5; i += 1) {
-      const row = await rows.nth(i).boundingBox();
-      expect(row).not.toBeNull();
-      if (!box || !row) continue;
-      expect(row.x).toBeGreaterThanOrEqual(box.x);
-      expect(row.x + row.width).toBeLessThanOrEqual(box.x + box.width + 0.5);
-      const tile = await rows.nth(i).locator('span[aria-hidden=true]').first().boundingBox();
-      // 36 px, give or take the window's last frames of settling in
-      expect(Math.abs((tile?.width ?? 0) - 36)).toBeLessThan(1);
-      expect(Math.abs((tile?.height ?? 0) - 36)).toBeLessThan(1);
-      // the tile starts the row and the pill (or the button) ends it, whichever way the language runs
-      const end = await rows.nth(i).locator('a, span').last().boundingBox();
-      if (!tile || !end) continue;
-      if (rtl) {
-        expect(tile.x).toBeGreaterThan(end.x);
-      } else {
-        expect(tile.x).toBeLessThan(end.x);
-      }
-    }
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    const main = dialog.getByTestId('download-main');
+    await expect(main).toBeVisible();
+    await expect(main).toHaveAttribute('href', 'https://bridge.passwork.pro/download-macos');
+    await expect(main).toContainText('Install from the App Store');
+    await expect(dialog.getByTestId('download-caption')).toHaveText('macOS 13 or later');
+    await expect(dialog.getByTestId('download-soon')).toContainText('Android, Windows and Linux');
+    await expectAccessible(page);
     await context.close();
   }
 });

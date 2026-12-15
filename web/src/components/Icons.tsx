@@ -6,9 +6,9 @@ import { useId, type SVGProps } from 'react';
  * https://phosphoricons.com), so the icons share one stroke and optical size.
  * The exceptions are marked where they are: the QR code icon (drawn here in
  * the same stroke), the copy icon (Lucide, ISC), the GitHub mark (Octicons,
- * MIT) and the Bridge mark. Each takes `size` (18 px unless given; the Bridge
- * mark 13 px) and the
- * usual SVG props; they inherit the text colour.
+ * MIT), the Apple mark (Phosphor fill) and the Bridge mark. Each takes `size`
+ * (18 px unless given; the Bridge mark 13 px) and the usual SVG props; they
+ * inherit the text colour.
  */
 
 type IconProps = SVGProps<SVGSVGElement> & { size?: number };
@@ -183,6 +183,20 @@ export const TrashIcon = glyph('M216,48H180V36A28,28,0,0,0,152,8H104A28,28,0,0,0
 /** Download. */
 export const DownloadIcon = glyph('M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z', 'DownloadIcon');
 
+/** A desktop and a phone (Lucide, ISC), for the platforms that are not in the App Store yet. */
+export const DevicesIcon = line(
+  <>
+    <path d="M10 14v4" />
+    <path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" />
+    <path d="M7 18h4" />
+    <rect x="15" y="9" width="7" height="12" rx="2" />
+  </>,
+  'DevicesIcon',
+);
+
+/** Apple, for the App Store button (Phosphor, fill): a solid mark, not an outline. */
+export const AppleIcon = glyph('M128.23,30A40,40,0,0,1,167,0h1a8,8,0,0,1,0,16h-1a24,24,0,0,0-23.24,18,8,8,0,1,1-15.5-4ZM223.3,169.59a8.07,8.07,0,0,0-2.8-3.4C203.53,154.53,200,134.64,200,120c0-17.67,13.47-33.06,21.5-40.67a8,8,0,0,0,0-11.62C208.82,55.74,187.82,48,168,48a72.23,72.23,0,0,0-40,12.13,71.56,71.56,0,0,0-90.71,9.09A74.63,74.63,0,0,0,16,123.4a127,127,0,0,0,40.14,89.73A39.8,39.8,0,0,0,83.59,224h87.68a39.84,39.84,0,0,0,29.12-12.57,125,125,0,0,0,17.82-24.6C225.23,174,224.33,172,223.3,169.59Z', 'AppleIcon');
+
 /** Light. */
 export const SunIcon = glyph('M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z', 'SunIcon');
 
@@ -191,15 +205,6 @@ export const MoonIcon = glyph('M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,
 
 /** The system. */
 export const MonitorIcon = glyph('M208,36H48A28,28,0,0,0,20,64V176a28,28,0,0,0,28,28H208a28,28,0,0,0,28-28V64A28,28,0,0,0,208,36Zm4,140a4,4,0,0,1-4,4H48a4,4,0,0,1-4-4V64a4,4,0,0,1,4-4H208a4,4,0,0,1,4,4Zm-40,52a12,12,0,0,1-12,12H96a12,12,0,0,1,0-24h64A12,12,0,0,1,172,228Z', 'MonitorIcon');
-
-/** A phone (Lucide, ISC), in the tab icons' stroke. */
-export const PhoneIcon = line(
-  <>
-    <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
-    <path d="M12 18h.01" />
-  </>,
-  'PhoneIcon',
-);
 
 /** Settings: a gear (Lucide, ISC), in the tab icons' stroke. */
 export const GearIcon = line(

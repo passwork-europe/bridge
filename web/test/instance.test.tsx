@@ -42,7 +42,7 @@ describe('self-hosted instance UI', () => {
     expect(screen.getByTestId('footer-agents')).toHaveAttribute('href', '/agents');
   });
 
-  it('points the Mac download at the official site', () => {
+  it('points the Mac button at the official App Store page', () => {
     setOfficial(false);
     Object.defineProperty(navigator, 'userAgent', {
       configurable: true,
@@ -50,6 +50,5 @@ describe('self-hosted instance UI', () => {
     });
     render(<DownloadDialog onClose={() => undefined} />);
     expect(screen.getByTestId('download-main')).toHaveAttribute('href', 'https://bridge.passwork.pro/download-macos');
-    expect(screen.getByTestId('download-ios')).toHaveAttribute('href', 'https://bridge.passwork.pro/download-ios');
   });
 });

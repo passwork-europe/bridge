@@ -5,7 +5,7 @@ import styles from './SwitchRow.module.css';
 import type { SwitchRowProps } from './SwitchRow.types';
 
 /** A setting with its words on the left and a switch on the right. The whole switch is one button: Space or Enter flips it. */
-export function SwitchRow({ label, hint, checked, onChange, control, 'data-testid': testId }: SwitchRowProps): React.JSX.Element {
+export function SwitchRow({ label, hint, checked, onChange, control, disabled = false, 'data-testid': testId }: SwitchRowProps): React.JSX.Element {
   const id = useId();
   return (
     <div className={styles.row}>
@@ -24,6 +24,7 @@ export function SwitchRow({ label, hint, checked, onChange, control, 'data-testi
         aria-checked={checked}
         aria-labelledby={`${id}-label`}
         aria-describedby={`${id}-hint`}
+        disabled={disabled}
         className={styles.switch}
         onClick={() => {
           onChange(!checked);

@@ -739,7 +739,7 @@ describe('other pages', () => {
     expect(screen.queryByTestId('phone-menu')).toBeNull();
   });
 
-  it('offers the apps from “Download” in the header: on a Mac the button opens the Mac address, iPhone and iPad have their own, and the oldest macOS sits under the name in the same type', async () => {
+  it('offers the apps from “Download” in the header: on a Mac the button installs from the App Store', async () => {
     const user = userEvent.setup();
     vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 Safari/605.1.15');
     renderAt('/');
@@ -750,33 +750,15 @@ describe('other pages', () => {
     expect(screen.getByText('Secure one-time sharing of passwords, secrets, files and private chats')).toBeInTheDocument();
     await user.click(open);
     const dialog = within(screen.getByRole('dialog', { name: 'Get the Bridge app' }));
-    // the button opens the address that redirects; it does not download the file itself, and it opens no new tab
     const main = dialog.getByTestId('download-main');
-    expect(main).toHaveTextContent('Download');
-    expect(main).toHaveAccessibleName('Mac app Download');
-    expect(dialog.getByTestId('download-mac')).toHaveTextContent('Mac app');
+    expect(main).toHaveTextContent('Install from the App Store');
     expect(main).toHaveAttribute('href', 'https://bridge.passwork.pro/download-macos');
     expect(main).not.toHaveAttribute('download');
     expect(main).not.toHaveAttribute('target');
-    const macRequires = within(dialog.getByTestId('download-mac')).getByText('macOS 13 or later');
-    const iosRequires = within(dialog.getByTestId('download-soon')).getByText('iOS 16 and iPadOS 16 or later');
-    expect(macRequires.className).toBe(iosRequires.className);
-    // no separate row for the file, no link to a store
-    expect(dialog.queryByTestId('download-direct')).not.toBeInTheDocument();
-    expect(dialog.queryByText('Mac app as a file')).not.toBeInTheDocument();
-    // iPhone and iPad: the same kind of button, to its own address
-    const soon = dialog.getByTestId('download-soon');
-    const ios = dialog.getByTestId('download-ios');
-    expect(soon).toHaveTextContent('iPhone and iPad');
-    expect(soon).toHaveTextContent('iOS 16 and iPadOS 16 or later');
-    expect(ios).toHaveTextContent('Download');
-    expect(ios).toHaveAccessibleName('iPhone and iPad Download');
-    expect(ios).toHaveAttribute('href', 'https://bridge.passwork.pro/download-ios');
-    expect(ios).not.toHaveAttribute('target');
-    // under it, the apps still to come: Windows, Linux and Android, each with a Soon pill and no link
-    const later = dialog.getAllByTestId('download-later');
-    expect(later.map((row) => row.textContent)).toEqual(['Desktop for WindowsSoon', 'Desktop for LinuxSoon', 'Android appSoon']);
-    expect(dialog.queryAllByRole('link')).toHaveLength(2);
+    expect(dialog.getByTestId('download-caption')).toHaveTextContent('macOS 13 or later');
+    expect(dialog.getByTestId('download-soon')).toHaveTextContent('Android, Windows and Linux');
+    expect(dialog.getByTestId('download-soon')).toHaveTextContent('Soon');
+    expect(dialog.queryAllByRole('link')).toHaveLength(1);
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
@@ -823,21 +805,34 @@ describe('other pages', () => {
     }
   });
 
-  it('the download window on an iPhone or on Windows has no Mac row: iPhone and iPad keep their Download button', async () => {
+  it('the download window on an iPhone or iPad installs from the App Store, and on Windows it has no button', async () => {
     const user = userEvent.setup();
-    for (const agent of ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36']) {
+    const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15';
+    const ipad = 'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15';
+    for (const [agent, caption] of [
+      [iphone, 'iOS 16 or later'],
+      [ipad, 'iPadOS 16 or later'],
+    ] as const) {
       vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(agent);
       const { unmount } = renderAt('/');
       await user.click(screen.getByTestId('header-app'));
       const dialog = within(screen.getByRole('dialog', { name: 'Get the Bridge app' }));
-      expect(dialog.queryByTestId('download-main')).not.toBeInTheDocument();
-      expect(dialog.queryByText('macOS 13 or later')).not.toBeInTheDocument();
-      expect(dialog.queryByTestId('download-mac')).not.toBeInTheDocument();
-      expect(dialog.getAllByTestId('download-later')).toHaveLength(3);
-      expect(dialog.getByTestId('download-ios')).toHaveAttribute('href', 'https://bridge.passwork.pro/download-ios');
-      expect(dialog.queryAllByRole('link')).toHaveLength(1);
+      const main = dialog.getByTestId('download-main');
+      expect(main).toHaveTextContent('Install from the App Store');
+      expect(main).toHaveAttribute('href', 'https://bridge.passwork.pro/download-ios');
+      expect(dialog.getByTestId('download-caption')).toHaveTextContent(caption);
+      expect(dialog.getByTestId('download-soon')).toHaveTextContent('Android, Windows and Linux');
       unmount();
     }
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36');
+    renderAt('/');
+    await user.click(screen.getByTestId('header-app'));
+    const dialog = within(screen.getByRole('dialog', { name: 'Get the Bridge app' }));
+    expect(dialog.queryByTestId('download-main')).not.toBeInTheDocument();
+    expect(dialog.queryByTestId('download-caption')).not.toBeInTheDocument();
+    expect(dialog.getByTestId('download-soon')).toHaveTextContent('Android, Windows and Linux');
+    expect(dialog.getByTestId('download-soon')).toHaveTextContent('Soon');
+    expect(dialog.getByText('The same tool as an app — for Mac, iPhone and iPad')).toBeInTheDocument();
   });
 
   it('renders 404, and the appearance switch in the footer follows the system and changes the theme', async () => {

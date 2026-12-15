@@ -81,6 +81,8 @@ export interface QuickSendState extends ShortcutSetting {
   readonly login: 'on' | 'off' | 'approval';
   /** The icon in the menu bar is showing; null in an app build that has none. */
   readonly menuBar: boolean | null;
+  /** Bridge has a Dock icon; null in an app build that does not report it. Off: the menu bar icon is the only way in. */
+  readonly dock: boolean | null;
   /** Why the last change did not take (the shortcut belongs to another app, say). */
   readonly problem: string | null;
   /** Which shortcut the problem is about. */
@@ -104,7 +106,7 @@ export function quickSendAvailable(): boolean {
 
 function parseState(value: unknown): QuickSendState | null {
   if (typeof value !== 'object' || value === null) return null;
-  const { enabled, keyCode, modifiers, label, chat, accessibility, copiesSelection, login, menuBar, problem, problemTarget } = value as Record<string, unknown>;
+  const { enabled, keyCode, modifiers, label, chat, accessibility, copiesSelection, login, menuBar, dock, problem, problemTarget } = value as Record<string, unknown>;
   if (typeof enabled !== 'boolean' || typeof keyCode !== 'number' || typeof modifiers !== 'number' || typeof label !== 'string') return null;
   const second = typeof chat === 'object' && chat !== null ? (chat as Record<string, unknown>) : null;
   if (typeof second?.enabled !== 'boolean' || typeof second.keyCode !== 'number' || typeof second.modifiers !== 'number' || typeof second.label !== 'string') return null;
@@ -115,6 +117,7 @@ function parseState(value: unknown): QuickSendState | null {
     accessibility: accessibility === true,
     copiesSelection: copiesSelection !== false,
     menuBar: typeof menuBar === 'boolean' ? menuBar : null,
+    dock: typeof dock === 'boolean' ? dock : null,
     login: login === 'on' || login === 'approval' ? login : 'off',
     problem: typeof problem === 'string' ? problem : null,
     problemTarget: problemTarget === 'chat' ? 'chat' : 'send',
@@ -127,7 +130,8 @@ export type QuickSendCommand =
   | { readonly action: 'accessibility' }
   | { readonly action: 'recording'; readonly on: boolean }
   | { readonly action: 'login'; readonly on: boolean }
-  | { readonly action: 'menuBar'; readonly on: boolean };
+  | { readonly action: 'menuBar'; readonly on: boolean }
+  | { readonly action: 'dock'; readonly on: boolean };
 
 /** Asks the shell to do something with the shortcut and answers with how things stand after it. */
 export async function askShell(command: QuickSendCommand): Promise<QuickSendState | null> {

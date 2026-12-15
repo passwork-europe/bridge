@@ -200,10 +200,10 @@ describe('the app link for the visitor’s device', () => {
     expect(deviceOf('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 0)).toBe('mac');
     expect(deviceOf('Mozilla/5.0 (Windows NT 10.0; Win64; x64)', 0)).toBe('other');
     expect(deviceOf('Mozilla/5.0 (Linux; Android 14)', 5)).toBe('other');
-    // only the Mac app is a download; the iPhone and iPad apps are not out yet
-    expect(platformFor('mac')?.action).toBe('Download for Mac');
-    expect(platformFor('iphone')).toBeNull();
-    expect(platformFor('ipad')).toBeNull();
+    expect(platformFor('mac')?.action).toBe('Install from the App Store');
+    expect(platformFor('mac')?.href).toBe('https://bridge.passwork.pro/download-macos');
+    expect(platformFor('iphone')?.href).toBe('https://bridge.passwork.pro/download-ios');
+    expect(platformFor('ipad')?.href).toBe('https://bridge.passwork.pro/download-ios');
     expect(platformFor('other')).toBeNull();
   });
 });

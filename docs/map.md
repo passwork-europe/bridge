@@ -11,7 +11,7 @@ For every component, page, hook, service and library module: its style file, who
 - `pages/AgentsPage.tsx`
   - styles: `components/ui.module.css`, `pages/AgentsPage.module.css`
   - used by: `App.tsx`
-  - messages: `common.copied`, `agents.copy`, `agents.copyFailed`, `agents.docTitle`, `agents.lead`, `agents.viewMarkdown`, `nav.agents`
+  - messages: `agents.copy`, `agents.copyFailed`, `agents.docTitle`, `agents.lead`, `agents.viewMarkdown`, `common.copied`, `nav.agents`
   - test ids set: `agents-copy`, `agents-markdown`, `agents-article`
 - `pages/BridgePage.tsx`
   - styles: `components/ui.module.css`, `pages/BridgePage.module.css`, `pages/pages.module.css`
@@ -26,13 +26,13 @@ For every component, page, hook, service and library module: its style file, who
 - `pages/CasesPage.tsx`
   - styles: `components/ui.module.css`, `pages/CasesPage.module.css`
   - used by: `App.tsx`
-  - messages: `cases.accept`, `cases.askPassword`, `cases.bridgeLink`, `cases.chatAction`, `cases.chatText`, `cases.chatTitle`, `cases.days`, `cases.decline`, `cases.devText`, `cases.devTitle`, `cases.erasedIn`, `cases.expiresIn` and 43 more
+  - messages: `cases.accept`, `cases.askPassword`, `cases.bridgeLink`, `cases.chatAction`, `cases.chatText`, `cases.chatTitle`, `cases.days`, `cases.decline`, `cases.devText`, `cases.devTitle`, `cases.docTitle`, `cases.erasedIn` and 43 more
   - test ids set: `cases-clock`, `case`
 - `pages/ChatsPage.tsx`
   - styles: `pages/ChatsPage.module.css`, `pages/pages.module.css`
   - used by: `App.tsx`, `pages/SharedPage.tsx`
   - tests: `web/test/chatsList.test.tsx`
-  - messages: `homePage.back`, `homeTiles.chatTitle`, `offlineCopy.waiting`, `chats.title`, `chats.docTitle`, `chats.keptTitle`, `chats.linkTitle`, `chats.offline`, `chats.byYou`, `chats.joined`, `chats.fromLink`, `chats.left` and 4 more
+  - messages: `chats.byYou`, `chats.docTitle`, `chats.emptyText`, `chats.emptyTitle`, `chats.fromLink`, `chats.joined`, `chats.keptTitle`, `chats.left`, `chats.linkNote`, `chats.linkTitle`, `chats.noConnection`, `chats.offline` and 4 more
   - test ids set: `chat-row-kept`, `chat-row-link`, `back`, `chats-offline`, `chats-empty`
 - `pages/ConnectPage.tsx`
   - styles: `pages/ConnectPage.module.css`, `pages/pages.module.css`
@@ -58,18 +58,18 @@ For every component, page, hook, service and library module: its style file, who
 - `pages/PrivacyPage.tsx`
   - styles: `components/ui.module.css`, `pages/ResponsibleUsePage.module.css`
   - used by: `App.tsx`
-  - messages: `privacy.docTitle`, `privacy.eyebrow`, `privacy.title`, `privacy.lead`, `privacy.whoTitle`, `privacy.whoP1`, `privacy.collectTitle`, `privacy.collectP1`, `privacy.collectP2`, `privacy.sentTitle`, `privacy.sentP1`, `privacy.sentP2` and 29 more
+  - messages: `privacy.basisP1`, `privacy.basisTitle`, `privacy.childrenP1`, `privacy.childrenTitle`, `privacy.collectP1`, `privacy.collectP2`, `privacy.collectTitle`, `privacy.contactP1`, `privacy.contactP2`, `privacy.contactTitle`, `privacy.deviceP1`, `privacy.deviceTitle` and 29 more
   - test ids set: `privacy-updated`
 - `pages/ResponsibleUsePage.tsx`
   - styles: `components/ui.module.css`, `pages/ResponsibleUsePage.module.css`
   - used by: `App.tsx`
-  - messages: `responsible.docTitle`, `responsible.eyebrow`, `responsible.title`, `responsible.lead`, `responsible.report`, `responsible.back`, `responsible.glanceLabel`, `responsible.glance1Title`, `responsible.glance1Text`, `responsible.glance2Title`, `responsible.glance2Text`, `responsible.glance3Title` and 39 more
+  - messages: `responsible.back`, `responsible.can1`, `responsible.can2`, `responsible.can3`, `responsible.canTitle`, `responsible.cannot1`, `responsible.cannot2`, `responsible.cannot3`, `responsible.cannotTitle`, `responsible.docTitle`, `responsible.eyebrow`, `responsible.glance1Text` and 39 more
   - test ids set: `report-abuse`, `responsible-updated`
 - `pages/SharedPage.tsx`
   - styles: `pages/ChatsPage.module.css`, `components/Home.module.css`, `pages/pages.module.css`, `components/SharedList.module.css`
   - used by: `App.tsx`
   - tests: `web/test/shared.test.tsx`
-  - messages: `homePage.back`, `homePage.howTravels`, `homePage.whySafe`, `shared.title`, `shared.docTitle`, `shared.emptyTitle`, `shared.emptyText`, `shared.joinedHeading`
+  - messages: `homePage.back`, `homePage.howTravels`, `homePage.whySafe`, `shared.docTitle`, `shared.emptyText`, `shared.emptyTitle`, `shared.joinedHeading`, `shared.title`
   - test ids set: `back`, `shared-empty`
 - `pages/developersSamples.ts`
   - used by: `pages/DevelopersPage.tsx`
@@ -92,7 +92,7 @@ For every component, page, hook, service and library module: its style file, who
   - styles: `components/Layout.module.css`, `components/ui.module.css`
   - used by: `components/Layout.tsx`
   - tests: `web/test/clipboard.test.tsx`, `web/test/nativeApp.test.ts`
-  - messages: `common.done`, `homeKinds.chatTitle`, `homeKinds.passwordTitle`, `homePage.titleReceive`, `settings.appearance`, `settings.server`, `settings.serverHint`, `settings.serverInvalid`, `settings.serverReset`, `settings.title`, `settings.whySafe`, `theme.dark` and 3 more
+  - messages: `common.done`, `homeKinds.chatTitle`, `homeKinds.passwordTitle`, `homePage.titleReceive`, `settings.appearance`, `settings.server`, `settings.serverHint`, `settings.serverInvalid`, `settings.serverReset`, `settings.title`, `settings.whySafe`, `shared.title` and 3 more
   - test ids set: `app-shared-row`, `app-settings-row`, `app-rail`, `rail-`, `rail-settings`, `settings-dialog`
 - `components/Avatar.tsx`
   - styles: `components/chat.module.css`
@@ -127,7 +127,7 @@ For every component, page, hook, service and library module: its style file, who
   - styles: `pages/pages.module.css`, `components/chat.module.css`
   - used by: `components/OpenGate.tsx`, `pages/BridgePage.tsx`
   - tests: `web/test/chat.test.tsx`, `web/test/location.test.tsx`
-  - messages: `chatView.attach`, `chatView.shareLocation`, `chatView.removeLocation`, `location.title`, `chatView.backBridge`, `chatView.backStart`, `chatView.chooseFile`, `chatView.composerHint`, `chatView.deleteBridge`, `chatView.emptyChat`, `chatView.emptyReceive`, `chatView.emptyTitle` and 26 more
+  - messages: `chatView.attach`, `chatView.backBridge`, `chatView.backStart`, `chatView.chooseFile`, `chatView.composerHint`, `chatView.deleteBridge`, `chatView.emptyChat`, `chatView.emptyReceive`, `chatView.emptyTitle`, `chatView.fileTooLarge`, `chatView.guestTopic`, `chatView.hideMessages` and 26 more
   - test ids set: `hide-all`, `delete-bridge`, `order-notice`, `offline-showing`, `offline-copy-waiting`, `chat-waiting`, `chat-waiting-dot`, `file-chip`, `place-chip`, `composer`, `share-location`, `chat-file-input`, `send`
 - `components/ConfirmDialog.tsx`
   - styles: `components/ui.module.css`
@@ -148,8 +148,8 @@ For every component, page, hook, service and library module: its style file, who
   - styles: `components/Layout.module.css`, `components/ui.module.css`
   - used by: `components/Layout.tsx`
   - tests: `web/test/instance.test.tsx`, `web/test/windowFocusOnce.test.tsx`
-  - messages: `common.close`, `downloadDialog.comingSoon`, `downloadDialog.soon`, `downloadDialog.text`, `downloadDialog.title`, `downloadDialog.mac`, `downloadDialog.download`, `downloadDialog.windows`, `downloadDialog.linux`, `downloadDialog.android`
-  - test ids set: `download-dialog`, `download-mac`, `download-main`, `download-soon`, `download-ios`, `download-later`
+  - messages: `appLinks.otherPlatforms`, `common.close`, `downloadDialog.comingSoon`, `downloadDialog.soon`, `downloadDialog.text`, `downloadDialog.title`
+  - test ids set: `download-dialog`, `download-main`, `download-caption`, `download-soon`
 - `components/EmbeddedLink.tsx`
   - styles: `pages/pages.module.css`, `components/ui.module.css`
   - used by: `pages/BridgePage.tsx`
@@ -209,24 +209,24 @@ For every component, page, hook, service and library module: its style file, who
 - `components/Layout.tsx`
   - styles: `components/Layout.module.css`
   - used by: `pages/AgentsPage.tsx`, `pages/BridgePage.tsx`, `pages/CasesPage.tsx`, `pages/ChatsPage.tsx`, `pages/ConnectPage.tsx`, `pages/DevelopersPage.tsx`, `pages/HomePage.tsx`, `pages/NotFoundPage.tsx`, `pages/PrivacyPage.tsx`, `pages/ResponsibleUsePage.tsx`, `pages/SharedPage.tsx`
-  - messages: `brand.full`, `footer.madeWith`, `nav.byPassworkShort`, `nav.cases`, `nav.closeMenu`, `nav.developers`, `nav.download`, `nav.home`, `nav.main`, `nav.menu`, `nav.source`, `nav.sourceLabel` and 3 more
+  - messages: `brand.full`, `footer.madeWith`, `nav.agents`, `nav.byPassworkShort`, `nav.cases`, `nav.closeMenu`, `nav.developers`, `nav.download`, `nav.home`, `nav.main`, `nav.menu`, `nav.responsible` and 3 more
   - test ids set: `phone-menu`, `header-app`, `menu-button`, `source-link`, `made-by`
 - `components/LinkOptions.tsx`
   - styles: `components/linkOptions.module.css`
   - used by: `components/AppSettings.tsx`, `components/PlacePicker.tsx`, `pages/HomePage.tsx`
   - tests: `web/test/offlineChat.test.tsx`
-  - messages: `linkOptions.offline`, `linkOptions.offlineHint`, `linkOptions.offlineShort`, `common.devices`, `common.views`, `linkOptions.devices`, `linkOptions.expiresIn`, `linkOptions.panel`, `linkOptions.views`
+  - messages: `common.devices`, `common.views`, `linkOptions.devices`, `linkOptions.expiresIn`, `linkOptions.offline`, `linkOptions.offlineHint`, `linkOptions.offlineShort`, `linkOptions.panel`, `linkOptions.views`
   - test ids set: `options`, `options-panel`, `offline-option`
 - `components/LocationCard.tsx`
   - styles: `components/LocationCard.module.css`
   - used by: `components/ChatMessage.tsx`
-  - messages: `location.title`, `location.accuracy`, `location.openGoogle`, `location.showMap`, `location.hideMap`, `location.mapTitle`, `location.expand`
+  - messages: `location.accuracy`, `location.expand`, `location.hideMap`, `location.mapTitle`, `location.openGoogle`, `location.showMap`, `location.title`
   - test ids set: `location-card`, `location-map`, `location-expand`, `location-tile`, `location-toggle`, `location-open`
 - `components/LocationMap.tsx`
   - styles: `components/LocationMap.module.css`
   - used by: `components/LocationCard.tsx`
   - tests: `web/test/windowFocusOnce.test.tsx`
-  - messages: `location.title`, `location.openGoogle`, `location.mapTitle`, `location.closeMap`, `location.fullTitle`, `location.zoom`, `location.zoomIn`, `location.zoomOut`
+  - messages: `location.closeMap`, `location.fullTitle`, `location.mapTitle`, `location.openGoogle`, `location.title`, `location.zoom`, `location.zoomIn`, `location.zoomOut`
   - test ids set: `location-full`, `location-full-open`, `location-full-close`, `location-full-map`, `location-zoom-in`, `location-zoom-out`
 - `components/MetaLine.tsx`
   - styles: `components/MetaLine.module.css`
@@ -271,7 +271,7 @@ For every component, page, hook, service and library module: its style file, who
 - `components/PlacePicker.tsx`
   - styles: `components/PlacePicker.module.css`
   - used by: `components/ChatView.tsx`
-  - messages: `chatView.locationDenied`, `chatView.locationUnavailable`, `placePicker.label`, `placePicker.here`, `placePicker.typed`, `placePicker.hereNote`, `placePicker.useHere`, `placePicker.locating`, `placePicker.coordinates`, `placePicker.add`, `placePicker.typedNote`, `placePicker.invalid`
+  - messages: `chatView.locationDenied`, `chatView.locationUnavailable`, `placePicker.add`, `placePicker.coordinates`, `placePicker.here`, `placePicker.hereNote`, `placePicker.invalid`, `placePicker.label`, `placePicker.locating`, `placePicker.typed`, `placePicker.typedNote`, `placePicker.useHere`
   - test ids set: `place-picker`, `place-here`, `place-input`, `place-add`
 - `components/PublicLink.tsx`
   - used by: `components/HowBridgeWorks.tsx`, `components/Layout.tsx`, `pages/CasesPage.tsx`, `pages/DevelopersPage.tsx`, `pages/PrivacyPage.tsx`, `pages/ResponsibleUsePage.tsx`
@@ -286,11 +286,11 @@ For every component, page, hook, service and library module: its style file, who
   - styles: `components/QuickSendSettings.module.css`, `components/ui.module.css`
   - used by: `components/AppSettings.tsx`
   - tests: `web/test/quickSend.test.tsx`
-  - messages: `quickSendSettings.allow`, `quickSendSettings.canRead`, `quickSendSettings.chatHint`, `quickSendSettings.chatLabel`, `quickSendSettings.intro`, `quickSendSettings.loginApprove`, `quickSendSettings.loginHint`, `quickSendSettings.loginLabel`, `quickSendSettings.menuBarHint`, `quickSendSettings.menuBarLabel`, `quickSendSettings.noAccessibility`, `quickSendSettings.sendHint` and 3 more
-  - test ids set: `quick-send-settings`, `quick-send-accessibility`, `quick-send-menubar`, `quick-send-login`
+  - messages: `quickSendSettings.allow`, `quickSendSettings.canRead`, `quickSendSettings.chatHint`, `quickSendSettings.chatLabel`, `quickSendSettings.dockHint`, `quickSendSettings.dockLabel`, `quickSendSettings.intro`, `quickSendSettings.loginApprove`, `quickSendSettings.loginHint`, `quickSendSettings.loginLabel`, `quickSendSettings.menuBarHint`, `quickSendSettings.menuBarLabel` and 6 more
+  - test ids set: `quick-send-settings`, `quick-send-accessibility`, `quick-send-menubar`, `quick-send-dock`, `quick-send-login`
 - `components/ScanButton.tsx`
   - used by: `components/AppSettings.tsx`
-  - messages: `scan.title`, `scan.denied`, `scan.unavailable`, `scan.notBridge`
+  - messages: `scan.denied`, `scan.notBridge`, `scan.title`, `scan.unavailable`
   - test ids set: `testId`
 - `components/SealedSecret.tsx`
   - styles: `pages/BridgePage.module.css`, `pages/pages.module.css`, `components/SecretView.module.css`
@@ -344,7 +344,7 @@ For every component, page, hook, service and library module: its style file, who
   - styles: `components/SharedList.module.css`
   - used by: `pages/HomePage.tsx`, `pages/SharedPage.tsx`
   - tests: `web/test/shared.test.tsx`
-  - messages: `shared.linksTitle`, `shared.chatsTitle`, `shared.linksHeading`, `shared.chatsHeading`, `shared.password`, `shared.file`, `shared.chat`, `shared.views`, `shared.viewsLeft`, `shared.metaLink`, `shared.metaChat`, `shared.metaChatOffline` and 17 more
+  - messages: `shared.chat`, `shared.chatsHeading`, `shared.chatsTitle`, `shared.emptyText`, `shared.emptyTitle`, `shared.end`, `shared.endAria`, `shared.endConfirm`, `shared.endFailed`, `shared.endText`, `shared.endTitle`, `shared.ended` and 17 more
   - test ids set: `chat`, `shared-empty`, `shared-list`
 - `components/ShortcutBlock.tsx`
   - styles: `components/QuickSendSettings.module.css`, `components/ui.module.css`
@@ -372,7 +372,7 @@ For every component, page, hook, service and library module: its style file, who
   - test ids set: `window-privacy-settings`, `window-privacy-switch`
 - `components/appLinks.ts`
   - used by: `components/DownloadDialog.tsx`
-  - messages: `appLinks.downloadMac`, `appLinks.iosName`, `appLinks.iosRequires`, `appLinks.macRequires`
+  - messages: `appLinks.installStore`, `appLinks.ipadRequires`, `appLinks.iphoneRequires`, `appLinks.macRequires`
 - `components/characters.ts`
   - used by: `components/Avatar.tsx`
   - tests: `web/test/characters.test.ts`
@@ -494,7 +494,7 @@ For every component, page, hook, service and library module: its style file, who
 - `lib/format.ts`
   - used by: `components/ChatDetails.tsx`, `components/ChatMessage.tsx`, `components/ChatView.tsx`, `components/LinkOptions.tsx`, `components/MetaLine.tsx`, `components/SealedSecret.tsx`, `components/SecretForm.tsx`, `components/SecretView.tsx`, `components/ShareCodePanel.tsx`, `components/SharedList.tsx`, `hooks/useSecretDraft.ts`, `lib/quickSend.ts`, `pages/ChatsPage.tsx`
   - tests: `web/test/lib.test.ts`
-  - messages: `format.countdownDays`, `format.daysAgo`, `format.hoursAgo`, `format.justNow`, `format.minAgo`, `format.ttl10min`, `format.ttl1day`, `format.ttl1hour`, `format.ttl3days`, `shared.days`, `shared.hoursMinutes`, `shared.minutes` and 1 more
+  - messages: `format.countdownDays`, `format.daysAgo`, `format.hoursAgo`, `format.justNow`, `format.minAgo`, `format.ttl10min`, `format.ttl1day`, `format.ttl1hour`, `format.ttl3days`, `shared.days`, `shared.hoursMinutes`, `shared.lessThanMinute` and 1 more
 - `lib/haptics.ts`
   - used by: `components/Toast.tsx`, `lib/clipboard.ts`, `main.tsx`
   - tests: `web/test/nativeFeel.test.ts`
@@ -713,7 +713,7 @@ A token is changed in both themes (light and dark blocks) and the users are chec
 - `--paper`: `components/Home.module.css`, `components/LanguagePicker.module.css`, `components/Layout.module.css`, `components/LocationCard.module.css`, `components/LocationMap.module.css`, `components/OpenGate.module.css`, `components/PlacePicker.module.css`, `components/QuickSendSettings.module.css`, `components/SecretView.module.css`, `components/Select.module.css`, `components/Share.module.css`, `components/SharedList.module.css`, `components/chat.module.css`, `components/how.module.css`, `components/linkOptions.module.css`, `components/nearby.module.css`, `components/offlineCopyNote.module.css`, `components/passwordPlate.module.css`, `components/popover.module.css`, `components/ui.module.css`, `pages/CasesHero.module.css`, `pages/CasesPage.module.css`, `pages/ChatsPage.module.css`, `pages/ConnectPage.module.css`, `pages/DevelopersPage.module.css`, `pages/ResponsibleUsePage.module.css`, `pages/pages.module.css`
 - `--paper-2`: `components/Home.module.css`, `components/Layout.module.css`, `components/LocationCard.module.css`, `components/LocationMap.module.css`, `components/OpenGate.module.css`, `components/PlacePicker.module.css`, `components/SecretView.module.css`, `components/Share.module.css`, `components/SharedList.module.css`, `components/chat.module.css`, `components/how.module.css`, `components/linkOptions.module.css`, `components/nearby.module.css`, `components/popover.module.css`, `pages/CasesHero.module.css`, `pages/CasesPage.module.css`, `pages/ChatsPage.module.css`, `pages/DevelopersPage.module.css`, `pages/pages.module.css`
 - `--radius-card`: `pages/pages.module.css`
-- `--radius-control`: `components/Layout.module.css`, `components/Select.module.css`, `components/Share.module.css`, `components/linkOptions.module.css`, `components/ui.module.css`, `pages/ConnectPage.module.css`, `styles/global.css`
+- `--radius-control`: `components/Select.module.css`, `components/Share.module.css`, `components/linkOptions.module.css`, `components/ui.module.css`, `pages/ConnectPage.module.css`, `styles/global.css`
 - `--radius-field`: `components/Home.module.css`, `components/SecretView.module.css`
 - `--radius-pill`: `components/Layout.module.css`, `components/Select.module.css`, `pages/DevelopersPage.module.css`
 - `--red`: `components/Layout.module.css`, `components/PlacePicker.module.css`, `components/QuickSendSettings.module.css`, `components/SecretView.module.css`, `components/Share.module.css`, `components/SharedList.module.css`, `components/chat.module.css`, `components/ui.module.css`, `pages/DevelopersPage.module.css`, `pages/pages.module.css`
@@ -823,10 +823,11 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 
 ### appLinks
 
-- `appLinks.downloadMac`: `components/appLinks.ts`
-- `appLinks.iosName`: `components/appLinks.ts`
-- `appLinks.iosRequires`: `components/appLinks.ts`
+- `appLinks.installStore`: `components/appLinks.ts`
+- `appLinks.ipadRequires`: `components/appLinks.ts`
+- `appLinks.iphoneRequires`: `components/appLinks.ts`
 - `appLinks.macRequires`: `components/appLinks.ts`
+- `appLinks.otherPlatforms`: `components/DownloadDialog.tsx`
 
 ### backButton
 
@@ -889,6 +890,7 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 - `cases.decline`: `pages/CasesPage.tsx`
 - `cases.devText`: `pages/CasesPage.tsx`
 - `cases.devTitle`: `pages/CasesPage.tsx`
+- `cases.docTitle`: `pages/CasesPage.tsx`
 - `cases.erasedIn`: `pages/CasesPage.tsx`
 - `cases.expiresIn`: `pages/CasesPage.tsx`
 - `cases.gotIt`: `pages/CasesPage.tsx`
@@ -929,7 +931,6 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 - `cases.title`: `pages/CasesPage.tsx`
 - `cases.vpnPlease`: `pages/CasesPage.tsx`
 - `cases.wantsToSend`: `pages/CasesPage.tsx`
-- `cases.docTitle`: `pages/CasesPage.tsx`
 
 ### chatCopied
 
@@ -979,10 +980,6 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 ### chatView
 
 - `chatView.attach`: `components/ChatView.tsx`
-- `chatView.shareLocation`: `components/ChatView.tsx`
-- `chatView.locationDenied`: `components/PlacePicker.tsx`
-- `chatView.locationUnavailable`: `components/PlacePicker.tsx`
-- `chatView.removeLocation`: `components/ChatView.tsx`
 - `chatView.backBridge`: `components/ChatView.tsx`
 - `chatView.backStart`: `components/ChatView.tsx`
 - `chatView.chooseFile`: `components/ChatView.tsx`
@@ -994,6 +991,8 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 - `chatView.fileTooLarge`: `components/ChatView.tsx`
 - `chatView.guestTopic`: `components/ChatView.tsx`
 - `chatView.hideMessages`: `components/ChatView.tsx`
+- `chatView.locationDenied`: `components/PlacePicker.tsx`
+- `chatView.locationUnavailable`: `components/PlacePicker.tsx`
 - `chatView.messageLabel`: `components/ChatView.tsx`
 - `chatView.messages`: `components/ChatView.tsx`
 - `chatView.offline`: `components/ChatView.tsx`
@@ -1001,11 +1000,13 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 - `chatView.placeholderFile`: `components/ChatView.tsx`
 - `chatView.placeholderPerson`: `components/ChatView.tsx`
 - `chatView.removeFile`: `components/ChatView.tsx`
+- `chatView.removeLocation`: `components/ChatView.tsx`
 - `chatView.sendFailed`: `components/ChatView.tsx`
 - `chatView.sending`: `components/ChatView.tsx`
 - `chatView.sendingFile`: `components/ChatView.tsx`
 - `chatView.shareChannel`: `components/ChatView.tsx`
 - `chatView.shareChat`: `components/ChatView.tsx`
+- `chatView.shareLocation`: `components/ChatView.tsx`
 - `chatView.showMessages`: `components/ChatView.tsx`
 - `chatView.textTooLarge`: `components/ChatView.tsx`
 - `chatView.titleChat`: `components/ChatView.tsx`
@@ -1017,19 +1018,19 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 
 ### chats
 
-- `chats.title`: `pages/ChatsPage.tsx`
-- `chats.docTitle`: `pages/ChatsPage.tsx`
-- `chats.keptTitle`: `pages/ChatsPage.tsx`
-- `chats.linkTitle`: `pages/ChatsPage.tsx`
-- `chats.offline`: `pages/ChatsPage.tsx`
 - `chats.byYou`: `pages/ChatsPage.tsx`
-- `chats.joined`: `pages/ChatsPage.tsx`
-- `chats.fromLink`: `pages/ChatsPage.tsx`
-- `chats.left`: `pages/ChatsPage.tsx`
-- `chats.noConnection`: `pages/ChatsPage.tsx`
-- `chats.linkNote`: `pages/ChatsPage.tsx`
-- `chats.emptyTitle`: `pages/ChatsPage.tsx`
+- `chats.docTitle`: `pages/ChatsPage.tsx`
 - `chats.emptyText`: `pages/ChatsPage.tsx`
+- `chats.emptyTitle`: `pages/ChatsPage.tsx`
+- `chats.fromLink`: `pages/ChatsPage.tsx`
+- `chats.joined`: `pages/ChatsPage.tsx`
+- `chats.keptTitle`: `pages/ChatsPage.tsx`
+- `chats.left`: `pages/ChatsPage.tsx`
+- `chats.linkNote`: `pages/ChatsPage.tsx`
+- `chats.linkTitle`: `pages/ChatsPage.tsx`
+- `chats.noConnection`: `pages/ChatsPage.tsx`
+- `chats.offline`: `pages/ChatsPage.tsx`
+- `chats.title`: `pages/ChatsPage.tsx`
 
 ### common
 
@@ -1158,11 +1159,6 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 - `downloadDialog.soon`: `components/DownloadDialog.tsx`
 - `downloadDialog.text`: `components/DownloadDialog.tsx`
 - `downloadDialog.title`: `components/DownloadDialog.tsx`
-- `downloadDialog.mac`: `components/DownloadDialog.tsx`
-- `downloadDialog.download`: `components/DownloadDialog.tsx`
-- `downloadDialog.windows`: `components/DownloadDialog.tsx`
-- `downloadDialog.linux`: `components/DownloadDialog.tsx`
-- `downloadDialog.android`: `components/DownloadDialog.tsx`
 
 ### embeddedLink
 
@@ -1450,25 +1446,25 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 
 ### linkOptions
 
+- `linkOptions.devices`: `components/LinkOptions.tsx`
+- `linkOptions.expiresIn`: `components/LinkOptions.tsx`
 - `linkOptions.offline`: `components/LinkOptions.tsx`
 - `linkOptions.offlineHint`: `components/LinkOptions.tsx`
 - `linkOptions.offlineShort`: `components/LinkOptions.tsx`
-- `linkOptions.devices`: `components/LinkOptions.tsx`
-- `linkOptions.expiresIn`: `components/LinkOptions.tsx`
 - `linkOptions.panel`: `components/LinkOptions.tsx`
 - `linkOptions.views`: `components/LinkOptions.tsx`
 
 ### location
 
-- `location.title`: `components/ChatView.tsx`, `components/LocationCard.tsx`, `components/LocationMap.tsx`
 - `location.accuracy`: `components/LocationCard.tsx`
-- `location.openGoogle`: `components/LocationCard.tsx`, `components/LocationMap.tsx`
-- `location.showMap`: `components/LocationCard.tsx`
+- `location.closeMap`: `components/LocationMap.tsx`
+- `location.expand`: `components/LocationCard.tsx`
+- `location.fullTitle`: `components/LocationMap.tsx`
 - `location.hideMap`: `components/LocationCard.tsx`
 - `location.mapTitle`: `components/LocationCard.tsx`, `components/LocationMap.tsx`
-- `location.expand`: `components/LocationCard.tsx`
-- `location.closeMap`: `components/LocationMap.tsx`
-- `location.fullTitle`: `components/LocationMap.tsx`
+- `location.openGoogle`: `components/LocationCard.tsx`, `components/LocationMap.tsx`
+- `location.showMap`: `components/LocationCard.tsx`
+- `location.title`: `components/ChatView.tsx`, `components/LocationCard.tsx`, `components/LocationMap.tsx`
 - `location.zoom`: `components/LocationMap.tsx`
 - `location.zoomIn`: `components/LocationMap.tsx`
 - `location.zoomOut`: `components/LocationMap.tsx`
@@ -1485,6 +1481,7 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 
 ### nav
 
+- `nav.agents`: `components/Layout.tsx`, `pages/AgentsPage.tsx`, `pages/DevelopersPage.tsx`
 - `nav.byPassworkShort`: `components/Layout.tsx`
 - `nav.cases`: `components/Layout.tsx`, `pages/CasesPage.tsx`
 - `nav.closeMenu`: `components/Layout.tsx`
@@ -1493,10 +1490,9 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 - `nav.home`: `components/Layout.tsx`
 - `nav.main`: `components/Layout.tsx`
 - `nav.menu`: `components/Layout.tsx`
+- `nav.responsible`: `components/Layout.tsx`
 - `nav.source`: `components/Layout.tsx`
 - `nav.sourceLabel`: `components/Layout.tsx`
-- `nav.responsible`: `components/Layout.tsx`
-- `nav.agents`: `components/Layout.tsx`, `pages/AgentsPage.tsx`, `pages/DevelopersPage.tsx`
 
 ### nearby
 
@@ -1588,58 +1584,58 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 
 ### placePicker
 
-- `placePicker.label`: `components/PlacePicker.tsx`
-- `placePicker.here`: `components/PlacePicker.tsx`
-- `placePicker.typed`: `components/PlacePicker.tsx`
-- `placePicker.hereNote`: `components/PlacePicker.tsx`
-- `placePicker.useHere`: `components/PlacePicker.tsx`
-- `placePicker.locating`: `components/PlacePicker.tsx`
-- `placePicker.coordinates`: `components/PlacePicker.tsx`
 - `placePicker.add`: `components/PlacePicker.tsx`
-- `placePicker.typedNote`: `components/PlacePicker.tsx`
+- `placePicker.coordinates`: `components/PlacePicker.tsx`
+- `placePicker.here`: `components/PlacePicker.tsx`
+- `placePicker.hereNote`: `components/PlacePicker.tsx`
 - `placePicker.invalid`: `components/PlacePicker.tsx`
+- `placePicker.label`: `components/PlacePicker.tsx`
+- `placePicker.locating`: `components/PlacePicker.tsx`
+- `placePicker.typed`: `components/PlacePicker.tsx`
+- `placePicker.typedNote`: `components/PlacePicker.tsx`
+- `placePicker.useHere`: `components/PlacePicker.tsx`
 
 ### privacy
 
-- `privacy.docTitle`: `pages/PrivacyPage.tsx`
-- `privacy.eyebrow`: `pages/PrivacyPage.tsx`
-- `privacy.title`: `pages/PrivacyPage.tsx`
-- `privacy.lead`: `pages/PrivacyPage.tsx`
-- `privacy.whoTitle`: `pages/PrivacyPage.tsx`
-- `privacy.whoP1`: `pages/PrivacyPage.tsx`
-- `privacy.collectTitle`: `pages/PrivacyPage.tsx`
+- `privacy.basisP1`: `pages/PrivacyPage.tsx`
+- `privacy.basisTitle`: `pages/PrivacyPage.tsx`
+- `privacy.childrenP1`: `pages/PrivacyPage.tsx`
+- `privacy.childrenTitle`: `pages/PrivacyPage.tsx`
 - `privacy.collectP1`: `pages/PrivacyPage.tsx`
 - `privacy.collectP2`: `pages/PrivacyPage.tsx`
-- `privacy.sentTitle`: `pages/PrivacyPage.tsx`
-- `privacy.sentP1`: `pages/PrivacyPage.tsx`
-- `privacy.sentP2`: `pages/PrivacyPage.tsx`
-- `privacy.serverTitle`: `pages/PrivacyPage.tsx`
-- `privacy.serverP1`: `pages/PrivacyPage.tsx`
-- `privacy.serverI1`: `pages/PrivacyPage.tsx`
-- `privacy.serverI2`: `pages/PrivacyPage.tsx`
-- `privacy.serverI3`: `pages/PrivacyPage.tsx`
-- `privacy.othersTitle`: `pages/PrivacyPage.tsx`
-- `privacy.othersP1`: `pages/PrivacyPage.tsx`
+- `privacy.collectTitle`: `pages/PrivacyPage.tsx`
+- `privacy.contactP1`: `pages/PrivacyPage.tsx`
+- `privacy.contactP2`: `pages/PrivacyPage.tsx`
+- `privacy.contactTitle`: `pages/PrivacyPage.tsx`
+- `privacy.deviceP1`: `pages/PrivacyPage.tsx`
+- `privacy.deviceTitle`: `pages/PrivacyPage.tsx`
+- `privacy.docTitle`: `pages/PrivacyPage.tsx`
+- `privacy.eyebrow`: `pages/PrivacyPage.tsx`
+- `privacy.keepP1`: `pages/PrivacyPage.tsx`
+- `privacy.keepTitle`: `pages/PrivacyPage.tsx`
+- `privacy.lead`: `pages/PrivacyPage.tsx`
 - `privacy.othersI1`: `pages/PrivacyPage.tsx`
 - `privacy.othersI2`: `pages/PrivacyPage.tsx`
 - `privacy.othersI3`: `pages/PrivacyPage.tsx`
-- `privacy.basisTitle`: `pages/PrivacyPage.tsx`
-- `privacy.basisP1`: `pages/PrivacyPage.tsx`
-- `privacy.keepTitle`: `pages/PrivacyPage.tsx`
-- `privacy.keepP1`: `pages/PrivacyPage.tsx`
-- `privacy.deviceTitle`: `pages/PrivacyPage.tsx`
-- `privacy.deviceP1`: `pages/PrivacyPage.tsx`
-- `privacy.permissionsTitle`: `pages/PrivacyPage.tsx`
-- `privacy.permissionsP1`: `pages/PrivacyPage.tsx`
-- `privacy.ownServerTitle`: `pages/PrivacyPage.tsx`
+- `privacy.othersP1`: `pages/PrivacyPage.tsx`
+- `privacy.othersTitle`: `pages/PrivacyPage.tsx`
 - `privacy.ownServerP1`: `pages/PrivacyPage.tsx`
-- `privacy.childrenTitle`: `pages/PrivacyPage.tsx`
-- `privacy.childrenP1`: `pages/PrivacyPage.tsx`
-- `privacy.rightsTitle`: `pages/PrivacyPage.tsx`
+- `privacy.ownServerTitle`: `pages/PrivacyPage.tsx`
+- `privacy.permissionsP1`: `pages/PrivacyPage.tsx`
+- `privacy.permissionsTitle`: `pages/PrivacyPage.tsx`
 - `privacy.rightsP1`: `pages/PrivacyPage.tsx`
-- `privacy.contactTitle`: `pages/PrivacyPage.tsx`
-- `privacy.contactP1`: `pages/PrivacyPage.tsx`
-- `privacy.contactP2`: `pages/PrivacyPage.tsx`
+- `privacy.rightsTitle`: `pages/PrivacyPage.tsx`
+- `privacy.sentP1`: `pages/PrivacyPage.tsx`
+- `privacy.sentP2`: `pages/PrivacyPage.tsx`
+- `privacy.sentTitle`: `pages/PrivacyPage.tsx`
+- `privacy.serverI1`: `pages/PrivacyPage.tsx`
+- `privacy.serverI2`: `pages/PrivacyPage.tsx`
+- `privacy.serverI3`: `pages/PrivacyPage.tsx`
+- `privacy.serverP1`: `pages/PrivacyPage.tsx`
+- `privacy.serverTitle`: `pages/PrivacyPage.tsx`
+- `privacy.title`: `pages/PrivacyPage.tsx`
+- `privacy.whoP1`: `pages/PrivacyPage.tsx`
+- `privacy.whoTitle`: `pages/PrivacyPage.tsx`
 
 ### quickSend
 
@@ -1655,12 +1651,15 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 - `quickSendSettings.canRead`: `components/QuickSendSettings.tsx`
 - `quickSendSettings.chatHint`: `components/QuickSendSettings.tsx`
 - `quickSendSettings.chatLabel`: `components/QuickSendSettings.tsx`
+- `quickSendSettings.dockHint`: `components/QuickSendSettings.tsx`
+- `quickSendSettings.dockLabel`: `components/QuickSendSettings.tsx`
 - `quickSendSettings.intro`: `components/QuickSendSettings.tsx`
 - `quickSendSettings.loginApprove`: `components/QuickSendSettings.tsx`
 - `quickSendSettings.loginHint`: `components/QuickSendSettings.tsx`
 - `quickSendSettings.loginLabel`: `components/QuickSendSettings.tsx`
 - `quickSendSettings.menuBarHint`: `components/QuickSendSettings.tsx`
 - `quickSendSettings.menuBarLabel`: `components/QuickSendSettings.tsx`
+- `quickSendSettings.menuBarLocked`: `components/QuickSendSettings.tsx`
 - `quickSendSettings.noAccessibility`: `components/QuickSendSettings.tsx`
 - `quickSendSettings.sendHint`: `components/QuickSendSettings.tsx`
 - `quickSendSettings.sendLabel`: `components/QuickSendSettings.tsx`
@@ -1669,64 +1668,64 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 
 ### responsible
 
+- `responsible.back`: `pages/PrivacyPage.tsx`, `pages/ResponsibleUsePage.tsx`
+- `responsible.can1`: `pages/ResponsibleUsePage.tsx`
+- `responsible.can2`: `pages/ResponsibleUsePage.tsx`
+- `responsible.can3`: `pages/ResponsibleUsePage.tsx`
+- `responsible.canTitle`: `pages/ResponsibleUsePage.tsx`
+- `responsible.cannot1`: `pages/ResponsibleUsePage.tsx`
+- `responsible.cannot2`: `pages/ResponsibleUsePage.tsx`
+- `responsible.cannot3`: `pages/ResponsibleUsePage.tsx`
+- `responsible.cannotTitle`: `pages/ResponsibleUsePage.tsx`
 - `responsible.docTitle`: `pages/ResponsibleUsePage.tsx`
 - `responsible.eyebrow`: `pages/ResponsibleUsePage.tsx`
-- `responsible.title`: `pages/ResponsibleUsePage.tsx`
+- `responsible.glance1Text`: `pages/ResponsibleUsePage.tsx`
+- `responsible.glance1Title`: `pages/ResponsibleUsePage.tsx`
+- `responsible.glance2Text`: `pages/ResponsibleUsePage.tsx`
+- `responsible.glance2Title`: `pages/ResponsibleUsePage.tsx`
+- `responsible.glance3Text`: `pages/ResponsibleUsePage.tsx`
+- `responsible.glance3Title`: `pages/ResponsibleUsePage.tsx`
+- `responsible.glanceLabel`: `pages/ResponsibleUsePage.tsx`
 - `responsible.lead`: `pages/ResponsibleUsePage.tsx`
 - `responsible.report`: `pages/ResponsibleUsePage.tsx`
-- `responsible.back`: `pages/PrivacyPage.tsx`, `pages/ResponsibleUsePage.tsx`
-- `responsible.glanceLabel`: `pages/ResponsibleUsePage.tsx`
-- `responsible.glance1Title`: `pages/ResponsibleUsePage.tsx`
-- `responsible.glance1Text`: `pages/ResponsibleUsePage.tsx`
-- `responsible.glance2Title`: `pages/ResponsibleUsePage.tsx`
-- `responsible.glance2Text`: `pages/ResponsibleUsePage.tsx`
-- `responsible.glance3Title`: `pages/ResponsibleUsePage.tsx`
-- `responsible.glance3Text`: `pages/ResponsibleUsePage.tsx`
-- `responsible.s1Title`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s1P1`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s1P2`: `pages/ResponsibleUsePage.tsx`
-- `responsible.s2Title`: `pages/ResponsibleUsePage.tsx`
-- `responsible.s2P1`: `pages/ResponsibleUsePage.tsx`
+- `responsible.s1Title`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s2I1`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s2I2`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s2I3`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s2I4`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s2I5`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s2I6`: `pages/ResponsibleUsePage.tsx`
+- `responsible.s2P1`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s2P2`: `pages/ResponsibleUsePage.tsx`
-- `responsible.s3Title`: `pages/ResponsibleUsePage.tsx`
+- `responsible.s2Title`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s3P1`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s3P2`: `pages/ResponsibleUsePage.tsx`
-- `responsible.s4Title`: `pages/ResponsibleUsePage.tsx`
+- `responsible.s3Title`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s4P1`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s4P2`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s4P3`: `pages/ResponsibleUsePage.tsx`
-- `responsible.s5Title`: `pages/ResponsibleUsePage.tsx`
-- `responsible.cannotTitle`: `pages/ResponsibleUsePage.tsx`
-- `responsible.cannot1`: `pages/ResponsibleUsePage.tsx`
-- `responsible.cannot2`: `pages/ResponsibleUsePage.tsx`
-- `responsible.cannot3`: `pages/ResponsibleUsePage.tsx`
-- `responsible.canTitle`: `pages/ResponsibleUsePage.tsx`
-- `responsible.can1`: `pages/ResponsibleUsePage.tsx`
-- `responsible.can2`: `pages/ResponsibleUsePage.tsx`
-- `responsible.can3`: `pages/ResponsibleUsePage.tsx`
+- `responsible.s4Title`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s5P1`: `pages/ResponsibleUsePage.tsx`
-- `responsible.s6Title`: `pages/ResponsibleUsePage.tsx`
+- `responsible.s5Title`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s6P1`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s6P2`: `pages/ResponsibleUsePage.tsx`
-- `responsible.s7Title`: `pages/ResponsibleUsePage.tsx`
+- `responsible.s6Title`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s7P1`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s7P2`: `pages/ResponsibleUsePage.tsx`
-- `responsible.s8Title`: `pages/ResponsibleUsePage.tsx`
+- `responsible.s7Title`: `pages/ResponsibleUsePage.tsx`
 - `responsible.s8P1`: `pages/ResponsibleUsePage.tsx`
+- `responsible.s8Title`: `pages/ResponsibleUsePage.tsx`
+- `responsible.title`: `pages/ResponsibleUsePage.tsx`
 - `responsible.updated`: `pages/PrivacyPage.tsx`, `pages/ResponsibleUsePage.tsx`
 
 ### scan
 
-- `scan.title`: `components/ScanButton.tsx`
 - `scan.denied`: `components/ScanButton.tsx`
-- `scan.unavailable`: `components/ScanButton.tsx`
 - `scan.notBridge`: `components/ScanButton.tsx`
+- `scan.title`: `components/ScanButton.tsx`
+- `scan.unavailable`: `components/ScanButton.tsx`
 
 ### sealedSecret
 
@@ -1856,43 +1855,43 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 
 ### shared
 
-- `shared.title`: `components/AppSettings.tsx`, `pages/SharedPage.tsx`
-- `shared.docTitle`: `pages/SharedPage.tsx`
-- `shared.linksTitle`: `components/SharedList.tsx`
-- `shared.chatsTitle`: `components/SharedList.tsx`
-- `shared.linksHeading`: `components/SharedList.tsx`
-- `shared.chatsHeading`: `components/SharedList.tsx`
-- `shared.password`: `components/SharedList.tsx`
-- `shared.file`: `components/SharedList.tsx`
 - `shared.chat`: `components/SharedList.tsx`
-- `shared.views`: `components/SharedList.tsx`
-- `shared.viewsLeft`: `components/SharedList.tsx`
-- `shared.metaLink`: `components/SharedList.tsx`
+- `shared.chatsHeading`: `components/SharedList.tsx`
+- `shared.chatsTitle`: `components/SharedList.tsx`
+- `shared.days`: `lib/format.ts`
+- `shared.docTitle`: `pages/SharedPage.tsx`
+- `shared.emptyText`: `components/SharedList.tsx`, `pages/SharedPage.tsx`
+- `shared.emptyTitle`: `components/SharedList.tsx`, `pages/SharedPage.tsx`
+- `shared.end`: `components/SharedList.tsx`
+- `shared.endAria`: `components/SharedList.tsx`
+- `shared.endConfirm`: `components/SharedList.tsx`
+- `shared.endFailed`: `components/SharedList.tsx`
+- `shared.endText`: `components/SharedList.tsx`
+- `shared.endTitle`: `components/SharedList.tsx`
+- `shared.ended`: `components/SharedList.tsx`
+- `shared.file`: `components/SharedList.tsx`
+- `shared.hoursMinutes`: `lib/format.ts`
+- `shared.joinedHeading`: `pages/SharedPage.tsx`
+- `shared.lessThanMinute`: `lib/format.ts`
+- `shared.line`: `components/SharedLine.tsx`
+- `shared.linksHeading`: `components/SharedList.tsx`
+- `shared.linksTitle`: `components/SharedList.tsx`
 - `shared.metaChat`: `components/SharedList.tsx`
 - `shared.metaChatOffline`: `components/SharedList.tsx`
-- `shared.days`: `lib/format.ts`
-- `shared.hoursMinutes`: `lib/format.ts`
+- `shared.metaLink`: `components/SharedList.tsx`
 - `shared.minutes`: `lib/format.ts`
-- `shared.lessThanMinute`: `lib/format.ts`
-- `shared.revoke`: `components/SharedList.tsx`
-- `shared.end`: `components/SharedList.tsx`
-- `shared.revokeAria`: `components/SharedList.tsx`
-- `shared.endAria`: `components/SharedList.tsx`
-- `shared.revokeTitle`: `components/SharedList.tsx`
-- `shared.revokeText`: `components/SharedList.tsx`
-- `shared.revokeConfirm`: `components/SharedList.tsx`
-- `shared.endTitle`: `components/SharedList.tsx`
-- `shared.endText`: `components/SharedList.tsx`
-- `shared.endConfirm`: `components/SharedList.tsx`
-- `shared.revoked`: `components/SharedList.tsx`
-- `shared.ended`: `components/SharedList.tsx`
-- `shared.revokeFailed`: `components/SharedList.tsx`
-- `shared.endFailed`: `components/SharedList.tsx`
 - `shared.note`: `components/SharedList.tsx`
-- `shared.emptyTitle`: `components/SharedList.tsx`, `pages/SharedPage.tsx`
-- `shared.emptyText`: `components/SharedList.tsx`, `pages/SharedPage.tsx`
-- `shared.line`: `components/SharedLine.tsx`
-- `shared.joinedHeading`: `pages/SharedPage.tsx`
+- `shared.password`: `components/SharedList.tsx`
+- `shared.revoke`: `components/SharedList.tsx`
+- `shared.revokeAria`: `components/SharedList.tsx`
+- `shared.revokeConfirm`: `components/SharedList.tsx`
+- `shared.revokeFailed`: `components/SharedList.tsx`
+- `shared.revokeText`: `components/SharedList.tsx`
+- `shared.revokeTitle`: `components/SharedList.tsx`
+- `shared.revoked`: `components/SharedList.tsx`
+- `shared.title`: `components/AppSettings.tsx`, `pages/SharedPage.tsx`
+- `shared.views`: `components/SharedList.tsx`
+- `shared.viewsLeft`: `components/SharedList.tsx`
 
 ### shortcutBlock
 
@@ -2036,11 +2035,9 @@ An id set in `web/src` and the tests that read it. Renaming an id changes both.
 - `delete-bridge`: set in `components/ChatView.tsx`, `pages/BridgePage.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/modals.spec.ts`, `web/e2e/safeAreas.spec.ts`
 - `developers-agents`: set in `pages/DevelopersPage.tsx`; read in `web/test/agents.test.tsx`
 - `dot-field`: set in `components/DotField.tsx`; read in `web/test/app.test.tsx`, `web/test/ui.test.tsx`
+- `download-caption`: set in `components/DownloadDialog.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/app.test.tsx`
 - `download-dialog`: set in `components/DownloadDialog.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/modals.spec.ts`, `web/test/windowFocusOnce.test.tsx`
 - `download-hint`: set in `components/SecretView.tsx`; read in `web/test/more.test.tsx`
-- `download-ios`: set in `components/DownloadDialog.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/app.test.tsx`, `web/test/instance.test.tsx`
-- `download-later`: set in `components/DownloadDialog.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/app.test.tsx`
-- `download-mac`: set in `components/DownloadDialog.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/app.test.tsx`, `web/test/instance.test.tsx`
 - `download-main`: set in `components/DownloadDialog.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/app.test.tsx`, `web/test/instance.test.tsx`, `web/test/windowFocusOnce.test.tsx`
 - `download-sealed`: set in `components/SealedSecret.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/more.test.tsx`
 - `download-soon`: set in `components/DownloadDialog.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/app.test.tsx`
@@ -2120,7 +2117,7 @@ An id set in `web/src` and the tests that read it. Renaming an id changes both.
 - `password-note`: set in `components/SecretView.tsx`; read in `web/e2e/bridge.spec.ts`
 - `password-plate`: set in `components/SecretForm.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/duoPanes.spec.ts`, `web/test/app.test.tsx`
 - `password-text`: set in `components/PasswordPlate.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/app.test.tsx`
-- `phone-menu`: set in `components/Layout.tsx`; read in `web/e2e/agents.spec.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/header.spec.ts`, `web/e2e/modals.spec.ts`, `web/test/app.test.tsx`
+- `phone-menu`: set in `components/Layout.tsx`; read in `web/e2e/agents.spec.ts`, `web/e2e/header.spec.ts`, `web/e2e/modals.spec.ts`, `web/test/app.test.tsx`
 - `place-add`: set in `components/PlacePicker.tsx`; read in `web/e2e/chatNative.spec.ts`, `web/e2e/duoMap.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/test/location.test.tsx`
 - `place-chip`: set in `components/ChatView.tsx`; read in `web/e2e/location.spec.ts`, `web/test/location.test.tsx`
 - `place-here`: set in `components/PlacePicker.tsx`; read in `web/e2e/location.spec.ts`, `web/test/location.test.tsx`
@@ -2131,6 +2128,7 @@ An id set in `web/src` and the tests that read it. Renaming an id changes both.
 - `privacy-updated`: set in `pages/PrivacyPage.tsx`; read in `web/test/privacy.test.tsx`
 - `quick-send`: set in `components/QuickSendSettings.tsx`; read in `web/e2e/settingsScroll.spec.ts`, `web/test/quickSend.test.tsx`
 - `quick-send-accessibility`: set in `components/QuickSendSettings.tsx`; read in `web/test/quickSend.test.tsx`
+- `quick-send-dock`: set in `components/QuickSendSettings.tsx`; read in `web/test/quickSend.test.tsx`
 - `quick-send-login`: set in `components/QuickSendSettings.tsx`; read in `web/test/quickSend.test.tsx`
 - `quick-send-menubar`: set in `components/QuickSendSettings.tsx`; read in `web/e2e/settingsScroll.spec.ts`, `web/test/quickSend.test.tsx`
 - `quick-send-settings`: set in `components/QuickSendSettings.tsx`; read in none

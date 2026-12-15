@@ -48,9 +48,18 @@ final class QuickSend {
     // the settings sheet is recording a new shortcut: the old one does nothing meanwhile
     private var recording = false
     /// The icon in the menu bar: on unless the person turned it off (Settings → Show icon in the menu bar).
-    private(set) var menuBarShown = UserDefaults.standard.object(forKey: "menuBar.shown") as? Bool ?? true
+    /// With no Dock icon the menu bar icon is the only way in, so it is on whatever it was set to.
+    private(set) var menuBarShown = (UserDefaults.standard.object(forKey: "menuBar.shown") as? Bool ?? true) || !QuickSend.storedDockShown
     /// Puts the icon in the bar or takes it out (WebController).
     var applyMenuBar: ((Bool) -> Void)?
+    /// Bridge's icon in the Dock: on unless the person turned it off (Settings → Show Bridge in the Dock).
+    private(set) var dockShown = QuickSend.storedDockShown
+    /// What the person chose for the Dock, read before the app has finished launching (AppDelegate).
+    static var storedDockShown: Bool { UserDefaults.standard.object(forKey: "dock.shown") as? Bool ?? true }
+    /// Puts the icon in the Dock or takes it out (the app's activation policy: without it Bridge is a menu bar app).
+    static func applyDock(_ on: Bool) {
+        NSApp.setActivationPolicy(on ? .regular : .accessory)
+    }
 
     private enum Target: String {
         case send, chat
@@ -312,6 +321,7 @@ final class QuickSend {
             "copiesSelection": QuickSendCapture.canCopySelection,
             "login": Self.loginState(),
             "menuBar": menuBarShown,
+            "dock": dockShown,
         ]
         if let problem {
             answer["problem"] = problem
@@ -427,10 +437,25 @@ final class QuickSend {
             if let on = body["on"] as? Bool { setLogin(on) }
             return state()
         case "menuBar":
-            if let on = body["on"] as? Bool {
+            // without a Dock icon the menu bar icon stays: it is the only way to reach the window
+            if let on = body["on"] as? Bool, on || dockShown {
                 menuBarShown = on
                 UserDefaults.standard.set(on, forKey: "menuBar.shown")
                 applyMenuBar?(on)
+            }
+            return state()
+        case "dock":
+            if let on = body["on"] as? Bool {
+                dockShown = on
+                UserDefaults.standard.set(on, forKey: "dock.shown")
+                if !on, !menuBarShown {
+                    menuBarShown = true
+                    UserDefaults.standard.set(true, forKey: "menuBar.shown")
+                    applyMenuBar?(true)
+                }
+                Self.applyDock(on)
+                // the policy change takes the focus away from the window the person is in
+                NSApp.activate(ignoringOtherApps: true)
             }
             return state()
         case "finished":
