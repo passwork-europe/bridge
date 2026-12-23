@@ -227,5 +227,6 @@ The embed allows any parent by default (`frame-ancestors *`), because the point 
 
 - Rate limits, Nearby rooms and the “other network” warning use the client address.
 - The server trusts exactly the number of proxies in `BRIDGE_TRUST_PROXY`.
+- Where the platform keeps its own address at the end of `X-Forwarded-For`, `BRIDGE_CLIENT_IP_HEADER` names the header that holds the visitor (`do-connecting-ip` on DigitalOcean App Platform). The header is believed only with `BRIDGE_TRUST_PROXY`, and only where the platform overwrites it on every request.
 - The shipped nginx configuration restores the real address from Cloudflare's ranges when a request comes through it and otherwise keeps the socket address, and it logs the path without its query.
 - The sample configuration was hardened for both setups; which one is live is the operator's to check.

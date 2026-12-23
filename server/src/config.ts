@@ -3,6 +3,7 @@
 
 import { readFileSync } from 'node:fs';
 
+import { clientIpHeaderFromEnv } from './clientAddress.js';
 import type { ApnsSettings } from './push.js';
 import type { S3Settings } from './storage/s3Blobs.js';
 
@@ -22,6 +23,8 @@ export interface Config {
    * true for all of them. Nearby groups devices by the address this yields.
    */
   readonly trustProxy: boolean | number;
+  /** A header in which the trusted proxy names the visitor, where it keeps its own address in X-Forwarded-For (App Platform: `do-connecting-ip`). */
+  readonly clientIpHeader: string | null;
   /** Upper bound for one encrypted text message (bytes of base64url text). */
   readonly maxBodyBytes: number;
   /** Largest file a client may send, in plaintext bytes. */
@@ -317,6 +320,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     publicDir: env.BRIDGE_PUBLIC_DIR ?? null,
     corsOrigins: listFromEnv(env.BRIDGE_CORS_ORIGINS),
     trustProxy: trustProxyFromEnv(env.BRIDGE_TRUST_PROXY),
+    clientIpHeader: clientIpHeaderFromEnv(env.BRIDGE_CLIENT_IP_HEADER, trustProxyFromEnv(env.BRIDGE_TRUST_PROXY)),
     // Text is capped at 50 KB in the app; padded (53 248 bytes), sealed and in base64url that is about 71 KB.
     maxBodyBytes: intFromEnv(env, 'BRIDGE_MAX_BODY_BYTES', 256 * 1024),
     maxFileBytes: intFromEnv(env, 'BRIDGE_MAX_FILE_BYTES', 100 * MiB),

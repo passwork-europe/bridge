@@ -6,6 +6,12 @@ The history before the first public release is kept privately. Entries on this p
 
 ## Unreleased
 
+## 0.32.68 — 2026-12-23
+
+- **Nearby finds the people on your network.** On App Platform the end of `X-Forwarded-For` is the platform's own ingress server, so the server grouped devices by whichever ingress forwarded them: strangers showed up in the list of nearby devices and colleagues on one Wi-Fi were split apart. The new `BRIDGE_CLIENT_IP_HEADER` names the header in which the trusted proxy gives the visitor's address (`do-connecting-ip` on App Platform); a valid address there becomes the visitor's address for Nearby, connect codes and the rate limits. It needs `BRIDGE_TRUST_PROXY` and is off unless set.
+
+- **Spaces lifecycle keeps the install marker.** The bucket expiry rule covers `bridges/` only. An empty prefix would also delete `meta/install`, and the next start would refuse.
+
 - **Install from the App Store.** The download window's button installs Bridge from the App Store: on a Mac it opens `https://bridge.passwork.pro/download-macos`, on an iPhone or iPad `https://bridge.passwork.pro/download-ios`. The line under it names the system (macOS 13, iOS 16 or iPadOS 16). Under that, one row says Android, Windows and Linux are coming soon. On Windows, Android and Linux the window has no button, only that row. On a short screen the window itself does not scroll; only that row does.
 
 - **Show Bridge in the Dock.** On the Mac, Settings has this switch, on by default. Off hides the Dock icon and leaves Bridge in the menu bar; the menu bar icon stays on while the Dock icon is off, so the app cannot be left with no way to open it.

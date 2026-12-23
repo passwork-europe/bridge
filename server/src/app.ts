@@ -9,6 +9,7 @@ import { scrubError } from './storage/unavailable.js';
 import { installOriginGuard } from './originGuard.js';
 import { installHeaders, installPages } from './pages.js';
 import { BridgeService } from './service.js';
+import { installClientAddress } from './clientAddress.js';
 import { NearbyHub } from './nearby.js';
 import { ApnsPusher, noPusher, type Pusher } from './push.js';
 import { registerBridgeRoutes } from './routes/bridges.js';
@@ -87,6 +88,7 @@ export function buildApp(options: AppOptions): FastifyInstance {
   app.decorate('nearby', nearby);
   const streams = new StreamBudget();
 
+  installClientAddress(app, config.clientIpHeader);
   installHeaders(app, config);
   installErrorHandler(app, config.secrets);
 

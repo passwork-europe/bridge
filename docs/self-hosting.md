@@ -216,6 +216,8 @@ Set `BRIDGE_TRUST_PROXY` to the number of proxies in front of the server:
 
 Rate limits and **Nearby** go by the client address this yields. Nearby shows each other the devices behind the same address, so with the wrong number every visitor would land in one group (the proxy's address) or a client could pick its group by sending its own `X-Forwarded-For`. The server only believes that many hops, whatever the client adds.
 
+**DigitalOcean App Platform.** App Platform puts the visitor in `do-connecting-ip` and its own ingress server at the end of `X-Forwarded-For`. Set `BRIDGE_TRUST_PROXY=1` and `BRIDGE_CLIENT_IP_HEADER=do-connecting-ip`. A valid address in that header becomes the visitor's address. Leave `BRIDGE_CLIENT_IP_HEADER` unset behind nginx: nginx already writes the visitor into `X-Forwarded-For`. Set the header only where the platform overwrites it on every request.
+
 **Cloudflare.** When the domain's DNS record is proxied by Cloudflare, nginx takes the client's address from `CF-Connecting-IP`, but only on a connection from Cloudflare's published ranges (`set_real_ip_from` plus `real_ip_header`); a request from anywhere else keeps its socket address, whatever header it sends. `BRIDGE_TRUST_PROXY` stays `1`. In `docker/compose.yaml` this is `BRIDGE_BEHIND_CLOUDFLARE=1` (`docker/nginx/cloudflare.conf`). Keep the ranges current: https://www.cloudflare.com/ips/.
 
 **Access log.** The access log prints the path without its query (`$logged_uri`) and no line carries a bridge id, a connect session or a Nearby offer id.
@@ -361,7 +363,7 @@ A full disk is answered `storage_full`, the same as a full byte budget. Messages
 
 [The App Platform spec `.do/deploy.template.yaml`](../.do/deploy.template.yaml) is the spec behind the Deploy to DigitalOcean button in the README.
 
-**What the button does.** It runs `passwork/bridge:latest` from Docker Hub and does not clone the repository. It runs one instance (`instance_count` stays 1: rate limits and Nearby are in the process) and sets `BRIDGE_TRUST_PROXY=1`, because App Platform terminates HTTPS. The form asks for `BRIDGE_MONGO_URL`, `BRIDGE_MONGO_USERNAME`, `BRIDGE_MONGO_PASSWORD`, and for S3 the bucket, endpoint, region and keys (`BRIDGE_BLOB_STORE` is `s3`).
+**What the button does.** It runs `passwork/bridge:latest` from Docker Hub and does not clone the repository. It runs one instance (`instance_count` stays 1: rate limits and Nearby are in the process) and sets `BRIDGE_TRUST_PROXY=1` and `BRIDGE_CLIENT_IP_HEADER=do-connecting-ip`, because App Platform terminates HTTPS and names the visitor in that header. The form asks for `BRIDGE_MONGO_URL`, `BRIDGE_MONGO_USERNAME`, `BRIDGE_MONGO_PASSWORD`, and for S3 the bucket, endpoint, region and keys (`BRIDGE_BLOB_STORE` is `s3`).
 
 **Before you click, create a Managed MongoDB 8 cluster.** A dev database is PostgreSQL only, and the button cannot create or attach a managed database.
 
@@ -384,7 +386,7 @@ The `blobs` volume is mounted at `/var/lib/bridge/blobs`, owned by 65532 and clo
 For a platform whose disk is ephemeral, or more than one machine, set `BRIDGE_BLOB_STORE=s3` and the `BRIDGE_S3_*` settings.
 
 - The bucket needs no versioning (versioning keeps ciphertext after a delete) and no public access.
-- Add a lifecycle rule on the prefix that expires objects one day after `BRIDGE_MAX_TTL_SECONDS` (4 days with the default) as a backstop when the sweep cannot run; the sweep itself keeps the hour for an abandoned upload.
+- Add a lifecycle rule on the prefix `bridges/` that expires objects one day after `BRIDGE_MAX_TTL_SECONDS` (4 days with the default) as a backstop when the sweep cannot run; the sweep itself keeps the hour for an abandoned upload. Do not apply that rule to the whole bucket: `meta/install` has to stay, or the next start refuses.
 - The IAM policy needs `GetObject`, `PutObject`, `DeleteObject` and `ListBucket` on the prefix.
 
 ### Deleting

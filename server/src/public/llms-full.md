@@ -116,7 +116,7 @@ The image is `passwork/bridge`. One process serves the API and the site. TLS bel
 
 Leave `BRIDGE_OFFICIAL_INSTANCE` unset. Set it only on the site Passwork operates. It turns on `/privacy` and `/responsible-use`. It is not a statement that the server is honest.
 
-`BRIDGE_TRUST_PROXY` is how many proxies may be believed for the visitor's address. Nearby and the rate limits use that address. The steps are in [docs/self-hosting.md](https://github.com/passwork-europe/bridge/blob/main/docs/self-hosting.md).
+`BRIDGE_TRUST_PROXY` is how many proxies may be believed for the visitor's address. Nearby and the rate limits use that address. On DigitalOcean App Platform also set `BRIDGE_CLIENT_IP_HEADER=do-connecting-ip`: the platform keeps its ingress address in `X-Forwarded-For` and names the visitor in that header. The steps are in [docs/self-hosting.md](https://github.com/passwork-europe/bridge/blob/main/docs/self-hosting.md).
 
 ## FAQ
 

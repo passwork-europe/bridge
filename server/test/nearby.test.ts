@@ -418,6 +418,33 @@ describe('nearby over HTTP', () => {
 });
 
 describe('behind a proxy', () => {
+  it('groups by the visitor named in BRIDGE_CLIENT_IP_HEADER, not by the platform ingress at the end of X-Forwarded-For', async () => {
+    const ctx = await makeApp({ trustProxy: 1, clientIpHeader: 'do-connecting-ip' });
+    const base = await ctx.app.listen({ port: 0, host: '127.0.0.1' });
+    // two colleagues on one network arrive through different ingress servers; a stranger through the first of them
+    const a = await openStream(base, 'device=a', { 'x-forwarded-for': '10.0.0.1', 'do-connecting-ip': '203.0.113.5' });
+    const b = await openStream(base, 'device=b', { 'x-forwarded-for': '10.0.0.2', 'do-connecting-ip': '203.0.113.5' });
+    const c = await openStream(base, 'device=c', { 'x-forwarded-for': '10.0.0.1', 'do-connecting-ip': '198.51.100.9' });
+    const d = await openStream(base, 'device=d', { 'x-forwarded-for': '10.0.0.1', 'do-connecting-ip': 'not an address' });
+    const helloB = await b.next('hello');
+    const helloC = await c.next('hello');
+    await d.next('hello');
+    let peers = await a.next('peers');
+    while (peers.peers.length < 1) peers = await a.next('peers');
+    expect(peers.peers.map((p) => p.id)).toEqual([helloB.me.id]);
+    expect(peers.peers.map((p) => p.id)).not.toContain(helloC.me.id);
+    for (const stream of [a, b, c, d]) stream.close();
+    await ctx.app.close();
+  });
+
+  it('reads BRIDGE_CLIENT_IP_HEADER only with a trusted proxy and a plain header name', () => {
+    expect(loadConfig({ BRIDGE_TRUST_PROXY: '1', BRIDGE_CLIENT_IP_HEADER: 'DO-Connecting-IP' }).clientIpHeader).toBe('do-connecting-ip');
+    expect(loadConfig({ BRIDGE_TRUST_PROXY: '1' }).clientIpHeader).toBeNull();
+    expect(() => loadConfig({ BRIDGE_CLIENT_IP_HEADER: 'do-connecting-ip' })).toThrow(/BRIDGE_TRUST_PROXY/);
+    expect(() => loadConfig({ BRIDGE_TRUST_PROXY: '1', BRIDGE_CLIENT_IP_HEADER: 'x-forwarded-for' })).toThrow(/BRIDGE_CLIENT_IP_HEADER/);
+    expect(() => loadConfig({ BRIDGE_TRUST_PROXY: '1', BRIDGE_CLIENT_IP_HEADER: 'bad header' })).toThrow(/BRIDGE_CLIENT_IP_HEADER/);
+  });
+
   it('groups by the address the trusted proxy reports, not by what the client claims', async () => {
     const ctx = await makeApp({ trustProxy: 1 });
     const base = await ctx.app.listen({ port: 0, host: '127.0.0.1' });

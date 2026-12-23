@@ -37,7 +37,7 @@ Repeat a question you cannot answer from their reply. Do not start [Install](#in
 
 ### Trial, records in memory
 
-Skip the cluster and the bucket. Write a spec whose `envs` are only `BRIDGE_TRUST_PROXY=1` and `BRIDGE_PORT=8080`, then create the app as in [App](#app). Tell them a deploy drops every bridge.
+Skip the cluster and the bucket. Write a spec whose `envs` are only `BRIDGE_TRUST_PROXY=1`, `BRIDGE_CLIENT_IP_HEADER=do-connecting-ip` and `BRIDGE_PORT=8080`, then create the app as in [App](#app). Tell them a deploy drops every bridge.
 
 ### Cluster
 
@@ -114,7 +114,7 @@ aws s3api create-bucket \
 
 For `us-east-1`, omit `--create-bucket-configuration`. Leave versioning off. `PutPublicAccessBlock` returns `NotImplemented` on Spaces; the private ACL is the control, and that error does not fail the install.
 
-Expire ciphertext one day after the longest bridge life (4 days at the default `BRIDGE_MAX_TTL_SECONDS`) and abort an unfinished upload after a day:
+Expire ciphertext one day after the longest bridge life (4 days at the default `BRIDGE_MAX_TTL_SECONDS`) and abort an unfinished upload after a day. The prefix is `bridges/` only. An empty prefix also deletes `meta/install`, and the next start then refuses because that marker and the MongoDB marker no longer match.
 
 ```sh
 aws s3api put-bucket-lifecycle-configuration \
@@ -124,7 +124,7 @@ aws s3api put-bucket-lifecycle-configuration \
     "Rules": [{
       "ID": "expire-ciphertext",
       "Status": "Enabled",
-      "Filter": {"Prefix": ""},
+      "Filter": {"Prefix": "bridges/"},
       "Expiration": {"Days": 4},
       "AbortIncompleteMultipartUpload": {"DaysAfterInitiation": 1}
     }]
@@ -149,6 +149,7 @@ For a durable install the runtime env is:
 | Key | Value |
 |---|---|
 | `BRIDGE_TRUST_PROXY` | `1` |
+| `BRIDGE_CLIENT_IP_HEADER` | `do-connecting-ip` |
 | `BRIDGE_PORT` | `8080` |
 | `BRIDGE_MONGO_URL` | the private URL, `SECRET` |
 | `BRIDGE_MONGO_USERNAME` | `bridge` |

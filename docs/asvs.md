@@ -305,7 +305,7 @@ For each chapter: the requirement, its level (L), the verdict, and where the con
 |---|---|---|---|
 | 4.1.1 | 1 | pass | JSON, HTML and text answers carry `charset=utf-8` (seen on the live site) |
 | 4.1.2 | 2 | pass | on port 80 pages are redirected and `/api/` is refused with 403 (0.32.58; it used to be redirected) |
-| 4.1.3 | 2 | pass | nginx writes `X-Forwarded-For` itself and empties `X-Forwarded-Host`; the server believes exactly `BRIDGE_TRUST_PROXY` hops |
+| 4.1.3 | 2 | pass | nginx writes `X-Forwarded-For` itself and empties `X-Forwarded-Host`; the server believes exactly `BRIDGE_TRUST_PROXY` hops. On App Platform `BRIDGE_CLIENT_IP_HEADER=do-connecting-ip` names the visitor, because the platform keeps its ingress address in `X-Forwarded-For` |
 | 4.1.4 | 3 | pass | a method without a route is 404; `TRACE` is 405 at the proxy |
 | 4.1.5 | 3 | pass | every message is sealed and bound to its place by AES-GCM on the device, whatever the transport does; these are not signatures (a shared key), see threat-model.md, "Who wrote a message" |
 | 4.2.1 | 2 | pass | nginx and Node's parser, both strict |
@@ -555,7 +555,7 @@ All 36 requirements (10.1.1 to 10.7.3) are not applicable: Bridge has no OAuth o
 | 15.3.1 | 1 | pass | answers are built field by field (`view`, `preview`) |
 | 15.3.2 | 2 | pass | the HTTP/2 client follows no redirect |
 | 15.3.3 | 2 | pass | schemas refuse unknown fields |
-| 15.3.4 | 2 | pass | `BRIDGE_TRUST_PROXY` and the proxy's real-address rules |
+| 15.3.4 | 2 | pass | `BRIDGE_TRUST_PROXY`, `BRIDGE_CLIENT_IP_HEADER` where the platform names the visitor in its own header, and the proxy's real-address rules |
 | 15.3.5 | 2 | pass | strict TypeScript, `===`, no coercion in schemas |
 | 15.3.6 | 2 | pass | `Map` and `Set` for everything keyed by input |
 | 15.3.7 | 2 | pass | unknown query parameters are refused; tokens are read from headers only |

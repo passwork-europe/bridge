@@ -104,6 +104,7 @@ All environment variables are optional. A commented list of the same variables i
 | `BRIDGE_HOST` / `BRIDGE_PORT` | `0.0.0.0` / `8080` | Where the server listens |
 | `BRIDGE_PUBLIC_DIR` | — | Directory with the built web app (`web/dist`); served with an SPA fallback when set |
 | `BRIDGE_TRUST_PROXY` | `0` | How many reverse proxies in front to believe in `X-Forwarded-For`: `1` behind nginx, `2` with a CDN or load balancer before nginx. Rate limits and Nearby (which groups devices by network address) use the address this yields |
+| `BRIDGE_CLIENT_IP_HEADER` | unset | A header in which the proxy names the visitor, for a platform that keeps its own address at the end of `X-Forwarded-For` (DigitalOcean App Platform: `do-connecting-ip`). Believed only with `BRIDGE_TRUST_PROXY`, so set it only where the platform overwrites that header on every request |
 | `BRIDGE_CORS_ORIGINS` | — | Comma-separated origins allowed to call the API from another host (the native apps' origin, `app://bridge`, is always allowed) |
 | `BRIDGE_EMBED_ORIGINS` | `*` | Sites that may show Bridge in a frame (the embed): `*` for any, `none`, or comma-separated origins |
 | `BRIDGE_APPLE_APP_IDS` | the official app, `7FYJ4A5FZ7.com.passwork.bridge` | The native apps (`TEAMID.bundle.id`, comma-separated) that may open this server's links: publishes `/.well-known/apple-app-site-association`. Set it to an empty string to publish none |

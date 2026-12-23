@@ -46,6 +46,9 @@ spec:
         - key: BRIDGE_TRUST_PROXY
           value: "1"
           scope: RUN_TIME
+        - key: BRIDGE_CLIENT_IP_HEADER
+          value: do-connecting-ip
+          scope: RUN_TIME
         - key: BRIDGE_PORT
           value: "8080"
           scope: RUN_TIME
