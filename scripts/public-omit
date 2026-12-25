@@ -1,0 +1,13 @@
+# Paths the public snapshot does not contain. The private tree still has them.
+# The reference check reads this list only when .publicignore is absent.
+# Keep it aligned with .publicignore.
+
+/internal/
+/.env
+/.publicignore
+/CLAUDE.md
+/.claude/
+/bitbucket-pipelines.yml
+/apps/apple/ci_scripts/ci_post_xcodebuild.sh
+/apps/apple/ci_scripts/runner_release.sh
+/apps/apple/Bridge.xcodeproj/xcshareddata/xcodecloud/

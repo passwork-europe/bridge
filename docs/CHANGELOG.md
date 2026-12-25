@@ -6,6 +6,8 @@ The history before the first public release is kept privately. Entries on this p
 
 ## Unreleased
 
+- **Reference check.** The public snapshot may name a path that GitHub does not contain. The check no longer stops when a private directory or file is missing from that snapshot.
+
 ## 0.32.69 — 2026-12-25
 
 - **Privacy retention.** The privacy page no longer says a restart erases every bridge because the data is only in memory. With MongoDB, a bridge that has not expired remains; without it, a restart drops it. The longest life is still 3 days. The Nearby asleep time is named, not given as a second number.

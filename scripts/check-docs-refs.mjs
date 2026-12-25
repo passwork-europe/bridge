@@ -26,6 +26,7 @@ const ROOT_FILES = [
 const SKIP_DIR = new Set(['node_modules', 'dist', 'coverage', 'build', '_site']);
 
 function walk(dir, out) {
+  if (!existsSync(dir)) return;
   for (const name of readdirSync(dir)) {
     if (SKIP_DIR.has(name)) continue;
     const abs = join(dir, name);
@@ -36,7 +37,8 @@ function walk(dir, out) {
 }
 
 function collect() {
-  const files = [join(root, 'AGENTS.md'), join(root, 'CLAUDE.md')];
+  const files = [join(root, 'AGENTS.md')];
+  if (existsSync(join(root, 'CLAUDE.md'))) files.push(join(root, 'CLAUDE.md'));
   walk(join(root, 'docs'), files);
   walk(join(root, '.agents', 'skills'), files);
   walk(join(root, '.agents', 'rules'), files);
@@ -113,8 +115,28 @@ function ignoredByGit(rel) {
   return false;
 }
 
+/** The public snapshot drops `.publicignore` and the paths it names. Those paths must still exist on the private tree. */
+function omittedFromPublicSnapshot(rel) {
+  if (existsSync(join(root, '.publicignore'))) return false;
+  const list = join(root, 'scripts', 'public-omit');
+  if (!existsSync(list)) return false;
+  const path = normalize(rel).split(sep).join('/');
+  for (const raw of readFileSync(list, 'utf8').split('\n')) {
+    const line = raw.trim();
+    if (line === '' || line.startsWith('#')) continue;
+    const pattern = line.replace(/^\//, '');
+    if (pattern.endsWith('/')) {
+      const dir = pattern.slice(0, -1);
+      if (path === dir || path.startsWith(`${dir}/`)) return true;
+    } else if (path === pattern || path.startsWith(`${pattern}/`)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function presentOrIgnored(rel) {
-  return existsExact(rel) || ignoredByGit(rel);
+  return existsExact(rel) || ignoredByGit(rel) || omittedFromPublicSnapshot(rel);
 }
 
 function hasScheme(target) {
@@ -202,6 +224,12 @@ function selfTest() {
   if (fence.length > 0) errors.push('a fenced link was checked');
   const ignored = checkText('docs/specs/05-build-and-ci.md', 'See `web/dist` and `apps/apple/Config/Version.xcconfig`.\n', specs);
   if (ignored.length > 0) errors.push(`an ignored generated path failed: ${ignored.join('; ')}`);
+  const omitted = checkText(
+    'docs/specs/13-environments.md',
+    'See `apps/apple/ci_scripts/runner_release.sh` and `CLAUDE.md`.\n',
+    specs,
+  );
+  if (omitted.length > 0) errors.push(`a public-omit path failed: ${omitted.join('; ')}`);
   if (parseValueLine('server/src/config.ts | 100 * MiB | 100 MiB')?.human !== '100 MiB') {
     errors.push('fixture did not read a human form');
   }
