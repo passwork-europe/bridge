@@ -93,7 +93,7 @@ services:
   # unprivileged user, journal on, a one-node replica set, and no port on the host (docker/mongo). Only on `store`.
   mongo:
     <<: *hardening
-    image: mongo:8.0.38@sha256:479e85ced54ffb8a40dade1dcde2da2a9ae858515b9415e9cc54bfb8f0575d01
+    image: mongo:8.3.17@sha256:a387ca714af4a646dc05ae2006998315875726f93be45fe83be5f7076b636afa
     # 999 is the image's mongodb user, group 65532 is Bridge's. On Linux the key file and the admin password are
     # owned by 999:0 and mode 0400, so only MongoDB can read them. The bridge password is 0:65532 and mode 0640.
     user: "999:65532"
