@@ -27,11 +27,11 @@ The Bridge mark and the app icon are Passwork's own and fall under the repositor
 
 ## MongoDB
 
-The Bridge image does not contain MongoDB. `docker/compose.yaml` runs the official `mongo:8` image from Docker Hub.
+The Bridge image does not contain MongoDB. `docker/compose.yaml` runs the official `mongo:8.0.38` image from Docker Hub.
 
 | Component | Included in the Bridge image | Licence |
 |---|---|---|
-| MongoDB Community Server (the official `mongo:8` image) | no | Server Side Public License (SSPL) |
+| MongoDB Community Server (the official `mongo:8.0.38` image) | no | Server Side Public License (SSPL) |
 | The Node driver `mongodb`, which the server does include | yes | Apache-2.0 |
 
 ## Code dependencies

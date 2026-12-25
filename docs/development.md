@@ -4,21 +4,14 @@ How to work on Passwork Bridge: the commands that build and check it, the comman
 
 ## Commands
 
-```sh
+```bash
 npm ci
-npm run check                      # lint, types, Vitest with coverage — server and web
-npm run build                      # server/dist and web/dist
-npm run e2e -w web                 # Playwright; needs a build
-BRIDGE_PORT=8080 BRIDGE_PUBLIC_DIR=web/dist node server/dist/main.js
+npm run check
+npm run build
+npm run e2e -w web
 ```
 
-| Command | What it does |
-|---|---|
-| `npm ci` | Installs the dependencies |
-| `npm run check` | Lint, types, Vitest with coverage, for the server and the web app |
-| `npm run build` | Builds `server/dist` and `web/dist` |
-| `npm run e2e -w web` | Runs the Playwright tests; needs a build |
-| `BRIDGE_PORT=8080 BRIDGE_PUBLIC_DIR=web/dist node server/dist/main.js` | Starts the built server on port 8080, serving the built web app from `web/dist` |
+`npm run check` runs lint, typecheck, the copyright-year check, the source-character check, the SPDX check, `node scripts/gen-map.mjs --check`, `node scripts/check-docs-refs.mjs`, then the tests. Node is 22 or newer. `npm run build` writes `server/dist` and `web/dist`. `npm run e2e -w web` is Playwright and needs that build.
 
 ### Running the server
 
@@ -27,29 +20,17 @@ BRIDGE_PORT=8080 BRIDGE_PUBLIC_DIR=web/dist node server/dist/main.js
 
 ### Tests
 
-- Check what you changed: `npx vitest run <file>`, `npx playwright test <file> --project=<desktop|tablet|mobile>`.
+- A single file during work is `npx vitest run path/to/file` from `server/` or `web/`, or `npx playwright test path/to/file --project=desktop` from `web/` (`tablet` and `mobile` are the other projects). That is not a substitute for `npm run check`.
 - `CHROME_PATH=/path/to/chrome` points the e2e at a Chromium that is already installed instead of a downloaded one.
-- The iPhone and iPad apps are never scrolled as a page: see `docs/checklists.md`, "A screen of the iPhone app"; test `web/e2e/appScroll.spec.ts`.
-- A layout test must hold with both font hinting modes (`E2E_FONT_HINTING=none` and `full`); do not assert a line of words to a fit of a few points.
+- The iPhone and iPad apps are not scrolled as a page. The check is `web/e2e/appScroll.spec.ts`. A layout test must hold with font hinting `none` and `full`. Do not assert a line of words to a fit of a few pixels. The pipelines set `E2E_FONT_HINTING=none`. The `full` run is by hand (`web/playwright.config.ts`).
 - An e2e test that opens Nearby takes a network of its own (`web/e2e/network.ts`).
-- The storage tests (`server/test/storage.*.test.ts`) start their own `mongod` as a one-node replica set; install MongoDB 7 or newer first. Without it the MongoDB suites are skipped, and the pipeline's check step installs MongoDB 8.
+- When `mongod` is usable, the MongoDB storage tests run. When it is missing and `CI` is unset, those suites skip, and a skipped file still counts toward the coverage thresholds in `server/vitest.config.ts`, so `npm run check` stays red until `mongod` is available. When `CI` is `true` or `1` and `mongod` is missing, the test throws. The preview backend is `npx vitest run --config internal/demo/vitest.config.ts`, on the Bitbucket check step.
 
 ## Command-line client
 
 `cli/` is a Python package of its own (`passwork-bridge`, Python 3.11 or newer) with its own implementation of [the data format](format.md); it has no code in common with `web/src/crypto/`.
 
-```sh
-cd cli
-pip install -e '.[test,lint]'
-pytest                             # docs/test-vectors.json, and the CLI against a fake server
-ruff check . && mypy && bandit -q -r src
-```
-
-| Command | What it does |
-|---|---|
-| `pip install -e '.[test,lint]'` | Installs the package for editing, with its test and lint tools |
-| `pytest` | Runs `docs/test-vectors.json`, and the CLI against a fake server |
-| `ruff check . && mypy && bandit -q -r src` | The check tools |
+From `cli/`, install with `pip install -e ".[test,lint]"`. The check tools are `ruff check .`, `mypy` and `bandit`. `pytest` runs `docs/test-vectors.json` and the CLI against a fake server.
 
 - A change to the wire format or to `docs/test-vectors.json` passes `pytest` here as well as `web/test/format.test.ts`.
 - GitHub runs the tests on Linux, macOS and Windows with Python 3.11 to 3.14, and checks that the source archive builds and passes its own tests (`.github/workflows/ci.yml`).
@@ -57,44 +38,17 @@ ruff check . && mypy && bandit -q -r src
 
 ## Translations
 
-All interface text goes through `t()` (`web/src/i18n/`). A new message is added to `en.json` and to the nine other catalogues in the same commit (`docs/i18n/README.md`).
+Visible interface text goes through `t()` in `web/src/i18n/`. A new message is added to `web/src/i18n/messages/en.json` and to `de`, `fr`, `es`, `pt-BR`, `ja`, `ko`, `zh-Hans`, `hi` and `ar`. Headings have no trailing period. Glossary and style per language stay in `docs/i18n/README.md`.
 
 ## Rules that are easy to break
 
-### Finding every place a change touches
-
-- Before any change, find every place it touches: read `docs/map.md` and the matching list in `docs/checklists.md`, then search the repository. Change every place and the documents in the same commit.
-- `npm run check` fails when `docs/map.md` is out of date (`node scripts/gen-map.mjs` rewrites it).
-- A change to a feature's behaviour changes its spec in `docs/specs/` too, and cites the requirement numbers it touches.
-- A change that moves a responsibility, adds a route group, changes where state lives or touches the protocol updates `architecture.md`, `threat-model.md` or an ADR in the same commit.
-
-### Layout and windows
-
-- A window over the page keeps its buttons fixed and scrolls only its body (`docs/design.md`, "Windows"); it holds the focus through `hooks/useModalFocus.ts`.
-- Modals respect safe areas on iPhone (`var(--safe-top|right|bottom|left)`).
-- Never ship a layout without autotests and a manual look at every state, in both directions, both themes, desktop, tablet and phone; styles use logical properties.
-
-### Text
-
-- No Russian anywhere in the repository, and no hidden characters: `scripts/check-source-characters.mjs` fails `npm run check`.
-- New text in the interface is short, plain English; headings have no trailing period.
-
-### Security
-
-- Secrets never go to logs, URLs (other than the fragment) or analytics.
-- Cryptography only in `web/src/crypto/`, imported as `@/crypto`.
-
-### Code structure
-
-- One declaration of the API contract: types that cross the wire live in `shared/contract.d.ts`.
-- A screen or component is declarative. Crypto, transport, navigation and multi-step flows go into a service or a hook. Keep a component file under about 300 lines.
-- Styles sit next to the component (`Component.module.css`). Only tokens and shared primitives live in `styles/global.css`.
-- The server's `app.ts` only composes. A new route group is a module in `server/src/routes/`.
-
-### Before a release
-
-- `npm ci && npm run check` passes from a clean `node_modules`.
-- `docker build -f docker/Dockerfile .` is run when `docker/Dockerfile` or the workspaces change.
+- A wire type is declared only in `shared/contract.d.ts`. A route goes in `server/src/routes/` and the modules `server/src/app.ts` wires. Do not add a new route inside `app.ts`. `GET /api/health` is already registered there. Client cryptography is added only in `web/src/crypto/`. The file map is [architecture.md](architecture.md).
+- Code, comments, specs, commit messages and branch names are English. Props live in `Component.types.ts` beside the component, and styles in `Component.module.css`. `docs/map.md` is generated by `node scripts/gen-map.mjs`. Do not edit it by hand.
+- Do not put a secret in the repository, in a log, in analytics, or in a URL except the link fragment.
+- An interface change covers both themes, desktop, tablet and phone, reduced motion, and Arabic. Window measurements stay in [design.md](design.md) under "Windows".
+- Docs change with the code: `.cursor/rules/docs-with-code.mdc`.
+- A change is done when `npm run check` succeeds. An interface change also runs `npm run e2e -w web` after `npm run build`.
+- What to open before a given kind of change: [checklists.md](checklists.md).
 
 ## Documentation site
 
@@ -116,4 +70,4 @@ docker run --rm -p 4000:4000 -v "$PWD/docs:/site" -w /site ruby:3.3 \
 
 ## How development is published
 
-Bridge is developed in a private repository. Each release arrives on GitHub as one commit, tagged `vX.Y.Z`. Pull requests on GitHub are proposals; they are not merged there. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Bridge is developed in a private repository. Each release arrives on GitHub as one commit, tagged `server/<version>`, `cli/<version>`, `macos/<version>` and `ios/<version>`. The Docker image is `passwork/bridge:<version>`. Pull requests on GitHub are proposals; they are not merged there. See [CONTRIBUTING.md](CONTRIBUTING.md).

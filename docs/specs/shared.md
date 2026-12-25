@@ -1,5 +1,10 @@
 # Shared: the links and chats this device made
 
+## Scope
+
+This file owns this feature's behaviour and its requirement numbers. Cross-cutting facts are owned by the numbered specs. The ownership sentence is in `AGENTS.md` under "Ownership".
+
+
 Shared lists the links (a password, a text or a file) and the chats this device made that still work, and lets the person who made them take the access back at any moment. It lives under the tools on all platforms, in the quiet "Shared · N" line of the first screen in the Mac app, on the website and in the framed app, in the Shared tab of the iPhone app, and on the page `/shared`.
 
 On this page: [Purpose and scope](#1-purpose-and-scope) · [Surfaces](#2-surfaces) · [Data](#3-data) · [The rows](#4-the-rows) · [The line and the tab](#5-the-line-and-the-tab) · [Security and privacy](#6-security-and-privacy) · [Tests](#7-tests) · [Not verified](#8-not-verified)

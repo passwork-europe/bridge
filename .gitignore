@@ -31,3 +31,6 @@ test-results/
 # Written by sync-web.mjs / optional local Apple overrides
 apps/apple/Config/Version.xcconfig
 apps/apple/Config/Local.xcconfig
+
+# Local Xcode archives (runner_release.sh). Not source.
+/build/

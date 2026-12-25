@@ -2,7 +2,7 @@
 # docker/.env.example there and set BRIDGE_DOMAIN. The certificate comes from Let's Encrypt (COMPOSE_PROFILES=letsencrypt)
 # or from your own fullchain.pem and privkey.pem in docker/tls (BRIDGE_TLS_DIR). From the repository root:
 #   docker compose -f docker/compose.yaml up -d --build
-# or, with the published image of one release (BRIDGE_VERSION=X.Y.Z in docker/.env, as in the vX.Y.Z tags):
+# or, with the published image of one release (BRIDGE_VERSION=X.Y.Z in docker/.env; the image tag is that version, with no v prefix):
 #   docker compose -f docker/compose.yaml pull
 #   docker compose -f docker/compose.yaml up -d --no-build
 # Pin a release rather than latest: latest changes under you on the next pull.

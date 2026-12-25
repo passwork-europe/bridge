@@ -33,7 +33,7 @@ Paste a secret or drop a file, and pass it on in one of these ways:
 
 A bridge is read-only for the recipient by default (`mode: secret`). A two-way channel (`mode: chat`) lets both sides post.
 
-Everything is encrypted in the browser with AES-256-GCM. The key lives in the link fragment and never reaches the server, which stores ciphertext only. After the last view nobody new can open the bridge, and everything is erased when it expires or when the owner deletes it.
+The browser seals a text or a file with AES-256-GCM. The link key sits in the share link after `#`, and a browser does not send that part. The AES-256-GCM keys are derived from that link key on the device. The server stores ciphertext only. After the last view nobody new can open the bridge, and everything is erased when it expires or when the owner deletes it.
 
 ## Quick start
 
@@ -117,8 +117,8 @@ All environment variables are optional. A commented list of the same variables i
 |---|---|---|
 | `BRIDGE_MIN_TTL_SECONDS` / `BRIDGE_MAX_TTL_SECONDS` | `60` / `259200` | Allowed time-to-live range |
 | `BRIDGE_MAX_VIEWS` | `10` | Maximum views per bridge |
-| `BRIDGE_MAX_BODY_BYTES` | `256 KiB` | Largest encrypted text message (texts are capped at 50 KB in the app) |
-| `BRIDGE_MAX_FILE_BYTES` | `100 MiB` | Largest file, in plaintext bytes (shown as “100 MB” in the app); files travel in encrypted 4 MiB chunks |
+| `BRIDGE_MAX_BODY_BYTES` | `256 KiB` | Largest encrypted text message (the app caps a text at 50 KB) |
+| `BRIDGE_MAX_FILE_BYTES` | `100 MiB` | Largest file, in plaintext bytes; files travel in encrypted 4 MiB chunks |
 | `BRIDGE_CONNECT_CODE_TTL_SECONDS` | `60` | Lifetime of a connect code |
 | `BRIDGE_MAX_BRIDGES` | `50000` | Live bridges over the whole server; beyond it a new bridge gets `507 storage_full`. A bridge also holds at most 1000 messages |
 
@@ -130,14 +130,15 @@ All environment variables are optional. A commented list of the same variables i
 | `BRIDGE_BLOB_STORE`, `BRIDGE_BLOB_DIR`, `BRIDGE_S3_*` | `disk`, `/var/lib/bridge/blobs` | Where the chunks of files go: a disk volume or S3 |
 | `BRIDGE_MAX_STORAGE_BYTES` | `2 GiB` | Ciphertext kept over all bridges (in the blob store and MongoDB, in memory without MongoDB), charged as bytes arrive; beyond it texts and chunks get `507 storage_full`. Size the disk to it |
 | `BRIDGE_MAX_RECORD_BYTES` | `256 MiB` | Ciphertext of texts over all bridges |
+| `BRIDGE_MAX_BRIDGE_TEXT_BYTES` | `64 MiB` | Ciphertext of texts one bridge may hold |
 
 ### Rate limits
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `BRIDGE_CREATE_RATE_LIMIT_PER_MINUTE` | `30` | New bridges per minute per IP |
-| `BRIDGE_RATE_LIMIT_PER_MINUTE` | `120` | Requests per minute per IP (`/api/connect` has its own limit of 20). Event streams are capped at 16 per bridge and 64 per IP, and a client that stops reading is dropped once 1 MiB is waiting for it |
-| `BRIDGE_CHUNK_RATE_LIMIT_PER_MINUTE` | `600` | File chunk uploads and downloads per minute per IP (a 100 MB file is 25 chunks) |
+| `BRIDGE_RATE_LIMIT_PER_MINUTE` | `120` | Requests per minute per IP |
+| `BRIDGE_CHUNK_RATE_LIMIT_PER_MINUTE` | `600` | File chunk uploads and downloads per minute per IP |
 
 ### Push notifications
 
@@ -156,7 +157,7 @@ Set when `vite build` runs. None is needed for the website.
 ## Security model
 
 - **The key stays out of the server.** Keys are generated with the Web Crypto API and exported once, into the link fragment (`#…`). Browsers do not send fragments to servers; the server never logs or receives plaintext.
-- **Derived keys and sealed envelopes.** The link key never encrypts: an AES-256-GCM key for texts and one for each file are derived from it with HKDF-SHA-256. A message is padded to a size class and sealed in an envelope `version ‖ suite ‖ flags ‖ sender ‖ seq ‖ IV ‖ ciphertext ‖ tag` (base64url), bound to its bridge, id, side, kind and place in its writer's run. File names, MIME types and sizes travel in an encrypted header. Every byte is in [docs/format.md](docs/format.md), with test vectors.
+- **Derived keys and sealed envelopes.** What the link key is, and that it does not itself seal, is `01` "What Bridge is". Every byte of the envelope is in [docs/format.md](docs/format.md), with test vectors.
 - **Tokens are stored hashed.** Tokens (owner, claim, poll) are 256-bit random values stored hashed (SHA-256) on the server; the hashes are compared in constant time or looked up, never the tokens themselves.
 - **Every message is bound to its writer.** Every message is bound to the side that wrote it (AES-GCM additional data): a relay cannot relabel a guest's message as the owner's. File chunks are bound to their file and position the same way.
 - **Pairing a second device is post-quantum.** Connect codes and Nearby pair a second device with an ephemeral hybrid exchange, ECDH P-256 and ML-KEM-768. Both secrets go through HKDF-SHA-256 with the whole transcript as context, and the owner wraps the bridge key with the result, so recorded traffic stays safe against a future quantum computer unless both are broken ([docs/post-quantum.md](docs/post-quantum.md)). Codes use an alphabet without I, O, 0, 1 and expire after 60 seconds; the hand-over spends one view.
@@ -182,7 +183,7 @@ The server, the web client and the Apple apps use the same library code at every
 ## Checks
 
 ```sh
-npm run check                  # lint (ESLint strict, type-checked) + typecheck + unit tests with coverage
+npm run check                  # lint, typecheck, copyright year, source characters, SPDX, code map, documentation references, then unit tests with coverage
 npm run build && npm run e2e   # Playwright: desktop / tablet / phone, accessibility (axe) included
 ```
 

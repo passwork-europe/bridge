@@ -1,13 +1,18 @@
 # Storage
 
-This spec says where the Bridge server keeps bridges, connect sessions and file chunks, and what it owes the people who use it: records in MongoDB, file bytes on a disk or in S3, and every live bridge kept across a restart. It concerns the server only.
+## Scope
+
+This file owns this feature's behaviour and its requirement numbers. Cross-cutting facts are owned by the numbered specs. The ownership sentence is in `AGENTS.md` under "Ownership".
+
+
+This spec says where the Bridge server keeps bridges, connect sessions and file chunks, and what it owes the people who use it: records in MongoDB, and file bytes on a disk or in S3. What a restart keeps is `09` "Engines". It concerns the server only.
 
 - Decision: [ADR 0007](../decisions/0007-mongodb-storage.md).
 - Code: `server/src/store.ts`, `server/src/storage/`, `server/src/service/`.
 
 ## 1. Purpose and scope
 
-A restart of Bridge or of MongoDB keeps every bridge that has not reached its expiry or been deleted. File bytes are outside the process. The API, the format and the zero-knowledge rule do not change.
+What a restart of Bridge or of MongoDB keeps is `09` "Engines". File bytes are outside the process. The API, the format and the zero-knowledge rule do not change.
 
 Out of scope:
 
@@ -16,19 +21,13 @@ Out of scope:
 
 ## 2. Surfaces
 
-Server only, in three setups:
-
-| Setup | Where it is used |
-|---|---|
-| Memory (no `BRIDGE_MONGO_URL`) | development, tests |
-| MongoDB and disk | the default of `docker/compose.yaml` |
-| MongoDB and S3 | — |
+Server only. Which engine runs is `09` "Engines".
 
 ## 3. Requirements
 
 ### Where bytes go
 
-- **STORAGE-BYTES-01.** MongoDB must hold records only: a small bridge shell (ids, times, mode, view counter, token hashes, uploads in progress, push subscriptions, byte total), each message in its own document, and connect sessions. It must hold no chunk of a file. Auth reads the shell and metadata without loading text bodies. No document reaches 16 MiB at the product limits (a text is at most `BRIDGE_MAX_BODY_BYTES`, the shell holds no bodies). A connect session holds the guest's claim token in the clear until the one-shot poll, because the guest must receive it; the bridge record holds only the hash. The session document is deleted on delivery.
+- **STORAGE-BYTES-01.** MongoDB must hold records only: a small bridge shell (ids, times, mode, view counter, token hashes, uploads in progress, push subscriptions, byte total), each message in its own document, and connect sessions. It must hold no chunk of a file. Auth reads the shell and metadata without loading text bodies. No document reaches MongoDB's 16 MiB ceiling at the product limits (a text is at most `BRIDGE_MAX_BODY_BYTES`, `01` "Limits"; the shell holds no bodies). The store rejects a document over `DOCUMENT_LIMIT` (`12 * 1024 * 1024` in `server/src/storage/mongoStore.ts`). A connect session holds the guest's claim token in the clear until the one-shot poll, because the guest must receive it; the bridge record holds only the hash. The session document is deleted on delivery.
 - **STORAGE-BYTES-02.** A chunk must be one object at `bridges/{bridgeId}/uploads/{uploadId}/{index}` for an open upload and for a finished file (the message names that upload as `blobId`). An older layout kept finished files under `bridges/{bridgeId}/files/{messageId}/{index}` and is still read and deleted. The process must hold at most the chunks of the requests in flight.
 - **STORAGE-BYTES-03.** A chunk must be written to the blob store before the record that names it is written. Finishing an upload must not move chunks: the message record points at the upload's objects.
 - **STORAGE-BYTES-04.** The budget (`BRIDGE_MAX_STORAGE_BYTES`) must count bytes in the blob store and the ciphertext of texts in MongoDB. Texts are also capped per bridge (`BRIDGE_MAX_BRIDGE_TEXT_BYTES`) and over the records (`BRIDGE_MAX_RECORD_BYTES`). Counters change in the same transaction as the record.
@@ -42,9 +41,9 @@ Server only, in three setups:
 
 ### Durability
 
-- **STORAGE-DURABLE-01.** After a restart of Bridge, a bridge, its text, its file, an unexpired connect session and the claim tokens issued before must be there, and a half-finished upload must be able to take the missing chunks.
-- **STORAGE-DURABLE-02.** The same must hold after a restart of MongoDB 7 or newer (Compose: 8.0), which must be a replica set. Every write uses `w: 'majority', j: true`, and reads use the primary. The server must refuse to start when `hello` has no set name, the server is older than 7.0, or a probe write with that concern is not acknowledged. A claim whose acknowledgement fails is not spent (the transaction aborts, or the spend is undone). A deletion has already removed the record when the acknowledgement fails after the commit.
-- **STORAGE-DURABLE-03.** Bridge must not serve an empty store in place of one it cannot reach: `/api/health` must answer 503 `{ ok: false }`, requests that need the store must answer 503, and the server must not start when it cannot open MongoDB or the blob store.
+- **STORAGE-DURABLE-01.** After a restart of Bridge, what remains is `09` "Engines". A half-finished upload must be able to take the missing chunks.
+- **STORAGE-DURABLE-02.** After a restart of MongoDB, what remains is `09` "Engines". MongoDB must be 7 or newer (Compose: 8.0) and a replica set. Every write uses `w: 'majority', j: true`, and reads use the primary. The server must refuse to start when `hello` has no set name, the server is older than 7.0, or a probe write with that concern is not acknowledged. A claim whose acknowledgement fails is not spent (the transaction aborts, or the spend is undone). A deletion has already removed the record when the acknowledgement fails after the commit.
+- **STORAGE-DURABLE-03.** Bridge must not serve an empty store in place of one it cannot reach. The answers and the startup failure are `12` "Calls the server makes".
 - **STORAGE-DURABLE-04.** A write that MongoDB refuses because the disk is full must be answered `storage_full`.
 
 ### Time to live and removal
@@ -57,7 +56,7 @@ Server only, in three setups:
 
 ### Limits
 
-- **STORAGE-LIMIT-01.** Bridges (50 000), messages on one bridge (1000), open uploads per side (4), body size, file size, sessions (10 000, 30 per bridge) and the total bytes must be enforced in the operation before the write. A chunk that would pass the cap must be refused and its object not kept; a refused replacement of a recorded chunk must leave the old chunk, or, when the store refused after the object was written, forget the chunk.
+- **STORAGE-LIMIT-01.** The caps in `01` "Limits" (how many bridges, how many messages on one bridge, open uploads per side, body size, file size, sessions, and the total bytes) must be enforced in the operation before the write. A chunk that would pass the cap must be refused and its object not kept; a refused replacement of a recorded chunk must leave the old chunk, or, when the store refused after the object was written, forget the chunk.
 - **STORAGE-LIMIT-02.** Filling the budget must give `storage_full` and leave the stored bridges readable and the process up. Concurrent creates must not pass `maxBridges`, and concurrent texts must not pass `BRIDGE_MAX_RECORD_BYTES`.
 
 ### Security

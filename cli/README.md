@@ -26,7 +26,7 @@ echo "secret" | passwork-bridge send          # prints the link; standard input 
 echo "secret" | passwork-bridge send --ttl 1h --views 3   # expires in an hour, opens up to 3 times
 echo "https://…/b/<id>#<key>" | passwork-bridge get   # opens a link read from standard input and prints the secret (spends a view)
 passwork-bridge send                          # on a terminal, asks for the secret with hidden typing
-passwork-bridge send < secret.txt             # a file, up to 50 KB of UTF-8 text
+passwork-bridge send < secret.txt             # a file of UTF-8 text, at most 50 KB
 ```
 
 Options for `send`: `--ttl` (`30m`, `1h`, `1d`; default `1d`, the server caps it), `--views` (default 1), `--server` or `$BRIDGE_SERVER` (default `https://bridge.passwork.pro`). `get` takes the server from the link. The link is printed on standard output, messages go to standard error.

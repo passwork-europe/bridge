@@ -1,5 +1,10 @@
 # Privacy (the policy page)
 
+## Scope
+
+This file owns this feature's behaviour and its requirement numbers. Cross-cutting facts are owned by the numbered specs. The ownership sentence is in `AGENTS.md` under "Ownership".
+
+
 This spec covers the privacy policy page of the Bridge service and apps: what it must say, in which languages, and where it exists. The page lives at `/privacy` on Passwork's official instance, and its English text is in the repository.
 
 ## 1. Purpose and scope
@@ -20,7 +25,7 @@ The privacy policy of the Bridge service and apps: who is responsible, what is n
 
 - **PRIV-01.** The page is reachable at `/privacy`, with one `h1` and thirteen `h2` sections in this order: who is responsible, what we do not collect, what happens to what you send, what the server sees, who else receives data, why we process it and on what basis, how long we keep it, on your device, permissions in the apps, your own server, children, your rights, contact (GDPR Art. 13, LSSI-CE Art. 10, Apple 5.1.1).
 - **PRIV-02.** The text states only what the product does (`docs/api.md` "Trust", `docs/threat-model.md`, `PrivacyInfo.xcprivacy`): no account, no analytics or tracking, content encrypted on the device with the key in the fragment, the server holds ciphertext, sizes, times and token hashes, the network address and device label, the push token if allowed. A change to what the server sees is a change to this page.
-- **PRIV-07.** Time and erasure are stated as the code does them: the longest life of a bridge is `maxTtlSeconds` (3 days; if the live server sets another value, the text and `docs/threat-model.md` change with it); nothing is erased on the last view, the ciphertext stays until expiry or deletion; a restart erases everything; a network address is not written to logs.
+- **PRIV-07.** Time and erasure are stated as the code does them: the longest life of a bridge is `BRIDGE_MAX_TTL_SECONDS` (`01` "Limits"); nothing is erased on the last view, the ciphertext stays until expiry or deletion; what a restart keeps is `09` "Engines"; a network address is not written to logs.
 - **PRIV-08.** The controller (Passwork Europe S.L., Spain), the legal bases, the recipients (Apple's push service, Google Maps on a press, the hosting providers), the rights and the Spanish Data Protection Agency are named. The registered office and tax number (given by the owner 2026-11-17) are in `privacy.whoP1`; the commercial-registry data are not (LSSI-CE Art. 10 may want them).
 
 ### Languages and the repository copy

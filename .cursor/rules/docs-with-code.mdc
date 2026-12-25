@@ -1,0 +1,8 @@
+---
+description: Update the owning spec, and a human-readable page that states the same fact, in the same change as the code.
+alwaysApply: true
+---
+
+# Docs change with the code
+
+When behaviour or a convention changes, follow [.agents/rules/docs-with-code.md](../../.agents/rules/docs-with-code.md).

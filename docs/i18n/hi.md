@@ -58,6 +58,7 @@ Errors follow Google/Apple Hindi: what happened in the passive ("… नही�
 
 | English | Hindi | Rejected | Why / source |
 |---|---|---|---|
+| About (header link) | परिचय | इसके बारे में | Short header word. इसके बारे में is longer than the other header links. |
 | bridge (the one-time object) | ब्रिज (m.), pl. ब्रिज | पुल; लिंक | The object carries the product's name, like ブリッジ in Japanese and "Bridge" in German. "पुल" reads literal; not every bridge is a link (chats, channels). Masculine, after लिंक/पुल. |
 | Bridge, Bridge by Passwork, Passwork | not translated (Latin) | — | Brand. "Bridge" in Latin = the app, "ब्रिज" in Devanagari = the object. |
 | secret | सीक्रेट (m.) | गुप्त जानकारी; रहस्य | Short, the loanword users know from "सीक्रेट चैट" (Telegram Hindi); "रहस्य" is a mystery, "गुप्त जानकारी" too long for buttons. |

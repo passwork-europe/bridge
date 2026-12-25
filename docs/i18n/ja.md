@@ -39,7 +39,7 @@ Short, calm, factual. No exclamation marks. No marketing superlatives that the E
 
 - Counts take the Japanese counter in the message: devices 台 (2台のデバイス, 1台中…), views 回 (閲覧1回), days 日, hours 時間, minutes 分, letters 文字. No plural forms beyond `other`.
 - Ordinals: {n}文字目. "N of M": `{max}台中{joined}台`, `{total}文字中{n}文字目`.
-- Sizes keep the unit with a space as Apple's ByteCountFormatter prints it in Japanese: `100 MB`, `50 KB`, `4 MiB`.
+- Sizes keep a space before the unit, as Apple's ByteCountFormatter prints them in Japanese. A file is at most 100 MiB, a text at most 50 KB, and a file travels in chunks of 4 MiB.
 - Relative time: たった今, 5分前, 3時間前, 2日前.
 - Dates, times and sizes produced by code go through `Intl`; never in the string.
 
@@ -47,6 +47,7 @@ Short, calm, factual. No exclamation marks. No marketing superlatives that the E
 
 | English | Japanese | Rejected | Why / source |
 |---|---|---|---|
+| About (header link) | 概要 | このBridgeについて; 紹介 | Short header word for the product page. このBridgeについて is too long for the header. |
 | bridge (the one-time object) | ブリッジ | 橋, リンク, 共有 | Product noun; katakana is how Japanese UIs carry such terms (Slack チャンネル, Notion ページ). リンク is taken by "link". |
 | Bridge, Bridge by Passwork, Passwork | not translated | — | Brand. |
 | secret | シークレット | 秘密, 秘密情報, 機密情報 | Used by GitHub and AWS Japanese UIs (シークレット); 秘密 sounds personal, 機密情報 is corporate. |

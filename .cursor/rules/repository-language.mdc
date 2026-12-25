@@ -1,0 +1,8 @@
+---
+description: Keep the repository in English.
+alwaysApply: true
+---
+
+# Repository language
+
+Write the repository language. Follow [.agents/rules/repository-language.md](../../.agents/rules/repository-language.md).

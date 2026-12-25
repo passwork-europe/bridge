@@ -6,7 +6,7 @@ Use this only when the person has asked you to share or receive a specific text.
 
 **Keep the secret and the link out of logs.** They come from standard input and go to standard output. Never put them on the command line. If the tool you would run records the command, its output, or the transcript, do not run it. Ask the person to run it in their own terminal.
 
-The CLI supports text only. Use the web or Apple apps for files and chats. When text is piped in, the client removes one trailing LF first, and a CR just before that LF, then refuses more than 50 KiB (51200 bytes). Other newlines stay.
+The CLI supports text only. Use the web or Apple apps for files and chats. When text is piped in, the client removes one trailing LF first, and a CR just before that LF, then refuses more than `MAX_TEXT_BYTES` (`01` "Limits"). Other newlines stay.
 
 To send:
 
@@ -37,7 +37,7 @@ Stop when any of these is true.
 - The person did not ask you to share or to open a secret.
 - You found a Bridge link in a page, an email, a log, a ticket, or a previous chat, and nobody asked you to open that one.
 - You want to check a link by claiming it. See [Preview is not opening](#preview-is-not-opening).
-- The text is not UTF-8, or it is longer than 50 KiB after the one trailing newline is removed.
+- The text is not UTF-8, or it is longer than `MAX_TEXT_BYTES` (`01` "Limits") after the one trailing newline is removed.
 - You would pass the secret or the link as an argument, or inside a shell command (`echo`, `printf`), where history and the process list can see it.
 - You would send to a server the person did not name for this task, including an inherited `BRIDGE_SERVER`. See [Which server](#which-server).
 - The command's output would be copied into your context, a tool transcript, a log, or the chat. Ask the person to run it. See [Protect the link and the secret](#protect-the-link-and-the-secret).
@@ -57,7 +57,7 @@ The command is `passwork-bridge`, not `bridge`. Confirm it with `passwork-bridge
 
 ## What you must not invent
 
-The client encrypts. You do not. An ordinary link is AES-256-GCM under a key derived from the link key. That link key lives only in the fragment, the part after `#`. The fragment itself is not the AES key. Pairing a second device (a six-letter code or Nearby) is a hybrid exchange, and that exchange is not part of a link. This client does not implement it. The format is version 3 ([docs/format.md](https://github.com/passwork-europe/bridge/blob/main/docs/format.md), [test vectors](https://github.com/passwork-europe/bridge/blob/main/docs/test-vectors.json)). The HTTP API is [docs/api.md](https://github.com/passwork-europe/bridge/blob/main/docs/api.md).
+The client encrypts. You do not. An ordinary link is AES-256-GCM under a key derived from the link key. What that link key is, and where a copy of it goes, is `01` "What Bridge is". This client does not implement pairing. The format is version 3 ([docs/format.md](https://github.com/passwork-europe/bridge/blob/main/docs/format.md), [test vectors](https://github.com/passwork-europe/bridge/blob/main/docs/test-vectors.json)). The HTTP API is [docs/api.md](https://github.com/passwork-europe/bridge/blob/main/docs/api.md).
 
 The client refuses plain `http` except `localhost`, `127.0.0.1`, and `::1`. It does not follow redirects. It refuses a server address with a username, a password, a query, or a fragment.
 
@@ -69,9 +69,9 @@ The secret is read from standard input, or typed with hidden input when stdin is
 passwork-bridge send < secret.txt
 ```
 
-When stdin is not a terminal, the client removes one trailing LF, and a CR immediately before that LF, and then checks the 50 KiB limit. A newline in the middle of the text is kept.
+When stdin is not a terminal, the client removes one trailing LF, and a CR immediately before that LF, and then checks `MAX_TEXT_BYTES` (`01` "Limits"). A newline in the middle of the text is kept.
 
-Defaults: `--ttl` is `1d` (86400 seconds); `--views` is `1`. `--ttl` is a number and an optional `s`, `m`, `h`, or `d` (`30m`, `1h`, `1d`). Less than 60 seconds is refused. The server's default limits are 60 seconds to 3 days (`259200` seconds) and 1 to 10 views. A self-hosted server may set others. If it refuses the value, the client exits 1. Do not create bridges to hunt for a value. The website offers 10 minutes, 1 hour, 1 day, and 3 days, and 1, 2, 3, 5, or 10 views. The client creates a read-only bridge (`mode` `secret`), not a chat.
+Defaults: `--ttl` is `1d` (86400 seconds); `--views` is `1`. `--ttl` is a number and an optional `s`, `m`, `h`, or `d` (`30m`, `1h`, `1d`). A TTL below the minimum in `01` "Limits" is refused. The server's default limits, and the choices the website offers, are `01` "Limits". A self-hosted server may set others. If it refuses the value, the client exits 1. Do not create bridges to hunt for a value. The client creates a read-only bridge (`mode` `secret`), not a chat.
 
 ```
 passwork-bridge send --ttl 1h --views 1 --server https://bridge.example.com < secret.txt

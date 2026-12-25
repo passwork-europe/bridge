@@ -32,9 +32,9 @@ On this page:
 
 ## 1. The link key and the keys derived from it
 
-A bridge has one **link key**: 32 random bytes. It travels only in the fragment of the link, `/b/<bridgeId>#<base64url(link key)>` (43 characters), and is never sent to a server. A client that opens a link refuses a fragment that is not canonical base64url of exactly 32 bytes.
+A bridge has one **link key**: 32 bytes (`KEY_BYTES`, 256 bits). The browser puts it in the share link after `#` and does not send that part. A second device receives that same key only as the plaintext inside the wrapped key. A client that opens a link refuses a fragment that is not canonical base64url of exactly `KEY_BYTES`.
 
-The link key is never used to encrypt. Two kinds of key are derived from it:
+The link key is not used to encrypt. Two kinds of key are derived from it:
 
 | Parameter | Value |
 |---|---|
@@ -111,7 +111,7 @@ So a message opens only for the bridge, the id, the side, the kind, the device a
 
 ### 2.2 A chunk envelope
 
-A file is cut into chunks of 4 MiB of plaintext (the last may be shorter; an empty file is one empty chunk):
+A file is cut into chunks of 4 MiB of plaintext (`CHUNK_BYTES`; the last may be shorter; an empty file is one empty chunk):
 
 ```text
 chunk = version ‖ suite ‖ flags ‖ ciphertext ‖ tag(16)
@@ -162,7 +162,7 @@ A reader checks that `padded` has exactly that length, that the stored `len` fit
 - **File header**: UTF-8 JSON `{"name": string, "type": string, "size": integer ≥ 0, "chunkBytes": integer ≥ 1, "nonce": string}`.
   - The reader checks the types, the integers (safe integers) and that `nonce` is exactly 22 characters of the base64url alphabet (it is used as text, §6).
   - It removes C0 and C1 control characters, DEL, the line and paragraph separators (U+2028, U+2029) and every bidirectional mark, override and isolate (U+061C, U+200E, U+200F, U+202A–U+202E, U+2066–U+2069) from `name`, and keeps at most 255 characters of it.
-  - The writer does the same before it seals, so a header stays within the 4 096 size class (§3) and a header envelope within 5 519 base64url characters.
+  - The writer does the same before it seals, so a header stays within the 4 096 size class (§3) and a header envelope within 5519 base64url characters (`FILE_HEADER_MAX_CHARS`).
 - **Deletion mark**: `sender(8) ‖ seq(4)` of the message it removes. It is posted to the API as a message of kind `text`.
 
 ## 5. Order and deletion

@@ -43,12 +43,12 @@ test('the agent guide is an English article, the two actions match in height, an
   await expectAccessible(page);
 });
 
-test('the phone menu opens Cases and shows the seven cases', async ({ page }) => {
-  test.skip(test.info().project.name !== 'mobile', 'on a phone Cases is in the menu');
+test('the phone menu sends About to Passwork, and /cases still shows the seven cases', async ({ page }) => {
+  test.skip(test.info().project.name !== 'mobile', 'on a phone About is in the menu');
   await page.goto('/');
   await page.getByTestId('menu-button').click();
-  await page.getByTestId('phone-menu').getByRole('link', { name: 'Cases' }).click();
-  await expect(page).toHaveURL(/\/cases$/u);
+  await expect(page.getByTestId('phone-menu').getByRole('link', { name: 'About' })).toHaveAttribute('href', 'https://passwork.pro/bridge/');
+  await page.goto('/cases');
   await expect(page.getByTestId('case')).toHaveCount(7);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/cases$/u);
   await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
@@ -59,7 +59,8 @@ test('public pages keep one set of metadata from /agents through developers to h
   await page.goto('/agents');
   await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveCount(1);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/agents$/u);
-  await page.getByTestId('nav-developers').click();
+  await expect(page.getByTestId('nav-developers')).toHaveAttribute('href', 'https://passwork.pro/bridge/developers/');
+  await page.goto('/developers');
   await expect(page).toHaveURL(/\/developers$/u);
   await expect(page.locator('link[rel="alternate"]')).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/developers$/u);

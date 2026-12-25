@@ -44,7 +44,7 @@ Out of scope:
 
 ## What Bridge promises
 
-- **The server never sees the key or the plaintext.** The key lives in the link fragment (`/b/<id>#<key>`), and the AES-256-GCM keys that seal are derived from it.
+- **The server never sees the key or the plaintext.** The link key sits in the share link after `#`, and a browser does not send that part. The server stores ciphertext. The keys that seal a text or a file are derived from that link key on the device.
 - **What a server that behaves badly can still do:** deny service, or, when two devices are paired by a connect code or Nearby, try to put itself in between. The limits are described under "Trust" in [the API reference](api.md#trust) and in [the post-quantum key exchange](post-quantum.md).
 - **The cryptography in use** is listed in [the encryption notice](encryption.md).
 

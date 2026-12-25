@@ -1,5 +1,10 @@
 # Folder share
 
+## Scope
+
+This file owns this feature's behaviour and its requirement numbers. Cross-cutting facts are owned by the numbered specs. The ownership sentence is in `AGENTS.md` under "Ownership".
+
+
 Folder share would let a person share a whole folder through one link, like a file-sharing service: the recipient browses it and downloads the whole folder or single files, and the server sees only ciphertext, counts and sizes. It would live in the website's File tool, in the Mac app (Finder, the Share menu and the menu bar icon) and on the bridge page that opens the link.
 
 > **Note:** Status: proposal (no code yet).
@@ -36,7 +41,7 @@ A folder is one `secret` bridge. Its items are existing messages: one encrypted 
 
 ## 4. Limits
 
-- **FOLDER-LIM-01.** At most 500 files, 200 MB in total, 100 MB per file (the existing file limit), paths up to 1024 characters, folders nested up to 16 levels. The server's 1000 messages per bridge and 2 GiB storage still apply.
+- **FOLDER-LIM-01.** At most 500 files, 200 MB in total, the file limit in `01` "Limits" per file, paths up to 1024 characters, folders nested up to 16 levels. The message cap and the storage budget are `01` "Limits".
 - **FOLDER-LIM-02.** Over a limit the sender is told which one, before anything is uploaded: "That folder has more than 500 files" / "That folder is larger than 200 MB".
 - **FOLDER-LIM-03.** Skipped, never sent, and counted in a notice: symbolic links and aliases, hidden system files (`.DS_Store`, `Thumbs.db`, `desktop.ini`), empty folders. The notice says how many were left out.
 
@@ -92,4 +97,4 @@ sequenceDiagram
 ## 9. Not verified / open
 
 - The Mac Finder selection on a signed build (the existing quick send has the same open point).
-- Whether 200 MB is the right cap: it follows the server's in-memory store (ADR 0001); raising it needs a storage change.
+- Whether 200 MB is the right cap. What a restart keeps is `09` "Engines".

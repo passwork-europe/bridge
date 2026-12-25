@@ -11,7 +11,7 @@ Thank you for helping. Before you start, read:
 
 ## How Bridge is developed
 
-Bridge is developed in a private repository. This repository is where we publish the source and receive proposals: every release arrives here as one commit, tagged `vX.Y.Z`, and the Docker images and packages of that release are built from exactly that tree.
+Bridge is developed in a private repository. This repository is where we publish the source and receive proposals: every release arrives here as one commit, tagged `server/<version>`, `cli/<version>`, `macos/<version>` and `ios/<version>`. The Docker image of that release is `passwork/bridge:<version>`, built from exactly that tree.
 
 So `main` here is the latest release, not a working branch. Base your pull request on `main`.
 
@@ -42,7 +42,7 @@ Releases are not daily, so an accepted pull request may stay open, labelled `acc
 
 - Everything in the repository is English: code, comments, docs, commit messages.
 - New interface text is short, plain English; headings have no trailing period. Every text goes through `t()` and is added to all ten catalogues in `web/src/i18n/messages/` (see [the translations guide](i18n/README.md), `docs/i18n/README.md`).
-- Run `npm run check` (lint, types, tests) before you open a pull request. For interface changes, also run `npm run e2e -w web` (it needs `npm run build`).
+- Run `npm run check` before you open a pull request. It runs lint, typecheck, the copyright-year check, the source-character check, the SPDX check, the code-map check, the documentation-reference check, then the tests. For interface changes, also run `npm run e2e -w web` (it needs `npm run build`).
 - Both themes, three widths (desktop, tablet, phone), `prefers-reduced-motion` and axe must stay clean.
 - Secrets never go to logs, URLs (other than the fragment) or analytics.
 - A change to a feature's behaviour changes its spec in `docs/specs/` too, and cites the requirement numbers it touches.

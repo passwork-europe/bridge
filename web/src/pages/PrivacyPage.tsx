@@ -12,7 +12,7 @@ import styles from './ResponsibleUsePage.module.css';
 /** Where a question goes: the same address as a security or abuse report (docs/SECURITY.md). */
 const CONTACT_ADDRESS = 'support@passwork.pro';
 /** The day the text was last changed; change it with the text. */
-const UPDATED = '2026-11-17';
+const UPDATED = '2026-12-16';
 
 interface Section {
   readonly id: string;

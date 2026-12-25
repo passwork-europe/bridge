@@ -52,6 +52,7 @@ Errors follow Brazilian Apple/Google: what happened, then what to do. “Não fo
 
 | English | Portuguese (Brazil) | Rejected | Why / source |
 |---|---|---|---|
+| About (header link) | Sobre | Sobre nós | Apple pt-BR About. “Sobre nós” is a company page. |
 | bridge (the one-time object) | a bridge, pl. as bridges | ponte; o bridge; link | “Apagar ponte” reads literal and odd; the object carries the product's name, kept lowercase. Gender follows the Portuguese equivalent (a ponte), the way Brazilians say “a live”, “a call”. Not every bridge is a link (chats, channels). |
 | Bridge (the product/app) | o Bridge (“Abra o Bridge”, “Atualize o Bridge”) | – | Brand, not translated. Masculine like “o app”; the article tells the app (o Bridge) from the object (a bridge). |
 | secret | segredo | secret; dado sigiloso | Plain word, Telegram pt-BR “Chat Secreto” family. |

@@ -7,10 +7,10 @@ This record explains why every cryptographic operation of the web client sits in
 ## Decision
 
 - **One folder, one entry.** Everything in the web client that seals, opens, derives, hashes or draws random bytes for a secret is in `web/src/crypto/`. Its `index.ts` is the one public entry; the rest of the app imports `@/crypto`.
-- **Labels and primitives in one place.** `labels.ts` holds every label, version byte and length of the formats (`message/v2`, `file/v1`, `hybrid/v2`, the exchange version, the commit and emoji labels, key and ciphertext sizes). `primitives.ts` is the only file that calls `crypto.subtle`.
+- **Labels and primitives in one place.** `labels.ts` holds every label, version byte and length of the formats: `passwork-bridge/v3/key/message`, `passwork-bridge/v3/key/file`, `passwork-bridge/v3/key/draft`, `passwork-bridge/hybrid/v3`, the exchange version, the commit and emoji labels, key and ciphertext sizes. The written form is [docs/format.md](../format.md). `primitives.ts` is the only file that calls `crypto.subtle`.
 - **A lint rule.** ESLint outside the folder fails on:
   - `crypto.subtle`, `crypto.getRandomValues`, `globalThis.crypto`, `window.crypto`, a bare `crypto`;
-  - `Math.random` (the five files that use it for animation, retry jitter and the demo's made-up device names are listed by name);
+  - `Math.random` (the files that use it for animation and retry jitter are the exception list in `web/eslint.config.js`);
   - `@noble/*`, `node:crypto`;
   - any import of `@/crypto/…` instead of `@/crypto`.
 - **The server's copy.** The server writes the same lengths, the version byte and the commit labels in `server/src/exchangeKeys.ts` to check shapes. Two copies stay; `web/test/labels.test.ts` fails when they differ. Making the server import a shared executable module is left for a separate step, because it touches the build and the Docker image.

@@ -1,0 +1,8 @@
+---
+description: Do not sign commits or docs with a tool name.
+alwaysApply: true
+---
+
+# No tool attribution
+
+Before a commit, follow [.agents/rules/no-tool-attribution.md](../../.agents/rules/no-tool-attribution.md).

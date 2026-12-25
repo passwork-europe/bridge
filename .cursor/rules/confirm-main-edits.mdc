@@ -1,0 +1,8 @@
+---
+description: Ask before editing, committing, or pushing the protected branch main.
+alwaysApply: true
+---
+
+# Confirm changes on main
+
+Before a commit or a push of `main`, follow [.agents/rules/confirm-main-edits.md](../../.agents/rules/confirm-main-edits.md).

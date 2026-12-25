@@ -31,5 +31,5 @@ Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
   },
 });
 
-// jsdom does not lay anything out, so it has no scrollIntoView (the branded Select uses it to keep the active choice in view)
+// jsdom does not lay anything out, so it has no scrollIntoView
 Element.prototype.scrollIntoView = () => undefined;

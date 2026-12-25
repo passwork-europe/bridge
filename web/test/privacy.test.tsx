@@ -52,7 +52,7 @@ describe('privacy page (PRIV-01…PRIV-04)', () => {
       'Contact',
     ]);
     expect(screen.getAllByRole('listitem')).toHaveLength(6);
-    expect(screen.getByTestId('privacy-updated')).toHaveTextContent('Last updated: November 17, 2026');
+    expect(screen.getByTestId('privacy-updated')).toHaveTextContent('Last updated: December 16, 2026');
     expect(document.title).toBe('Passwork Bridge — privacy');
   });
 
@@ -88,8 +88,10 @@ describe('privacy page (PRIV-01…PRIV-04)', () => {
 
   it('says what the code does about time and erasure (PRIV-07)', () => {
     const text = KEYS.map((key) => (en as Record<string, string>)[key]).join('\n');
-    // The longest life of a bridge is 3 days (config.ts, maxTtlSeconds); nothing is erased on the last view.
+    // The longest life of a bridge is 3 days (`01` "Limits"); a restart follows `09` "Engines".
     expect(text).toContain('after 3 days at most');
+    expect(text).toContain('with MongoDB, bridges that have not expired remain');
+    expect(text).not.toMatch(/held in memory only|erases everything/i);
     expect(text).not.toMatch(/7 days|after its last view|no third-party/i);
     expect(text).toMatch(/Apple/);
     expect(text).toMatch(/Google/);

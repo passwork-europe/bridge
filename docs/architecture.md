@@ -8,7 +8,7 @@ The wire format is in [the API reference](api.md), the cryptography in [the encr
 
 | Part | Where | Job |
 |---|---|---|
-| Shared contract | `shared/contract.d.ts` | The API types that cross the wire (roles, messages, bridge view, presence, events), declared once and imported by both sides. A test fails if either side declares them again. |
+| Shared contract | `shared/contract.d.ts` | The API types that cross the wire (roles, messages, bridge view, presence, events). They are declared only in this file. |
 | Server | `server/src/` | Fastify composed in `app.ts`; routes and JSON schemas in `routes/`, headers and CSP in `headers.ts`, static files and the page in `pages.ts`, event streams in `streamRoutes.ts` and `eventStream.ts`, the error handler in `errorHandler.ts`; the rules in `service.ts` and `service/` (one file per capability); Nearby (`nearby.ts`); storage (`store.ts`). |
 | Web client | `web/src/` | React app: the screens, the crypto, the transports. Everything secret happens here. |
 | Apple apps | `apps/apple/` | One Xcode project for iPhone, iPad and Mac. It wraps the web build (`sync-web.mjs` copies it in); no cryptography of its own. |
@@ -135,16 +135,16 @@ A page that has opened a bridge keeps its link key in the tab's `sessionStorage`
 
 ### Flows and screens
 
-- `hooks/` and `services/` hold the flows that touch crypto, transport and navigation. For example, `useMessageOrder` checks the list the server sent for holes and hides the deletion marks; `services/deletion.ts` makes the mark before an owner removes a message.
-- `pages/` and `components/` are the screens and their parts, and call neither the crypto nor the transport directly.
+- `hooks/` and `services/` hold the multi-step flows. For example, `useMessageOrder` checks the list the server sent for holes and hides the deletion marks; `services/deletion.ts` makes the mark before an owner removes a message. Where a new flow goes is `02` "Where a change goes".
+- `pages/` and `components/` are the screens and their parts. These call `@/crypto` or `@/api` themselves: `pages/useBridge.ts` claims, posts and seals a draft; `pages/BridgePage.tsx` imports the link key; `pages/HomePage.tsx` asks whether cryptography is available; `components/Nearby.tsx` asks the same and opens the Nearby stream; `components/ShareCodePanel.tsx` and `components/EmojiReels.tsx` read a constant from `@/crypto`.
 - Design tokens are in `styles/global.css`.
 
 ## How a bridge works
 
-1. The browser makes a random 256-bit link key. The AES-256-GCM keys that seal a text and each file are derived from it with HKDF-SHA-256 (the layouts are in [the data format](format.md)), and a text is padded to a size class. The link key goes into the link fragment (`/b/<id>#<key>`), which browsers never send to a server.
+1. The browser makes a 256-bit link key, puts it in the share link after `#`, and derives the AES-256-GCM keys from it. A browser does not send the fragment. The server stores ciphertext. Layouts are in [the data format](format.md).
 2. The server stores the ciphertext under an id, behind an owner token. It keeps the bridge for a time to live and a number of views.
 3. A recipient opens the link and sees a sealed card (a preview with no ciphertext, no view spent). The Open secret button on a text, or Download on a file, takes a claim token: this spends a view and brings the ciphertext, and the browser decrypts it.
-4. A second device can join without a link: by a six-letter connect code or through Nearby, both with a hybrid ECDH P-256 and ML-KEM-768 exchange in which the server only relays public keys and the wrapped bridge key. The owner commits to its key first, shows it only after the other device answered, and both people compare four emoji before the key goes. See [the API reference](api.md).
+4. A second device can join without a link: by a six-letter connect code or through Nearby. Both are a hybrid ECDH P-256 and ML-KEM-768 exchange, and both screens show four emoji. The link key travels only as the plaintext inside the wrapped key. See [the API reference](api.md).
 5. In `chat` mode both sides post; changes reach open pages over an event stream.
 
 Steps 1 to 3 as a sequence:
@@ -154,7 +154,7 @@ sequenceDiagram
   participant O as Owner's browser
   participant S as Server
   participant R as Recipient's browser
-  Note over O: Makes a random 256-bit link key, derives the AES-256-GCM keys with HKDF-SHA-256, pads the text to a size class and seals it
+  Note over O: Seals the text. The key rule is spec 01
   O->>S: Ciphertext
   Note over S: Stores it under an id, behind an owner token, for a time to live and a number of views
   Note over O,R: The link key rides in the link fragment, which browsers never send to a server
@@ -177,6 +177,6 @@ Without `BRIDGE_MONGO_URL` the records and the chunks are in the process, as in 
 
 ## Keeping this current
 
-A change that moves a responsibility, adds a route group, changes where state lives or touches the protocol updates this file, [the threat model](threat-model.md) or an ADR in the same commit.
+A change that moves a responsibility, adds a route group, changes where state lives or touches the protocol follows [the same-change rule](../.agents/rules/docs-with-code.md). Where the code goes is `02` "Where a change goes". Where state lives is `09` "Engines". This page is the file-by-file map of that layout, in plain language.
 
 Where each component, message, token, setting, test id and route is used is in [the map of the code](map.md), generated from the code (`node scripts/gen-map.mjs`; `npm run check` fails when it is stale). What to check before changing a given kind of thing is in [the checklists](checklists.md).

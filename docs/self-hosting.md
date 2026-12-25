@@ -32,14 +32,14 @@ The image is the production build: the compiled server and the built site, on a 
 
 `docker/compose.yaml` runs Bridge and, in front of it, nginx on ports 80 and 443; with Let's Encrypt a third container, `lego`, gets the certificate and renews it.
 
-The settings live in `docker/.env`, next to the Compose file, where Compose reads them: copy `docker/.env.example` and set `BRIDGE_DOMAIN` (several names are separated by commas). nginx answers for those names only: a request for any other name, or for the machine's address, has its connection closed, and over TLS the handshake is refused.
+The settings live in docker/.env, next to the Compose file, where Compose reads them: copy `docker/.env.example` and set `BRIDGE_DOMAIN` (several names are separated by commas). nginx answers for those names only: a request for any other name, or for the machine's address, has its connection closed, and over TLS the handshake is refused.
 
 ### Choose how to run it
 
 | Way | What you need | What you change |
 |---|---|---|
 | [With a certificate from Let's Encrypt](#with-a-certificate-from-lets-encrypt) | The domain's DNS record pointing at the machine, ports 80 and 443 open | Set `BRIDGE_DOMAIN`; `COMPOSE_PROFILES=letsencrypt` is already in `docker/.env.example` |
-| [With a certificate of your own](#with-a-certificate-of-your-own) | `fullchain.pem` and `privkey.pem` | Remove `COMPOSE_PROFILES=letsencrypt` and put the two files in `docker/tls/` |
+| [With a certificate of your own](#with-a-certificate-of-your-own) | `fullchain.pem` and `privkey.pem` | Remove `COMPOSE_PROFILES=letsencrypt` and put the two files in docker/tls/ |
 | [Behind a proxy of your own](#behind-a-proxy-of-your-own) | A proxy that keeps the rules under [Behind the proxy](#behind-the-proxy) | Run Bridge alone, its port on `127.0.0.1` only |
 
 To run a released image instead of a build of your own, see [the published image](#the-published-image).
@@ -68,8 +68,8 @@ The account key and the certificates stay in the `passwork-bridge_lego` volume, 
 
 ### With a certificate of your own
 
-1. Remove `COMPOSE_PROFILES=letsencrypt` from `docker/.env`.
-2. Put two files in `docker/tls/` (or the directory `BRIDGE_TLS_DIR` names, relative to `docker/`): `fullchain.pem`, the certificate followed by its intermediates, and `privkey.pem`, its key.
+1. Remove `COMPOSE_PROFILES=letsencrypt` from docker/.env.
+2. Put two files in docker/tls/ (or the directory `BRIDGE_TLS_DIR` names, relative to `docker/`): `fullchain.pem`, the certificate followed by its intermediates, and `privkey.pem`, its key.
 3. nginx runs as uid 101 and must be able to read the key. As root on the host:
 
 ```sh
@@ -94,7 +94,7 @@ docker compose -f docker/compose.yaml -f docker/compose.own-proxy.yaml up -d bri
 `docker/nginx/nginx.conf` and `docker/nginx/https.conf` are the configuration to start from: for nginx on the host, proxy to `127.0.0.1:8080` and give it your `server_name` and certificate paths. Whatever the proxy, it must:
 
 - keep buffering off for the event streams (Server-Sent Events);
-- allow request bodies of 8 MB (files of up to 100 MB travel as encrypted chunks of 4 MiB);
+- allow request bodies of 8 MiB (a file is at most 100 MiB and travels as encrypted chunks of 4 MiB);
 - keep the rules under [Behind the proxy](#behind-the-proxy) below.
 
 The same limits without Compose:
@@ -104,7 +104,7 @@ docker run -d --name bridge --restart unless-stopped --init \
   --read-only --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m \
   --cap-drop ALL --security-opt no-new-privileges:true \
   --user 65532:65532 \
-  --ulimit core=0 --memory 3g --memory-swap 3g --pids-limit 256 --cpus 1 \
+  --ulimit core=0 --memory 1g --memory-swap 1g --pids-limit 256 --cpus 1 \
   --log-opt max-size=10m --log-opt max-file=5 \
   -e BRIDGE_TRUST_PROXY=1 \
   -p 127.0.0.1:8080:8080 \
@@ -113,7 +113,7 @@ docker run -d --name bridge --restart unless-stopped --init \
 
 ### The published image
 
-Instead of a build of your own, set `BRIDGE_VERSION=X.Y.Z` in `docker/.env` (as in the `vX.Y.Z` tags) and run:
+Instead of a build of your own, set `BRIDGE_VERSION=<version>` in docker/.env (the image is `passwork/bridge:<version>`, published by the git tag `server/<version>`) and run:
 
 ```sh
 docker compose -f docker/compose.yaml pull
@@ -124,7 +124,7 @@ Pin a version rather than `latest`, which changes under you on the next pull.
 
 ### Settings
 
-These go in `docker/.env`. All but `BRIDGE_DOMAIN` are optional; `docker/.env.example` explains each.
+These go in docker/.env. All but `BRIDGE_DOMAIN` are optional; `docker/.env.example` explains each.
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -132,28 +132,28 @@ These go in `docker/.env`. All but `BRIDGE_DOMAIN` are optional; `docker/.env.ex
 | `COMPOSE_PROFILES=letsencrypt` | in `docker/.env.example` | Start lego. Without it, nginx expects files of your own |
 | `BRIDGE_ACME_EMAIL` | | The contact of the Let's Encrypt account (it no longer sends expiry mail) |
 | `BRIDGE_ACME_SERVER` | `letsencrypt` | `letsencrypt`, `letsencrypt-staging`, or the address of another ACME directory |
-| `BRIDGE_TLS_DIR` | `./tls`, that is `docker/tls` | Where `fullchain.pem` and `privkey.pem` of your own are |
+| `BRIDGE_TLS_DIR` | `./tls`, that is docker/tls | Where `fullchain.pem` and `privkey.pem` of your own are |
 | `BRIDGE_TLS_MIN_VERSION` | `1.3`: TLS 1.3 only | `1.2` also lets in clients without TLS 1.3 |
 | `BRIDGE_BEHIND_CLOUDFLARE` | off | `1` only when the DNS record is proxied by Cloudflare (see "Behind the proxy"). Anything but `0` or `1` stops nginx |
 | `BRIDGE_HTTP_PORT` and `BRIDGE_HTTPS_PORT` | 80 and 443 | The ports on the host. Let's Encrypt checks port 80, and the redirect goes to 443; other ports only make sense when something forwards 80 and 443 to them |
 | `BRIDGE_VERSION` | | For the server: the image tag |
 | `BRIDGE_TRUST_PROXY` | 1 | For the server: the number of proxies in front of it (see [Behind the proxy](#behind-the-proxy)) |
-| `BRIDGE_MEMORY_LIMIT` | 3g | For the server: its memory limit (see [Memory, core files and swap](#memory-core-files-and-swap)) |
+| `BRIDGE_MEMORY_LIMIT` | 1g | For the server: its memory limit (see [Memory, core files and swap](#memory-core-files-and-swap)) |
 | `BRIDGE_CPUS` | 1 | For the server: its CPUs |
 | `BRIDGE_HOST_PORT` | 8080 | With `docker/compose.own-proxy.yaml`: the server's port on `127.0.0.1` |
 
 The server's own settings go under `environment:` in `docker/compose.yaml`. The server keeps ciphertext on the disk volume and in MongoDB, up to `BRIDGE_MAX_STORAGE_BYTES` (2 GiB by default): size the `blobs` volume for it. See "Storage" below.
 
-`docker/mongo.keyfile`, `docker/mongo.admin.password` and `docker/mongo.bridge.password` are required (Docker secrets); [MongoDB](#mongodb) shows how to make them.
+docker/mongo.keyfile, docker/mongo.admin.password and docker/mongo.bridge.password are required (Docker secrets); [MongoDB](#mongodb) shows how to make them.
 
 ### What each container may do
 
 | Container | Runs as | What it may do |
 |---|---|---|
 | `bridge` | uid 65532 | No shell, no capabilities, a read-only file system but for the `blobs` volume (`/tmp` in memory, not executable), no new privileges, no core file, no swap, 256 processes and one core. No port on the host: nginx reaches it over the Compose network |
-| `mongo` | uid 999, group 65532 | No capabilities, read-only but for the `mongo-data` volume and `/tmp`, authentication, no port on the host, 1 GB (the cache is 0.5 GB) |
-| `nginx` | its unprivileged user 101 | The official image of nginx's stable branch (`nginx:1.30.8-alpine-slim`) with the configuration in `docker/nginx`, which writes only to `/tmp`; the certificate and the Let's Encrypt volumes are mounted read-only. The same limits otherwise: no capabilities, read-only, 64 processes, 256 MB |
-| `lego` (Let's Encrypt only) | uid 101 | No capabilities, read-only but for its two volumes, 128 MB |
+| `mongo` | uid 999, group 65532 | No capabilities, read-only but for the `mongo-data` volume and `/tmp`, authentication, no port on the host, 1 GiB (the WiredTiger cache is `cacheSizeGB` 0.5) |
+| `nginx` | its unprivileged user 101 | The official image of nginx's stable branch (`nginx:1.30.8-alpine-slim`) with the configuration in `docker/nginx`, which writes only to `/tmp`; the certificate and the Let's Encrypt volumes are mounted read-only. The same limits otherwise: no capabilities, read-only, 64 processes, 256 MiB |
+| `lego` (Let's Encrypt only) | uid 101 | No capabilities, read-only but for its two volumes, 128 MiB |
 | `acme-init` (Let's Encrypt only) | root | Runs once before lego and hands the two volumes to uid 101. It is the only container that starts as root, with the single capability `CHOWN` and no network |
 
 Every image is pinned by digest, and Dependabot proposes new digests (`.github/dependabot.yml`).
@@ -176,9 +176,9 @@ Or, with the published image, the two commands above with the new `BRIDGE_VERSIO
 
 ## Memory, core files and swap
 
-`docker/compose.yaml` gives the `bridge` container `ulimits: core: 0` (no core file) and a memory limit that equals its swap limit (no swap): 3 GiB by default. The server holds only ciphertext and token hashes, so the risk is small, and the measure costs nothing.
+`docker/compose.yaml` gives the `bridge` container `ulimits: core: 0` (no core file) and a memory limit that equals its swap limit (no swap): 1 GiB when `BRIDGE_MEMORY_LIMIT` is unset, which is the value `docker/.env.example` shows. The process holds Node and the chunks of the requests in flight, each 4 MiB, not the files. The server holds only ciphertext and token hashes, so the risk is small, and the measure costs nothing.
 
-`BRIDGE_MEMORY_LIMIT` in `docker/.env` changes the limit (1 GiB by default: the process holds Node and the chunks of the requests in flight, 4 MiB each, not the files). A process that reaches the limit is killed by the kernel, and with MongoDB and the disk that no longer takes a bridge with it. The `docker run` line above sets the same limit.
+`BRIDGE_MEMORY_LIMIT` in docker/.env changes that limit. A process that reaches it is killed by the kernel, and with MongoDB and the disk that no longer takes a bridge with it. The `docker run` line above sets the same 1 GiB limit.
 
 Check on the host with `cat /proc/$(pgrep -f server/dist/main.js)/limits` (`Max core file size 0`).
 
@@ -289,7 +289,7 @@ All in the environment of the `bridge` container:
 |---|---|---|
 | `BRIDGE_MONGO_URL` | unset | `mongodb://host:27017` or `mongodb+srv://…`. Unset: everything is in the memory of the process and a restart drops it (development, a trial run); the server logs a warning. A password in the URL is accepted and is not logged; prefer the password file |
 | `BRIDGE_MONGO_USERNAME` | unset | The user Bridge connects as. Compose sets `bridge` |
-| `BRIDGE_MONGO_PASSWORD` or `BRIDGE_MONGO_PASSWORD_FILE` | | That user's password, or the path of a file holding it. Compose mounts `docker/mongo.bridge.password` as a secret. On Linux that file is owner root, group 65532, mode 0640 |
+| `BRIDGE_MONGO_PASSWORD` or `BRIDGE_MONGO_PASSWORD_FILE` | | That user's password, or the path of a file holding it. Compose mounts docker/mongo.bridge.password as a secret. On Linux that file is owner root, group 65532, mode 0640 |
 | `BRIDGE_MONGO_DATABASE` | `bridge` | The database. Collections have fixed names inside it |
 | `BRIDGE_MONGO_TLS_CA_FILE` | unset | CA bundle. Set it, and `tls=true` on the URL, when MongoDB is on another machine |
 | `BRIDGE_MAX_STORAGE_BYTES` | 2 GiB | Ciphertext the server keeps on the disk volume and in MongoDB. Size the `blobs` volume for it |
@@ -309,13 +309,13 @@ The server also refuses to start unless MongoDB is a replica set of version 7 or
 
 ### MongoDB
 
-The Compose service runs MongoDB 8 (`mongo:8.0`, pinned by digest) as uid 999 and group 65532. It is a one-node replica set with:
+The Compose service runs MongoDB 8 (`mongo:8.0.38`, pinned by digest) as uid 999 and group 65532. It is a one-node replica set with:
 
 - authentication;
 - the journal on;
 - server-side JavaScript off;
 - slow command logging silenced;
-- a WiredTiger cache of 0.5 GB under a 1 GB limit.
+- a WiredTiger cache of `cacheSizeGB` 0.5 under a 1 GiB limit.
 
 The key file is a Docker secret, copied at start to mode 0400 on a memory disk, because a bind mount keeps the mode of the host file.
 
@@ -323,8 +323,8 @@ There are two users:
 
 | User | Rights | Password |
 |---|---|---|
-| `admin` | Used to create the database and to apply a new bridge password | `docker/mongo.admin.password` |
-| `bridge` | `readWrite` on the database `bridge` only | `docker/mongo.bridge.password` |
+| `admin` | Used to create the database and to apply a new bridge password | docker/mongo.admin.password |
+| `bridge` | `readWrite` on the database `bridge` only | docker/mongo.bridge.password |
 
 Bridge connects as `bridge` and is not given the key file or the admin password.
 
@@ -346,12 +346,12 @@ MongoDB on another machine needs TLS (`tls=true` on `BRIDGE_MONGO_URL`, and `BRI
 
 ### Rotating passwords
 
-- **The `bridge` password:** write the new password into `docker/mongo.bridge.password` (same owner and mode), then restart `mongo` and `bridge` (`docker compose restart mongo bridge`). The entrypoint sets the user's password from that file on start, and the health check and Bridge read the same file.
+- **The `bridge` password:** write the new password into docker/mongo.bridge.password (same owner and mode), then restart `mongo` and `bridge` (`docker compose restart mongo bridge`). The entrypoint sets the user's password from that file on start, and the health check and Bridge read the same file.
 - **The `admin` password:** this is the one the entrypoint signs in with, so replacing the file alone locks it out. Instead:
   1. Change it in MongoDB first, while the file still holds the current password, with a `mongosh` script that reads the old and new passwords from files (`fs.readFileSync`) and calls `updateUser` — not from the command line or the environment.
-  2. Write the new password into `docker/mongo.admin.password`.
+  2. Write the new password into docker/mongo.admin.password.
   3. Restart `mongo`.
-- **The key file** is not a password: stop MongoDB, replace `docker/mongo.keyfile` (owner 999, mode 0400), and start it. A one-node set has no other member to agree with.
+- **The key file** is not a password: stop MongoDB, replace docker/mongo.keyfile (owner 999, mode 0400), and start it. A one-node set has no other member to agree with.
 
 The production deploy (`internal/deploy/server`) keeps the same three files under `secrets/`, that directory mode 0711 and owned by root so it can be traversed but not listed, and the APNs key under `apns/` rather than beside them.
 
@@ -375,25 +375,25 @@ A full disk is answered `storage_full`, the same as a full byte budget. Messages
 
 **Before you click, create the bucket:** private, versioning off, endpoint `https://<region>.digitaloceanspaces.com`. The key needs `GetObject`, `PutObject`, `DeleteObject` and `ListBucket` on that bucket (see [S3](#s3) below). The container disk is wiped on every deploy.
 
-Do not turn on point-in-time recovery: its window is seven days, which is longer than a bridge lives. See [Backups](#backups) below.
+Do not turn on point-in-time recovery: its window is longer than a bridge lives (`BRIDGE_MAX_TTL_SECONDS`, 3 days, 259200 seconds). See [Backups](#backups) below.
 
 ### Disk
 
-The `blobs` volume is mounted at `/var/lib/bridge/blobs`, owned by 65532 and closed to everybody else; the container stays read-only apart from it and `/tmp`. Size it for `BRIDGE_MAX_STORAGE_BYTES` (2 GiB by default) and a little more. The disk has no lifecycle rule: the sweep, every 30 seconds and at start, is the backstop for objects whose record is gone.
+The `blobs` volume is mounted at `/var/lib/bridge/blobs`, owned by 65532 and closed to everybody else; the container stays read-only apart from it and `/tmp`. Size it for `BRIDGE_MAX_STORAGE_BYTES` (2 GiB by default) and a little more. The disk has no lifecycle rule: the sweep in STORAGE-TTL-02, and the sweep at start, is the backstop for objects whose record is gone.
 
 ### S3
 
 For a platform whose disk is ephemeral, or more than one machine, set `BRIDGE_BLOB_STORE=s3` and the `BRIDGE_S3_*` settings.
 
 - The bucket needs no versioning (versioning keeps ciphertext after a delete) and no public access.
-- Add a lifecycle rule on the prefix `bridges/` that expires objects one day after `BRIDGE_MAX_TTL_SECONDS` (4 days with the default) as a backstop when the sweep cannot run; the sweep itself keeps the hour for an abandoned upload. Do not apply that rule to the whole bucket: `meta/install` has to stay, or the next start refuses.
+- Add a lifecycle rule on the prefix `bridges/` that expires objects one day after `BRIDGE_MAX_TTL_SECONDS` (3 days, 259200 seconds by default, so 4 days) as a backstop when the sweep cannot run; the sweep itself keeps the hour for an abandoned upload. Do not apply that rule to the whole bucket: `meta/install` has to stay, or the next start refuses.
 - The IAM policy needs `GetObject`, `PutObject`, `DeleteObject` and `ListBucket` on the prefix.
 
 ### Deleting
 
-A bridge, a message, an expired bridge and an abandoned upload delete their records and their objects. If an object cannot be deleted (the bucket is away), the prefix stays in MongoDB and the sweep, every 30 seconds, tries again.
+A bridge, a message, an expired bridge and an abandoned upload delete their records and their objects. If an object cannot be deleted (the bucket is away), the prefix stays in MongoDB and the sweep in STORAGE-TTL-02 tries again.
 
-Before the first request after a start, the server sweeps, retries that list and deletes the objects whose bridge has no record and whose newest object is older than the longest bridge life plus an hour. The same orphan pass runs on the 30 second sweep.
+Before the first request after a start, the server sweeps, retries that list and deletes the objects whose bridge has no record and whose newest object is older than the longest bridge life plus an hour (STORAGE-TTL-03). The same orphan pass runs on that sweep.
 
 A TTL index removes a bridge or a session document an hour after it was due, and does not touch files or the byte ledger; the next sweep puts the counters back and deletes the files.
 
@@ -459,6 +459,6 @@ Requests are logged at `BRIDGE_LOG_LEVEL` (`info` by default) as pino JSON.
 ## Checks before a release
 
 ```sh
-npm run check                 # lint, types, unit tests with coverage thresholds
+npm run check                 # lint, typecheck, copyright year, source characters, SPDX, code map, documentation references, then unit tests with coverage
 npm run build && npm run e2e  # (in Pipelines: one step per project) Playwright on desktop, tablet, phone (+ axe)
 ```

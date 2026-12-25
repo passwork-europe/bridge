@@ -1,0 +1,8 @@
+---
+description: Explain, propose one fix, offer a plan, and wait before editing.
+alwaysApply: true
+---
+
+# Diagnose before acting
+
+When a task arrives, follow [.agents/rules/diagnose-before-acting.md](../../.agents/rules/diagnose-before-acting.md).

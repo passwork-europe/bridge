@@ -90,9 +90,9 @@ async function look(page: Page): Promise<HeaderLook> {
       return { id, lines: lines(el), left: rect.left, right: rect.right, width: rect.width, height: rect.height, middle: (rect.top + rect.bottom) / 2 };
     };
     const found: [string, string][] = [
-      ['cases', '[data-testid="nav-cases"]'],
+      ['about', '[data-testid="nav-about"]'],
       ['download', '[data-testid="header-app"]'],
-      ['developers', 'nav a[href="/developers"]'],
+      ['developers', '[data-testid="nav-developers"]'],
       ['menu', '[data-testid="menu-button"]'],
       ['source', '[data-testid="source-link"]'],
     ];
@@ -141,7 +141,7 @@ for (const locale of LOCALES) {
       await page.setViewportSize({ width, height: 800 });
       const seen = await look(page);
       const where = `${locale}, ${String(width)} px`;
-      expect(seen.items.map((it) => it.id), where).toEqual(['cases', 'download', 'developers', 'source']);
+      expect(seen.items.map((it) => it.id), where).toEqual(['about', 'download', 'developers', 'source']);
       for (const it of seen.items) expect(it.lines, `${where}: “${it.id}” on one line`).toBe(1);
       // one row: every item's middle on the brand's
       for (const it of seen.items) expect(Math.abs(it.middle - seen.brand.middle), `${where}: “${it.id}” on the brand's row`).toBeLessThanOrEqual(1);
@@ -198,7 +198,7 @@ for (const locale of ['en', 'ar'] as const) {
     await button.click();
     await expect(menu).toBeVisible();
     await page.setViewportSize({ width: 1000, height: 800 });
-    await expect(page.getByTestId('nav-cases')).toBeVisible();
+    await expect(page.getByTestId('nav-about')).toBeVisible();
     await expect(menu).toHaveCount(0);
     // and the page under it is let go: it scrolls again
     await expect(page.locator('html')).not.toHaveAttribute('data-menu');

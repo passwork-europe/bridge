@@ -55,9 +55,10 @@ xcodebuild -scheme Bridge -destination 'generic/platform=macOS' -configuration R
 
 ## Versions
 
-`Config/Version.xcconfig` is written by `npm run build:apple` from the repository's `package.json`: the marketing
-version is the project's (`0.32.65`), and the build number grows with it (`3265`), as App Store Connect requires from
-upload to upload. Bump the version in the repository, not in Xcode.
+`Config/Version.xcconfig` is written by `npm run build:apple` from the repository's `package.json`. The marketing
+version is that file's `version`. The build number is `major * 10000 + minor * 100 + patch`, written by
+`apps/apple/sync-web.mjs`, as App Store Connect requires a build number that grows from upload to upload. Bump the
+version in the repository, not in Xcode.
 
 ## Share menu (Mac)
 
@@ -65,7 +66,7 @@ upload to upload. Bump the version in the repository, not in Xcode.
 one file, shared from any app, is copied to a folder of the app group (`$(TeamIdentifierPrefix)com.passwork.bridge`,
 `APP_GROUP_IDENTIFIER` in `Config/Bridge.xcconfig`) and the extension opens the app with `bridge-share://open?id=<uuid>`.
 The app reads the folder and hands the text and the file to the page the same way the send shortcut does (below): the page seals them with the Create button's defaults, the app puts the link on the clipboard, and no window opens. The file is served to the page once at `app://bridge/_share/<id>/file`; then the folder is deleted (stale ones after an hour). Both targets need the App
-Groups capability in signing. Limits: a file up to 100 MB, text up to 50 KB (as on the page). Not yet tried on a signed build: which apps show Bridge in their Share menu (Finder, Photos, Preview, Safari), because the extension's activation rule is a dictionary.
+Groups capability in signing. Limits: a file is at most 100 MiB and text is at most 50 KB, the same caps as the page. Not yet tried on a signed build: which apps show Bridge in their Share menu (Finder, Photos, Preview, Safari), because the extension's activation rule is a dictionary.
 
 ## Send shortcut (Mac)
 
@@ -87,8 +88,8 @@ Closing the window hides it instead (`WindowKeeper.swift`: the window's delegate
 On first launch the app asks to send notifications. If the person allows it, the device token goes to the server with
 every bridge the app opens and with its nearby presence, and the server notifies the device when a secret is opened,
 someone joins a chat, a message arrives or a device nearby offers a bridge — the fact only, never the content
-(server/src/push.ts, docs/api.md). With notifications on, a closed app stays visible to the devices on its network for
-12 hours, so an offer can reach it.
+(server/src/push.ts, docs/api.md). With notifications on, a closed app stays visible to the devices on its network for the asleep time in
+[docs/api.md](../../docs/api.md) under "Nearby (devices on the same network)", so an offer can reach it.
 
 Signing: the target carries the Push Notifications entitlement (`Bridge-iOS.entitlements`, `Bridge.entitlements` on the
 Mac), so a build needs the team set (Signing & Capabilities → Team). Builds from Xcode use Apple's development

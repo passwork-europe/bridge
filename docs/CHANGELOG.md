@@ -6,6 +6,16 @@ The history before the first public release is kept privately. Entries on this p
 
 ## Unreleased
 
+## 0.32.69 — 2026-12-25
+
+- **Privacy retention.** The privacy page no longer says a restart erases every bridge because the data is only in memory. With MongoDB, a bridge that has not expired remains; without it, a restart drops it. The longest life is still 3 days. The Nearby asleep time is named, not given as a second number.
+
+- **The language list stays open.** Opening the language list could close it again: bringing the chosen language into view could scroll a parent, and a scroll that did not move the button still closed the list. The list now scrolls itself, and it closes on a scroll only when the button has moved.
+
+- **Header links.** About and For developers in the site header, the phone menu, and the article a browser with scripts off reads open Passwork's pages: `https://passwork.pro/bridge/` and `https://passwork.pro/bridge/developers/`. The pages `/cases` and `/developers` stay on this server.
+
+- **Reference check.** A path that Git ignores may be named in the docs even when a clean clone does not have it yet.
+
 ## 0.32.68 — 2026-12-23
 
 - **Nearby finds the people on your network.** On App Platform the end of `X-Forwarded-For` is the platform's own ingress server, so the server grouped devices by whichever ingress forwarded them: strangers showed up in the list of nearby devices and colleagues on one Wi-Fi were split apart. The new `BRIDGE_CLIENT_IP_HEADER` names the header in which the trusted proxy gives the visitor's address (`do-connecting-ip` on App Platform); a valid address there becomes the visitor's address for Nearby, connect codes and the rate limits. It needs `BRIDGE_TRUST_PROXY` and is off unless set.
@@ -24,9 +34,9 @@ The history before the first public release is kept privately. Entries on this p
 
 - **For developers page.** The For developers page opens on a CLI sample: `pip install passwork-bridge`, then send and get through that command. The connect-code reference matches the calls the server accepts, and the terminal example includes the message id.
 
-- **CLI publishing to PyPI.** A `cli/X.Y.Z` tag publishes `passwork-bridge` to PyPI after the tests, the same way a `server/X.Y.Z` tag publishes the image. The tag has to be the version of the archive and the wheel that were just built. The upload uses GitHub's identity for that workflow; no API token is stored.
+- **CLI publishing to PyPI.** A `cli/<version>` tag publishes `passwork-bridge` to PyPI after the tests, the same way a `server/<version>` tag publishes the image. The tag has to be the version of the archive and the wheel that were just built. The upload uses GitHub's identity for that workflow; no API token is stored.
 
-- **App Platform redeploy.** A `server/X.Y.Z` tag, after the image is on Docker Hub, redeploys the App Platform app and asks it to pull the image again. App Platform does not watch Docker Hub. The app id and the API token are GitHub Actions secrets.
+- **App Platform redeploy.** A `server/<version>` tag, after the image is on Docker Hub, redeploys the App Platform app and asks it to pull the image again. App Platform does not watch Docker Hub. The app id and the API token are GitHub Actions secrets.
 
 ## 0.32.65 — 2026-12-02
 

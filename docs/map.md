@@ -209,8 +209,8 @@ For every component, page, hook, service and library module: its style file, who
 - `components/Layout.tsx`
   - styles: `components/Layout.module.css`
   - used by: `pages/AgentsPage.tsx`, `pages/BridgePage.tsx`, `pages/CasesPage.tsx`, `pages/ChatsPage.tsx`, `pages/ConnectPage.tsx`, `pages/DevelopersPage.tsx`, `pages/HomePage.tsx`, `pages/NotFoundPage.tsx`, `pages/PrivacyPage.tsx`, `pages/ResponsibleUsePage.tsx`, `pages/SharedPage.tsx`
-  - messages: `brand.full`, `footer.madeWith`, `nav.agents`, `nav.byPassworkShort`, `nav.cases`, `nav.closeMenu`, `nav.developers`, `nav.download`, `nav.home`, `nav.main`, `nav.menu`, `nav.responsible` and 3 more
-  - test ids set: `phone-menu`, `header-app`, `menu-button`, `source-link`, `made-by`
+  - messages: `brand.full`, `footer.madeWith`, `nav.about`, `nav.agents`, `nav.byPassworkShort`, `nav.closeMenu`, `nav.developers`, `nav.download`, `nav.home`, `nav.main`, `nav.menu`, `nav.responsible` and 3 more
+  - test ids set: `phone-menu`, `nav-about`, `header-app`, `nav-developers`, `menu-button`, `source-link`, `made-by`
 - `components/LinkOptions.tsx`
   - styles: `components/linkOptions.module.css`
   - used by: `components/AppSettings.tsx`, `components/PlacePicker.tsx`, `pages/HomePage.tsx`
@@ -772,7 +772,7 @@ A token is changed in both themes (light and dark blocks) and the users are chec
 
 ## Messages (English catalogue) by group, and where each is read
 
-A message is added to `en.json` and the nine other catalogues; the readers below are the places to check when its wording or meaning changes. "unused" means nothing in `web/src` names the key literally (it may be built from parts: search the group name).
+A message follows `07` "Interface text". The readers below are the places to check when its wording or meaning changes. "unused" means nothing in `web/src` names the key literally (it may be built from parts: search the group name).
 
 ### agents
 
@@ -1481,9 +1481,10 @@ A message is added to `en.json` and the nine other catalogues; the readers below
 
 ### nav
 
+- `nav.about`: `components/Layout.tsx`
 - `nav.agents`: `components/Layout.tsx`, `pages/AgentsPage.tsx`, `pages/DevelopersPage.tsx`
 - `nav.byPassworkShort`: `components/Layout.tsx`
-- `nav.cases`: `components/Layout.tsx`, `pages/CasesPage.tsx`
+- `nav.cases`: `pages/CasesPage.tsx`
 - `nav.closeMenu`: `components/Layout.tsx`
 - `nav.developers`: `components/Layout.tsx`, `pages/CasesHero.tsx`, `pages/CasesPage.tsx`, `pages/DevelopersPage.tsx`
 - `nav.download`: `components/Layout.tsx`
@@ -1978,7 +1979,7 @@ Settings that exist in more than one place (a window, a menu, the native app) ar
 - `/api/nearby/offers/:offerId/key`: `docs/api.md`
 - `/api/nearby/offers/:offerId/reveal`: `docs/api.md`
 
-Every route is implemented in `server/src/routes/`, typed in `shared/contract.d.ts`, called by `web/src/api/http.ts`, mirrored by `memory.ts` (tests), and written down in `docs/api.md`; the conformance test runs one suite against the first two.
+A route that changes the contract is `08` "Changing the contract". `GET /api/health` is registered in `server/src/app.ts`; what it returns when storage is unreachable is `12` "Calls the server makes". The conformance test runs one suite against `web/src/api/http.ts` and `web/src/api/memory.ts`.
 
 ## Test ids
 
@@ -1997,7 +1998,7 @@ An id set in `web/src` and the tests that read it. Renaming an id changes both.
 - `bridge-card`: set in `components/SealedSecret.tsx`, `pages/BridgePage.tsx`; read in `web/e2e/chatWindow.spec.ts`, `web/e2e/location.spec.ts`, `web/test/app.test.tsx`
 - `bridge-skeleton`: set in `pages/BridgePage.tsx`; read in `web/test/app.test.tsx`
 - `cancel-upload`: set in `components/SecretForm.tsx`; read in none
-- `case`: set in `pages/CasesPage.tsx`; read in `server/test/markdown.test.ts`, `server/test/publicSite.test.ts`, `web/e2e/agents.spec.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/casesGlow.spec.ts`, `web/e2e/countdown.spec.ts`, `web/e2e/header.spec.ts`, `web/e2e/layout.spec.ts`, `web/e2e/rtl.spec.ts`, `web/test/app.test.tsx`, `web/test/digits.test.tsx`, `web/test/format.test.ts`, `web/test/i18n.test.ts`, `web/test/lib.test.ts`, `web/test/responsibleUse.test.tsx`
+- `case`: set in `pages/CasesPage.tsx`; read in `server/test/markdown.test.ts`, `server/test/publicSite.test.ts`, `web/e2e/agents.spec.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/casesGlow.spec.ts`, `web/e2e/countdown.spec.ts`, `web/e2e/layout.spec.ts`, `web/e2e/rtl.spec.ts`, `web/test/app.test.tsx`, `web/test/digits.test.tsx`, `web/test/format.test.ts`, `web/test/i18n.test.ts`, `web/test/lib.test.ts`, `web/test/responsibleUse.test.tsx`
 - `cases-clock`: set in `pages/CasesPage.tsx`; read in `web/e2e/countdown.spec.ts`
 - `cases-hub`: set in `pages/CasesHero.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/casesGlow.spec.ts`, `web/e2e/rtl.spec.ts`, `web/test/app.test.tsx`
 - `chat-copied-close`: set in `components/ChatCopiedNotice.tsx`; read in `web/e2e/chatWindow.spec.ts`
@@ -2082,8 +2083,8 @@ An id set in `web/src` and the tests that read it. Renaming an id changes both.
 - `menu-button`: set in `components/Layout.tsx`; read in `web/e2e/agents.spec.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/header.spec.ts`, `web/e2e/modals.spec.ts`, `web/test/app.test.tsx`
 - `message`: set in `components/ChatMessage.tsx`, `components/SecretView.tsx`; read in `server/test/bridges.test.ts`, `server/test/connect.test.ts`, `server/test/errorHandler.test.ts`, `server/test/eventStream.test.ts`, `server/test/events.test.ts`, `server/test/helpers.ts`, `server/test/lastResort.test.ts`, `server/test/limits.test.ts`, `server/test/nearby.test.ts`, `server/test/ops.test.ts`, `server/test/originGuard.test.ts`, `server/test/page.test.ts`, `server/test/preview.test.ts`, `server/test/push.test.ts`, `server/test/storage.mongo.test.ts`, `server/test/storageConfig.test.ts`, `server/test/support/storageSuite.ts`, `web/e2e/appPhoneHome.spec.ts`, `web/e2e/appScroll.spec.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/chatNative.spec.ts`, `web/e2e/chatWindow.spec.ts`, `web/e2e/duoNarrow.spec.ts`, `web/e2e/duoPanes.spec.ts`, `web/e2e/layout.spec.ts`, `web/e2e/location.spec.ts`, `web/e2e/modals.spec.ts`, `web/e2e/rtl.spec.ts`, `web/e2e/settingsScroll.spec.ts`, `web/test/agents.test.tsx`, `web/test/app.test.tsx`, `web/test/chat.test.tsx`, `web/test/chatsList.test.tsx`, `web/test/clipboard.test.tsx`, `web/test/conformanceSuite.ts`, `web/test/crypto.test.ts`, `web/test/developersSamples.test.ts`, `web/test/digits.test.tsx`, `web/test/exchange.test.ts`, `web/test/files.test.ts`, `web/test/format.test.ts`, `web/test/i18n.test.ts`, `web/test/lib.test.ts`, `web/test/location.test.tsx`, `web/test/messageOrder.test.tsx`, `web/test/more.test.tsx`, `web/test/nativeFeel.test.ts`, `web/test/nearby.test.tsx`, `web/test/nearbyOwner.test.ts`, `web/test/offlineChat.test.tsx`, `web/test/offlineOutbox.test.ts`, `web/test/offlineStore.test.ts`, `web/test/offlineVault.test.ts`, `web/test/openGate.test.tsx`, `web/test/privacy.test.tsx`, `web/test/quickSend.test.tsx`, `web/test/quickSendService.test.ts`, `web/test/responsibleUse.test.tsx`, `web/test/secretHide.test.tsx`, `web/test/sse.test.ts`, `web/test/support/binding.ts`
 - `message-text`: set in `components/ChatMessage.tsx`, `components/SecretView.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/layout.spec.ts`, `web/test/app.test.tsx`, `web/test/chat.test.tsx`, `web/test/location.test.tsx`, `web/test/nearby.test.tsx`, `web/test/secretHide.test.tsx`
-- `nav-cases`: set in `components/Layout.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/header.spec.ts`
-- `nav-developers`: set in `components/Layout.tsx`; read in `web/e2e/agents.spec.ts`
+- `nav-about`: set in `components/Layout.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/header.spec.ts`
+- `nav-developers`: set in `components/Layout.tsx`; read in `web/e2e/agents.spec.ts`, `web/e2e/header.spec.ts`
 - `nearby`: set in `components/NearbySend.tsx`; read in `server/test/events.test.ts`, `server/test/lastResort.test.ts`, `server/test/nearby.test.ts`, `server/test/push.test.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/duo.spec.ts`, `web/e2e/duoFit.spec.ts`, `web/e2e/duoFoot.spec.ts`, `web/e2e/duoKeyboard.spec.ts`, `web/e2e/duoMap.spec.ts`, `web/e2e/duoNarrow.spec.ts`, `web/e2e/duoPanes.spec.ts`, `web/e2e/duoSheets.spec.ts`, `web/e2e/duoShell.ts`, `web/e2e/layout.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/network.ts`, `web/test/app.test.tsx`, `web/test/characters.test.ts`, `web/test/embedded.test.tsx`, `web/test/exchange.test.ts`, `web/test/labels.test.ts`, `web/test/more.test.tsx`, `web/test/nativeApp.test.ts`, `web/test/nearby.test.tsx`, `web/test/nearbyGuest.test.ts`, `web/test/nearbyOwner.test.ts`, `web/test/sse.test.ts`, `web/test/windowFocusOnce.test.tsx`
 - `nearby-accept`: set in `components/IncomingDialog.tsx`; read in none
 - `nearby-badge`: set in `components/Nearby.tsx`; read in `web/e2e/bridge.spec.ts`, `web/e2e/duoFit.spec.ts`, `web/e2e/duoFoot.spec.ts`, `web/e2e/duoPanes.spec.ts`, `web/test/nearby.test.tsx`
@@ -2142,7 +2143,7 @@ An id set in `web/src` and the tests that read it. Renaming an id changes both.
 - `sealed-file`: set in `components/SealedSecret.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/more.test.tsx`
 - `sealed-text`: set in `components/SealedSecret.tsx`; read in `web/e2e/bridge.spec.ts`, `web/test/app.test.tsx`
 - `secret-input`: set in `components/SecretForm.tsx`; read in none
-- `send`: set in `components/ChatView.tsx`; read in `server/test/bridges.test.ts`, `server/test/connect.test.ts`, `server/test/helpers.ts`, `server/test/limits.test.ts`, `server/test/nearby.test.ts`, `server/test/page.test.ts`, `server/test/preview.test.ts`, `server/test/publicSite.test.ts`, `server/test/push.test.ts`, `server/test/storage.minio.test.ts`, `server/test/storage.mongo.test.ts`, `server/test/support/storageSuite.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/chatNative.spec.ts`, `web/e2e/duo.spec.ts`, `web/e2e/duoFit.spec.ts`, `web/e2e/duoMap.spec.ts`, `web/e2e/duoShell.ts`, `web/e2e/location.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/settingsScroll.spec.ts`, `web/test/app.test.tsx`, `web/test/appShare.test.tsx`, `web/test/chat.test.tsx`, `web/test/chatCopiedNotice.test.tsx`, `web/test/conformanceSuite.ts`, `web/test/developersSamples.test.ts`, `web/test/errorNote.test.tsx`, `web/test/files.test.ts`, `web/test/format.test.ts`, `web/test/frameFit.test.tsx`, `web/test/language.test.tsx`, `web/test/lib.test.ts`, `web/test/location.test.tsx`, `web/test/messageOrder.test.tsx`, `web/test/more.test.tsx`, `web/test/nearby.test.tsx`, `web/test/nearbyGuest.test.ts`, `web/test/nearbyOwner.test.ts`, `web/test/offlineChat.test.tsx`, `web/test/privacy.test.tsx`, `web/test/quickSend.test.tsx`, `web/test/quickSendService.test.ts`, `web/test/sse.test.ts`
+- `send`: set in `components/ChatView.tsx`; read in `server/test/bridges.test.ts`, `server/test/connect.test.ts`, `server/test/helpers.ts`, `server/test/limits.test.ts`, `server/test/nearby.test.ts`, `server/test/page.test.ts`, `server/test/preview.test.ts`, `server/test/publicSite.test.ts`, `server/test/push.test.ts`, `server/test/storage.minio.test.ts`, `server/test/storage.mongo.test.ts`, `server/test/support/storageSuite.ts`, `web/e2e/agents.spec.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/chatNative.spec.ts`, `web/e2e/duo.spec.ts`, `web/e2e/duoFit.spec.ts`, `web/e2e/duoMap.spec.ts`, `web/e2e/duoShell.ts`, `web/e2e/location.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/settingsScroll.spec.ts`, `web/test/app.test.tsx`, `web/test/appShare.test.tsx`, `web/test/chat.test.tsx`, `web/test/chatCopiedNotice.test.tsx`, `web/test/conformanceSuite.ts`, `web/test/developersSamples.test.ts`, `web/test/errorNote.test.tsx`, `web/test/files.test.ts`, `web/test/format.test.ts`, `web/test/frameFit.test.tsx`, `web/test/language.test.tsx`, `web/test/lib.test.ts`, `web/test/location.test.tsx`, `web/test/messageOrder.test.tsx`, `web/test/more.test.tsx`, `web/test/nearby.test.tsx`, `web/test/nearbyGuest.test.ts`, `web/test/nearbyOwner.test.ts`, `web/test/offlineChat.test.tsx`, `web/test/privacy.test.tsx`, `web/test/quickSend.test.tsx`, `web/test/quickSendService.test.ts`, `web/test/sse.test.ts`
 - `settings-dialog`: set in `components/AppSettings.tsx`; read in `web/e2e/duo.spec.ts`, `web/e2e/duoMap.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/safeAreas.spec.ts`, `web/e2e/select.spec.ts`, `web/e2e/settingsOpen.spec.ts`, `web/e2e/settingsScroll.spec.ts`
 - `share`: set in `components/SharePopover.tsx`; read in `server/test/contract.test.ts`, `server/test/page.test.ts`, `web/e2e/bridge.spec.ts`, `web/e2e/chatNative.spec.ts`, `web/e2e/chatWindow.spec.ts`, `web/e2e/countdown.spec.ts`, `web/e2e/duo.spec.ts`, `web/e2e/duoFit.spec.ts`, `web/e2e/duoFoot.spec.ts`, `web/e2e/duoKeyboard.spec.ts`, `web/e2e/duoMap.spec.ts`, `web/e2e/duoNarrow.spec.ts`, `web/e2e/duoPanes.spec.ts`, `web/e2e/duoSheets.spec.ts`, `web/e2e/duoShell.ts`, `web/e2e/layout.spec.ts`, `web/e2e/location.spec.ts`, `web/e2e/modalFocus.spec.ts`, `web/e2e/modals.spec.ts`, `web/e2e/rtl.spec.ts`, `web/e2e/safeAreas.spec.ts`, `web/e2e/shared.spec.ts`, `web/e2e/sheetOverHeader.spec.ts`, `web/test/app.test.tsx`, `web/test/appShare.test.tsx`, `web/test/chat.test.tsx`, `web/test/embedded.test.tsx`, `web/test/exchange.test.ts`, `web/test/labels.test.ts`, `web/test/lib.test.ts`, `web/test/location.test.tsx`, `web/test/more.test.tsx`, `web/test/nativeApp.test.ts`, `web/test/nearby.test.tsx`, `web/test/offlineChat.test.tsx`, `web/test/openGate.test.tsx`, `web/test/qrScan.test.ts`, `web/test/sharePopover.test.tsx`, `web/test/shared.test.tsx`
 - `share-blocked-tip`: set in `components/SharePopover.tsx`; read in `web/e2e/duoSheets.spec.ts`, `web/test/chat.test.tsx`, `web/test/sharePopover.test.tsx`
@@ -2170,7 +2171,7 @@ An id set in `web/src` and the tests that read it. Renaming an id changes both.
 
 ## Windows over the page
 
-Every window follows the one frame (head and buttons fixed, only the body scrolls, `docs/design.md`, "Windows"); `web/e2e/modals.spec.ts` measures each at short heights. A new window is added to that test and to this list.
+Every window follows `docs/design.md` under "Windows". A new window joins the tests in `07` "Themes and layout" and is added to this list.
 
 - `components/AppSettings.tsx`: opened from `components/Layout.tsx`
 - `components/ConfirmDialog.tsx`: opened from `components/SharedList.tsx`, `pages/BridgePage.tsx`
@@ -2185,6 +2186,7 @@ Every window follows the one frame (head and buttons fixed, only the body scroll
 
 ## Documents
 
+- `AGENTS.md`: AGENTS.md — Passwork Bridge
 - `README.md`: Passwork Bridge
 - `docs/CHANGELOG.md`: Changelog
 - `docs/CODE_OF_CONDUCT.md`: Contributor Covenant Code of Conduct
@@ -2213,16 +2215,34 @@ Every window follows the one frame (head and buttons fixed, only the body scroll
 - `docs/map.md`: Map of the code
 - `docs/post-quantum.md`: Post-quantum key exchange
 - `docs/self-hosting.md`: Self-hosting Passwork Bridge
+- `docs/specs/01-product.md`: 01 — Product
+- `docs/specs/02-architecture.md`: 02 — Architecture
+- `docs/specs/03-coding-standards.md`: 03 — Coding standards
+- `docs/specs/04-security.md`: 04 — Security
+- `docs/specs/05-build-and-ci.md`: 05 — Build, release and CI
+- `docs/specs/06-definition-of-done.md`: 06 — Definition of Done
+- `docs/specs/07-interface.md`: 07 — Interface
+- `docs/specs/08-http.md`: 08 — HTTP contract
+- `docs/specs/09-data.md`: 09 — Data
+- `docs/specs/10-cli.md`: 10 — Command-line client
+- `docs/specs/11-apple.md`: 11 — Apple clients
+- `docs/specs/12-external-calls.md`: 12 — External calls
+- `docs/specs/13-environments.md`: 13 — Environments
+- `docs/specs/14-testing.md`: 14 — Testing
 - `docs/specs/README.md`: Feature specs
 - `docs/specs/app-frame.md`: The framed app: iPhone Duo, iPad and a phone on its side
 - `docs/specs/chats-list.md`: The list of chats on this device
 - `docs/specs/discovery.md`: Public pages, sitemap, and the agent guide
+- `docs/specs/features/download-window.md`: Download window
 - `docs/specs/folder-share.md`: Folder share
+- `docs/specs/known-defects.md`: Known defects
 - `docs/specs/privacy.md`: Privacy (the policy page)
 - `docs/specs/responsible-use.md`: Responsible use (the manifesto page)
 - `docs/specs/secret-chat.md`: Secret chat
 - `docs/specs/shared.md`: Shared: the links and chats this device made
 - `docs/specs/storage.md`: Storage
+- `docs/templates/feature-spec.md`: Feature spec template
+- `docs/templates/pull-request.md`: Pull request
 - `docs/third-party.md`: Third-party material
 - `docs/threat-model.md`: Threat model
 

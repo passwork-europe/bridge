@@ -107,7 +107,7 @@ for (const tk of tokens) {
 out.push('');
 
 // 4 messages
-out.push('## Messages (English catalogue) by group, and where each is read', '', 'A message is added to `en.json` and the nine other catalogues; the readers below are the places to check when its wording or meaning changes. "unused" means nothing in `web/src` names the key literally (it may be built from parts: search the group name).', '');
+out.push('## Messages (English catalogue) by group, and where each is read', '', 'A message follows `07` "Interface text". The readers below are the places to check when its wording or meaning changes. "unused" means nothing in `web/src` names the key literally (it may be built from parts: search the group name).', '');
 for (const [g, ks] of [...groups].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))) {
   out.push(`### ${g}`, '');
   for (const k of ks) {
@@ -143,7 +143,7 @@ for (const r of [...routes].sort()) {
   const swift = files.filter((f) => f.startsWith('apps/apple/') && f.endsWith('.swift') && probe !== '' && text.get(f).includes(probe)).slice(0, 4);
   out.push(`- \`${r}\`: ${list([...where, ...swift])}`);
 }
-out.push('', 'Every route is implemented in `server/src/routes/`, typed in `shared/contract.d.ts`, called by `web/src/api/http.ts`, mirrored by `memory.ts` (tests), and written down in `docs/api.md`; the conformance test runs one suite against the first two.', '');
+out.push('', 'A route that changes the contract is `08` "Changing the contract". `GET /api/health` is registered in `server/src/app.ts`; what it returns when storage is unreachable is `12` "Calls the server makes". The conformance test runs one suite against `web/src/api/http.ts` and `web/src/api/memory.ts`.', '');
 
 // 7 test ids
 out.push('## Test ids', '', 'An id set in `web/src` and the tests that read it. Renaming an id changes both.', '');
@@ -159,7 +159,7 @@ for (const [id, setters] of [...idSet].sort((a, b) => (a[0] < b[0] ? -1 : a[0] >
 out.push('');
 
 // 8 windows
-out.push('## Windows over the page', '', 'Every window follows the one frame (head and buttons fixed, only the body scrolls, `docs/design.md`, "Windows"); `web/e2e/modals.spec.ts` measures each at short heights. A new window is added to that test and to this list.', '');
+out.push('## Windows over the page', '', 'Every window follows `docs/design.md` under "Windows". A new window joins the tests in `07` "Themes and layout" and is added to this list.', '');
 for (const f of src.filter((x) => /aria-modal|role="dialog"|role="alertdialog"/.test(text.get(x)))) out.push(`- \`${short(f)}\`: opened from ${list([...new Set(importedBy.get(f) ?? [])].filter((x) => !tests.includes(x)).map(short))}`);
 out.push('');
 

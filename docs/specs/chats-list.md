@@ -1,5 +1,10 @@
 # The list of chats on this device
 
+## Scope
+
+This file owns this feature's behaviour and its requirement numbers. Cross-cutting facts are owned by the numbered specs. The ownership sentence is in `AGENTS.md` under "Ownership".
+
+
 The list of chats shows the secret chats this device knows and opens the ones it can, for a person who made or joined several of them or who opens the app with no connection. It lives on the page `/chats`, which opens by its address only: since the Shared tab took its place, no tab or link leads to it.
 
 ## 1. Purpose and scope

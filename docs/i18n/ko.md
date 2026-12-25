@@ -39,7 +39,7 @@ Short, calm, factual. No exclamation marks, no marketing superlatives the Englis
 - Quoted UI names (button labels): single curly quotes as Apple 한국어 does: `‘일치’를 누르세요`, `‘손쉬운 사용’ 권한`. Menu paths keep the arrow with non-breaking spaces of the English and no quotes: `시스템 설정 → 일반 → 로그인 항목`, `공유 → 코드`.
 - The separator `·` stays (`일치 · 완료`, `{size} · 암호화됨`).
 - The English dash `—` in running text becomes a period or a comma and two clauses. It stays in document titles (`Passwork Bridge — 개발자용`), screen-reader suffixes (`— 완료`), theme captions (`시스템 — 현재 다크`) and the download dialog lead.
-- Parentheses with no space before them after Korean: `시스템(현재 다크)`, `메모 추가(선택 사항)`, `uploadId와 chunkBytes(4 MiB)`.
+- Parentheses with no space before them after Korean: `시스템(현재 다크)`, `메모 추가(선택 사항)`, `uploadId와 chunkBytes`.
 - Ellipsis: one character `…`.
 - Phone-only breaks (`<break></break>`, `<br></br>`) sit between two phrases (eojeol), never inside a word: `무엇을 <br></br>보내시겠습니까?`, `누군가 보안 채팅에 <break></break>초대했습니다`.
 
@@ -47,7 +47,7 @@ Short, calm, factual. No exclamation marks, no marketing superlatives the Englis
 
 - Counters in the message: devices 대 (`기기 2대`, `2대 중 1대`), views 회 (`열람 1회`), days 일, hours 시간, minutes 분, letters 자 (`6자 코드`). Only `other` in plurals.
 - "N of M": `{max}대 중 {joined}대`, `{total}자 중 {n}번째 글자`.
-- Sizes keep a space before the unit as Apple prints them: `100 MB`, `50 KB`, `4 MiB`; bytes glued: `{n}바이트`, `256비트`.
+- Sizes keep a space before the unit as Apple prints them. Bytes are glued to the number: `{n}바이트`, `{n}비트`. A file is at most 100 MiB, a text at most 50 KB, and a file travels in chunks of 4 MiB.
 - Relative time: `방금`, `5분 전`, `3시간 전`, `2일 전`. "In …": `<clock>…</clock> 후 지워짐`, `{countdown} 후 만료`.
 - Dates, times and sizes produced by code go through `Intl` (`ko`).
 
@@ -55,6 +55,7 @@ Short, calm, factual. No exclamation marks, no marketing superlatives the Englis
 
 | English | Korean | Rejected | Why / source |
 |---|---|---|---|
+| About (header link) | 소개 | Bridge 소개; 정보 | Short header word. Bridge 소개 is longer than the other header links. |
 | bridge (the one-time object) | 브리지 | 브릿지, 다리, 링크 | National Institute of Korean Language loanword spelling is 브리지 (브릿지 is non-standard). 링크 is taken by "link". |
 | Bridge, Bridge by Passwork, Passwork | not translated | — | Brand. |
 | secret | 비밀 정보 | 시크릿, 비밀, 보안 정보 | Plain for non-developers; 시크릿 is DevOps jargon (Kubernetes), 비밀 alone sounds personal. Field labels: `비밀 정보`. |

@@ -8,7 +8,7 @@ Paths that start with `/` are pages on the server that served this file. Passwor
 
 ## Overview
 
-Bridge moves a password, a secret, a file, or a private chat from one device to another. The sender's device encrypts. The key is random and travels only in the link fragment, the part of the address after `#`. Browsers do not send the fragment to the server. The server stores ciphertext and hashes of access tokens. It cannot read the secret.
+Bridge moves a password, a secret, a file, or a private chat from one device to another. The sender's device encrypts. What the link key is, and where a copy of it goes, is the data format linked below. Browsers do not send the fragment of a share link to the server. The server stores ciphertext and hashes of access tokens. It cannot read the secret.
 
 There is no account and no API key. The software is free and open source, AGPL-3.0-only. The source is https://github.com/passwork-europe/bridge .
 
@@ -31,19 +31,18 @@ The cases page on this server is [/cases](/cases).
 
 On the website and in the Apple apps (iPhone, iPad, and Mac):
 
-- Text, up to 50 KiB of UTF-8.
-- A file, up to 100 MB, encrypted in 4 MiB chunks. The name and type stay inside the encrypted header.
+- Text and files, within `01` "Limits" in the product spec linked below. The name and type of a file stay inside the encrypted header.
 - A read-only bridge (`secret`) or a two-way chat (`chat`).
 - A link, a QR code, a six-letter code, or Nearby.
-- Lifetimes the website offers: 10 minutes, 1 hour, 1 day, and 3 days. Views: 1, 2, 3, 5, or 10. The server's default ceiling is 3 days and 10 views. A self-hosted server can set a different ceiling.
+- Lifetimes and views the website offers, and the server's default ceiling, are `01` "Limits" in the product spec linked below. A self-hosted server can set a different ceiling.
 
-The command-line client sends text only, as a read-only bridge. It does not send files or open a chat. Its defaults are one day and one view. Details and the cases where an assistant must refuse are on [/agents](/agents).
+The command-line client sends text only, as a read-only bridge. It does not send files or open a chat. Its `--ttl` and `--views` defaults are in the guide on [/agents](/agents), which also lists the cases where an assistant must refuse.
 
 ## How a person uses it
 
 1. Open the site, or the app, and choose a password, a file, a chat, or receive-on-this-device.
 2. Choose how long it lives and how many times it can be opened.
-3. Share the link, the QR code, the six-letter code, or a Nearby offer. The fragment of the link is the key. Send the whole link only to the person who should open it, over a channel you accept.
+3. Share the link, the QR code, the six-letter code, or a Nearby offer. What the link fragment holds is the product spec's "What Bridge is". Send the whole link only to the person who should open it, over a channel you accept.
 4. The other person opens it and chooses to reveal the secret or download the file. Loading the page does not spend a view. The button that opens the secret, downloads the file, or joins the chat does.
 5. After the last view, a later visitor cannot open it. The owner can delete it sooner from the device that created it.
 
@@ -65,9 +64,7 @@ There is no account, no advertising, and no analytics identifier in the app or o
 
 Limits that matter:
 
-- Text in the app and the client: 50 KiB of UTF-8. The API body for an encrypted message is larger than that, because it is ciphertext.
-- Files: 100 MB, in 4 MiB chunks.
-- Default bridge lifetime on the server: from 60 seconds to 3 days. Default views: at most 10.
+- Text length, file size, chunk size, bridge lifetime and views are `01` "Limits" in `docs/specs/01-product.md`. The API body for an encrypted message is ciphertext, so it is larger than the plain text.
 - Rate limits apply per network address. A full server answers `507`.
 - The key in the fragment is not logged by the server. The server never receives it as part of the request. Clients must not log it either.
 
@@ -100,7 +97,7 @@ passwork-bridge get < link.txt
 
 Those lines have no secret and no link in them. Fill the files outside the command line. The client refuses a secret or a link passed as an argument.
 
-Defaults: `--ttl 1d` (86400 seconds), `--views 1`. The server is `https://bridge.passwork.pro` only when `BRIDGE_SERVER` is unset. A set `BRIDGE_SERVER` is not approval; the person has to name that host for this secret. `--ttl` accepts `30m`, `1h`, `1d`, and the same shape with `s`. The client rejects less than one minute. Piped text loses one trailing LF (and a CR before it) before the 50 KiB check. The server rejects a lifetime or a view count outside the range it was configured with.
+Defaults: `--ttl 1d` (86400 seconds), `--views 1`. The server is `https://bridge.passwork.pro` only when `BRIDGE_SERVER` is unset. A set `BRIDGE_SERVER` is not approval; the person has to name that host for this secret. `--ttl` accepts `30m`, `1h`, `1d`, and the same shape with `s`. The client rejects a TTL below the minimum in `01` "Limits". Piped text loses one trailing LF (and a CR before it) before the `MAX_TEXT_BYTES` check in that section. The server rejects a lifetime or a view count outside the range it was configured with.
 
 `send` prints the full link on standard output and then drops the owner token, so the website cannot revoke that bridge. `get` spends one view (`POST /api/bridges/<id>/claims`) and, when stdout is not a terminal, writes each owner text with a newline added. It is not a byte-for-byte copy. Loading the page or `GET .../preview` does not spend a view and returns no text. Do not claim a link to test it. Do not retry `get` after a failure: the view may already be spent.
 

@@ -140,8 +140,8 @@ function anchor(href: string, label: string): string {
 
 function siteNav(catalogue: Catalogue, official: boolean): string {
   const links = [
-    anchor('/cases', message(catalogue, 'nav.cases')),
-    anchor('/developers', message(catalogue, 'nav.developers')),
+    anchor(`${PASSWORK}/bridge/`, message(catalogue, 'nav.about')),
+    anchor(`${PASSWORK}/bridge/developers/`, message(catalogue, 'nav.developers')),
     anchor('/agents', message(catalogue, 'nav.agents')),
     anchor('/llms.txt', 'llms.txt'),
     anchor('/llms-full.txt', 'llms-full.txt'),

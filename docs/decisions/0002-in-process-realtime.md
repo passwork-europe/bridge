@@ -14,7 +14,7 @@ Live updates use Server-Sent Events. All of the realtime state is in the memory 
 
 ## Why
 
-- It matches the store ([ADR 0001](0001-in-memory-store.md)): a bridge and the pages watching it are in the same place, so there is nothing to synchronise.
+- A bridge and the pages watching it are in the same process, so there is nothing to synchronise. Where the records live is [ADR 0007](0007-mongodb-storage.md), not this record. ADR 0001 is superseded.
 - SSE needs no extra protocol or broker, and the client reads it with `fetch` and an `Authorization` header, so no token is put in a URL.
 
 ## Cost

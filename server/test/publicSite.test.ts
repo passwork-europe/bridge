@@ -139,6 +139,11 @@ describe('public pages', () => {
     expect(home.body).not.toContain('<noscript>');
     expect(home.body).toContain('Secure one-time sharing of passwords');
     expect(home.body).toContain('href="/agents"');
+    expect(home.body).toContain('href="https://passwork.pro/bridge/"');
+    expect(home.body).toContain('>About</a>');
+    expect(home.body).toContain('href="https://passwork.pro/bridge/developers/"');
+    expect(home.body).not.toContain('href="/cases"');
+    expect(home.body).not.toContain('href="/developers"');
     expect(home.body).not.toContain('href="/privacy"');
     expect(home.headers['x-robots-tag']).toBeUndefined();
     const homeLd = jsonLd(home.body);
@@ -198,8 +203,13 @@ describe('public pages', () => {
     const cases = await app.inject({ method: 'GET', url: '/cases', headers });
     expect(cases.body).toContain('For everything that shouldn’t stay in a chat');
     expect(cases.body).toContain('property="og:type" content="website"');
+    expect(cases.body).toContain('href="https://passwork.pro/bridge/"');
+    expect(cases.body).toContain('>About</a>');
+    expect(cases.body).not.toContain('href="/cases"');
     const developers = await app.inject({ method: 'GET', url: '/developers', headers });
     expect(developers.body).toContain('Self-destructing links, straight from your code');
     expect(developers.body).toContain('property="og:type" content="article"');
+    expect(developers.body).toContain('href="https://passwork.pro/bridge/developers/"');
+    expect(developers.body).not.toContain('href="/developers"');
   });
 });

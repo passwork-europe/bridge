@@ -51,6 +51,7 @@ Errors follow Apple's Spanish: what happened, then what to do. “No se pudo …
 
 | English | Spanish | Rejected | Why / source |
 |---|---|---|---|
+| About (header link) | Acerca de | Sobre nosotros | Apple Spanish About. “Sobre nosotros” is a company page. |
 | bridge (the one-time object) | el bridge, pl. los bridges (lowercase) | puente; enlace | “Eliminar puente” reads literal and odd; the object carries the product's name, as Spanish UIs keep “tuit” or “story”. Not every bridge is a link (chats, channels), so “enlace” is wrong. Masculine, like most borrowed nouns. |
 | Bridge (the product) | Bridge (no article: “Abre Bridge”) | – | Brand, not translated. Capital vs. lowercase tells the app from the object. |
 | secret | secreto | Secret; texto secreto | Plain word. |

@@ -1,5 +1,10 @@
 # Responsible use (the manifesto page)
 
+## Scope
+
+This file owns this feature's behaviour and its requirement numbers. Cross-cutting facts are owned by the numbered specs. The ownership sentence is in `AGENTS.md` under "Ownership".
+
+
 This spec covers the responsible-use page: a public statement of what Bridge is for, the project's position against illegal and harmful use, and how to report abuse. The page lives at `/responsible-use` on Passwork's official instance, linked from the footer, and its English text is in the repository.
 
 ## 1. Purpose and scope

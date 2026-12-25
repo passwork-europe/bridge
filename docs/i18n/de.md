@@ -14,8 +14,6 @@ Why: the products Bridge's users know in this place all say du in German.
 - Slack's German UI says du („Du hast …“, „Gib deine E-Mail-Adresse ein“). Telegram, WhatsApp and Notion in German say du as well.
 - Sie is still common in banking and enterprise software (Microsoft, SAP, Google Workspace), but Bridge is a free open-source tool with a light, direct tone; Sie would read stiff next to Apple's own system dialogs on the Mac and iPhone apps.
 
-> **Note:** `docs/i18n/README.md` lists German as „Sie“. That line predates this decision and should be changed to „du“ by the owner (this file does not touch the README).
-
 Forms: imperative du („Prüfe“, „Versuche es erneut“, „Gib den Code ein“), possessives „dein/deine“, „dir/dich“. „Sie“ capitalised never appears as address; where English uses „they“ for the other person, write „die andere Person“ to avoid any Sie/sie confusion.
 
 ## Tone
@@ -54,6 +52,7 @@ Errors follow Apple's German: what happened, then what to do. „… konnte nich
 
 | English | German | Rejected | Why / source |
 |---|---|---|---|
+| About (header link) | Info | Über; Über uns | Short header word. „Über“ alone is incomplete; „Über uns“ is a company page. |
 | bridge (the one-time object) | die Bridge, Pl. die Bridges | Brücke; Link | „Brücke löschen“ reads literal and odd; the object carries the product's name, as „Snap“ or „Tweet“ stay English in German UI. Not every bridge is a link (chats, channels), so „Link“ is wrong. Gender after „Brücke“. |
 | Bridge (the product) | Bridge (no article: „Öffne Bridge“) | – | Brand, not translated. The article tells the object („die Bridge“) from the app („Bridge“). |
 | secret | Geheimnis | Secret; Geheimtext | Plain German word; „Secret“ is developer jargon. „Geheimtext“ is cryptographic ciphertext. |

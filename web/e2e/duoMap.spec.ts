@@ -277,10 +277,12 @@ test('the language list comes up as a sheet that keeps out of the system\'s stri
   await open(page, OUTER, '/');
   await page.getByTestId('rail-settings').click();
   await expect(page.getByTestId('settings-dialog')).toBeVisible();
+  await expect(page.getByTestId('language-select')).toBeInViewport();
   await page.getByTestId('language-select').click();
   const list = page.getByRole('listbox');
   await expect(list).toBeVisible();
   await page.waitForTimeout(500);
+  await expect(list).toBeVisible();
   const b = await list.boundingBox();
   expect(b).not.toBeNull();
   if (!b) return;

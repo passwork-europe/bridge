@@ -35,6 +35,7 @@ export function Select({ id, options, value, onChange, testId }: SelectProps): R
   const trigger = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const typed = useRef({ text: '', at: 0 });
+  const placedAt = useRef<{ top: number; left: number } | null>(null);
   const [open, setOpen] = useState(false);
   const [place, setPlace] = useState<Place | null>(null);
   const selected = Math.max(0, options.findIndex((option) => option.value === value));
@@ -44,6 +45,7 @@ export function Select({ id, options, value, onChange, testId }: SelectProps): R
   const close = useCallback((): void => {
     setOpen(false);
     setPlace(null);
+    placedAt.current = null;
   }, []);
 
   const show = (): void => {
@@ -55,6 +57,7 @@ export function Select({ id, options, value, onChange, testId }: SelectProps): R
   useLayoutEffect(() => {
     if (!open || trigger.current === null || list.current === null) return;
     const box = trigger.current.getBoundingClientRect();
+    placedAt.current = { top: box.top, left: box.left };
     const screen = window.visualViewport?.height ?? window.innerHeight;
     const wanted = Math.min(list.current.scrollHeight + 2, MAX_LIST);
     const below = screen - box.bottom - EDGE;
@@ -70,10 +73,15 @@ export function Select({ id, options, value, onChange, testId }: SelectProps): R
     });
   }, [open]);
 
-  // keep the active choice in view
+  // keep the active choice in view by scrolling the list itself. scrollIntoView can scroll a parent, and a parent scroll closes the list
   useEffect(() => {
-    if (!open || place === null) return;
-    list.current?.querySelector<HTMLElement>(`[data-index="${String(active)}"]`)?.scrollIntoView({ block: 'nearest' });
+    if (!open || place === null || list.current === null) return;
+    const option = list.current.querySelector<HTMLElement>(`[data-index="${String(active)}"]`);
+    if (option === null) return;
+    const listBox = list.current.getBoundingClientRect();
+    const optionBox = option.getBoundingClientRect();
+    if (optionBox.top < listBox.top) list.current.scrollTop -= listBox.top - optionBox.top;
+    else if (optionBox.bottom > listBox.bottom) list.current.scrollTop += optionBox.bottom - listBox.bottom;
   }, [open, place, active]);
 
   // a list drawn over a window that moves or changes size would be left behind: close it
@@ -81,6 +89,11 @@ export function Select({ id, options, value, onChange, testId }: SelectProps): R
     if (!open) return undefined;
     const onMove = (event: Event): void => {
       if (event.target instanceof Node && list.current?.contains(event.target)) return;
+      if (event.type === 'scroll') {
+        const box = trigger.current?.getBoundingClientRect();
+        const start = placedAt.current;
+        if (box !== undefined && start !== null && Math.abs(box.top - start.top) < 0.5 && Math.abs(box.left - start.left) < 0.5) return;
+      }
       close();
     };
     window.addEventListener('resize', onMove);

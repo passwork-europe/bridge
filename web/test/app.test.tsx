@@ -611,7 +611,8 @@ describe('other pages', () => {
       expect(within(item).getAllByRole('link')).toHaveLength(1);
       expect(within(item).queryByRole('button')).toBeNull();
     }
-    expect(screen.getByRole('link', { name: 'Cases' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', 'https://passwork.pro/bridge/');
+    expect(screen.getByRole('link', { name: 'About' })).not.toHaveAttribute('aria-current');
     await user.click(within(tiles[3] as HTMLElement).getByRole('link', { name: 'Open a chat' }));
     expect(await screen.findByRole('button', { name: 'Open secure chat' })).toBeInTheDocument();
   });
@@ -658,7 +659,7 @@ describe('other pages', () => {
     expect(screen.getByRole('link', { name: 'Read documentation' })).toHaveAttribute('href', `${repo}/blob/main/README.md`);
   });
 
-  it('opens the phone menu: Cases, For developers and Download; Escape or a choice closes it', async () => {
+  it('opens the phone menu: About, For developers and Download; Escape or a choice closes it', async () => {
     const user = userEvent.setup();
     renderAt('/');
     const button = screen.getByTestId('menu-button');
@@ -667,8 +668,8 @@ describe('other pages', () => {
     expect(button).toHaveAttribute('aria-expanded', 'true');
     expect(button).toHaveAccessibleName('Close menu');
     const menu = within(screen.getByRole('navigation', { name: 'Menu' }));
-    expect(menu.getByRole('link', { name: /Cases/ })).toHaveAttribute('href', '/cases');
-    expect(menu.getByRole('link', { name: /For developers/ })).toHaveAttribute('href', '/developers');
+    expect(menu.getByRole('link', { name: /About/ })).toHaveAttribute('href', 'https://passwork.pro/bridge/');
+    expect(menu.getByRole('link', { name: /For developers/ })).toHaveAttribute('href', 'https://passwork.pro/bridge/developers/');
     expect(document.documentElement.dataset.menu).toBe('open');
     await user.keyboard('{Escape}');
     expect(screen.queryByTestId('phone-menu')).toBeNull();
@@ -679,9 +680,8 @@ describe('other pages', () => {
     expect(screen.getByRole('dialog', { name: 'Get the Bridge app' })).toBeInTheDocument();
     await user.keyboard('{Escape}');
     await user.click(button);
-    await user.click(within(screen.getByTestId('phone-menu')).getByRole('link', { name: /Cases/ }));
+    await user.click(within(screen.getByTestId('phone-menu')).getByRole('link', { name: /About/ }));
     expect(screen.queryByTestId('phone-menu')).toBeNull();
-    expect(await screen.findAllByTestId('case')).toHaveLength(7);
   });
 
   it('closes the open menu when the window is widened to where the links stand in the header, and lets the page go', async () => {

@@ -6,9 +6,9 @@ This record covers Bridge's core protocol: where the bridge key travels, how a s
 
 ## Decision
 
-- **The key in the fragment.** The browser makes a random 256-bit AES-GCM key. It travels only in the link fragment (`/b/<id>#<key>`), which is never sent to a server.
-- **Sealing.** Text, file headers and 4 MiB file chunks are sealed with AES-256-GCM (superseded: keys derived from the link key, an IV derived from the index for a chunk, 0005). Additional data binds each ciphertext to its place:
-  - a text or file header to the bridge, the message id (chosen by the sender), the sender and the kind (`passwork-bridge/message/v2:…`);
+- **The key in the fragment.** The link key is a random 256-bit value in the share link after `#`. A browser does not send that part. It only derives other keys. A second device receives that same key only as the plaintext inside the wrapped key. This bullet used to call it an AES-GCM key. That wording is not the current protocol.
+- **Sealing.** Text, file headers and file chunks are sealed with AES-256-GCM (superseded: keys derived from the link key, an IV derived from the index for a chunk, 0005). A file is cut into chunks of 4 MiB. Additional data binds each ciphertext to its place:
+  - a text or file header to the bridge, the message id (chosen by the sender), the side and the kind. The additional data starts with `passwork-bridge/message`, a zero byte, then those fields. The byte layout is [the data format](../format.md), section 2;
   - a file chunk to its nonce, index and count;
   - a key wrap to both public keys, the flow and the session or offer id.
 - **Pairing.** A second device joins by a connect code or Nearby. The bridge key is wrapped with a key from a hybrid exchange: ECDH P-256 together with ML-KEM-768 (FIPS 203), combined with HKDF-SHA-256 over a transcript of both public keys, the ML-KEM ciphertext, the flow and the session or offer id. The server relays public keys and the wrapped key only.
@@ -27,7 +27,7 @@ The ciphertext is bound to its id, so the id must exist before the ciphertext do
 
 ## Cost
 
-- Messages sealed with the earlier binding (`message/v1`) do not open with this build. Open bridges at the time of the upgrade are lost anyway (every deploy restarts the one process), and a bridge lives at most three days.
+- Messages sealed with the earlier binding (`message/v1`) do not open with this build. A bridge lives at most 3 days (`BRIDGE_MAX_TTL_SECONDS`, 259200 seconds). With MongoDB a restart keeps bridges that have not expired; without it a restart drops them.
 - No fallback to ECDH alone: a device on an older build cannot pair with a new one.
 - `@noble/post-quantum` has no independent audit (stated by its author); the hybrid keeps P-256 as the safety net.
 - Pairing through the server cannot rule out a malicious server in the middle without the person comparing something; see [the threat model](../threat-model.md).

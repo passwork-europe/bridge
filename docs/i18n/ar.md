@@ -42,6 +42,7 @@ Calm, plain, short sentences. No colloquial words, no exaggerated politeness; "�
 
 | English | Arabic | Rejected | Source / reason |
 |---|---|---|---|
+| About (header link) | حول | حولنا; نبذة | Short header word, as Apple's About. حولنا is a company page. |
 | bridge (the one-time object) | جسر، الجسر، الجسور | رابط (clashes with link), عنصر, مشاركة | Product metaphor kept, literal and short; "حذف الجسر" reads naturally |
 | Bridge, Bridge by Passwork, Passwork | unchanged, Latin | — | brand |
 | secret | سر، سرًّا، سرك | بيانات سرية (long), سرية | common word; used in the tagline as plural "الأسرار" |

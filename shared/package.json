@@ -1,6 +1,6 @@
 {
   "name": "@passwork-bridge/shared",
-  "version": "0.32.68",
+  "version": "0.32.69",
   "private": true,
   "license": "AGPL-3.0-only",
   "description": "Types of the Bridge API shared by the server and the web client. Declarations only: nothing to build or run.",

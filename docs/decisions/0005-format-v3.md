@@ -34,7 +34,7 @@ The server cannot say which removals the owner meant without a way for a server 
 
 ## Cost
 
-- A page or app of version 3 and one of version 2 do not understand each other, in either direction. Bridges live three days; the apps ship first and the server's restart drops open bridges anyway ([the self-hosting guide](../self-hosting.md)).
+- A page or app of version 3 and one of version 2 do not understand each other, in either direction. A bridge lives at most 3 days (`BRIDGE_MAX_TTL_SECONDS`, 259200 seconds). With MongoDB a restart keeps bridges that have not expired; without it a restart drops them ([the self-hosting guide](../self-hosting.md)).
 - A message is 43 bytes plus its padded size, never smaller than about 400 base64url characters.
 - A deletion mark takes a message slot on the bridge, and the preview's `hasText` can stay true after the only text was removed.
 - The end of a run, a whole run, or a whole bridge can still be cut without notice.

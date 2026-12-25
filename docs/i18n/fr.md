@@ -51,6 +51,7 @@ Sentence case for everything: only the first word and proper nouns take a capita
 
 | English | French | Rejected | Source / reason |
 |---|---|---|---|
+| About (header link) | À propos | À propos de nous | Apple's short About. "À propos de nous" is a company page. |
 | bridge (the one-time object) | pont (m.), le pont, les ponts | lien (clashes with link), partage, élément, "bridge" as a common noun (the card game) | the product metaphor kept literally, as in the other languages; "Supprimer le pont", "Créer un pont" read naturally |
 | Bridge, Bridge by Passwork, Passwork | unchanged | — | brand |
 | secret | secret (m.) | donnée secrète, information confidentielle | common word, short |

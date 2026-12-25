@@ -80,20 +80,21 @@ An error is `{ "error": code, "message": text }` with an HTTP status.
 | `forbidden` | 403 | token does not open this bridge, or the action needs the owner |
 | `not_found` | 404 | no such bridge / message / session |
 | `code_invalid` | 404 | connect code wrong, used or expired |
-| `expired` | 410 | the bridge passed its time-to-live; within about 30 seconds the server removes it, and from then on the answer is `not_found` |
+| `expired` | 410 | the bridge passed its time-to-live; the sweep in STORAGE-TTL-02 removes it, and from then on the answer is `not_found` |
 | `view_limit` | 410 | no views left |
-| `payload_too_large` | 413 | text above `BRIDGE_MAX_BODY_BYTES`, file above `BRIDGE_MAX_FILE_BYTES`, or a request body far above a chunk (a chunk a little over 4 MiB + 19 bytes is a `400`) |
+| `payload_too_large` | 413 | text above 256 KiB (`BRIDGE_MAX_BODY_BYTES`), file above 100 MiB (`BRIDGE_MAX_FILE_BYTES`), or a request body far above one chunk (a chunk a little over 4 MiB plus 19 bytes is a `400`; `CHUNK_BYTES` and `CHUNK_OVERHEAD`) |
 | `conflict` | 409 | a step out of order or done twice: a nearby step (accept before answer, key before accept), a message id already taken on the bridge, a second guest key, reveal or key hand-over on a connect session |
-| `rate_limited` | 429 | slow down (also: more than 4 unfinished uploads from one side of a bridge, more than 3 open nearby offers, more than 16 event streams on one bridge or 64 from one address) |
-| `nearby_full` | — | 32 devices on one network already, or the server-wide limit of 10 000 open Nearby devices. Never an HTTP answer: the Nearby stream opens with `200` and carries it as the `full` event, then ends |
-| `internal` | 500 | a fault in the server; `message` says nothing of it. Not part of `ErrorCode`: a client treats any code it does not know as this |
-| `storage_full` | 507 | the server holds `BRIDGE_MAX_STORAGE_BYTES` of ciphertext already, or a count limit is reached (50 000 bridges, 1 000 messages on one bridge); try later |
+| `rate_limited` | 429 | slow down (also: more than 4 open uploads from one side, more than 3 open nearby offers from one device, or more event streams than 16 per bridge or 64 per address) |
+| `nearby_full` | — | 32 devices on one network (`ROOM_MAX`), or 10000 Nearby devices on the server (`NEARBY_MAX_DEVICES`). Never an HTTP answer: the Nearby stream opens with `200` and carries it as the `full` event, then ends |
+| `internal` | 503 | the store or the blob store cannot be reached. `message` is "The storage is not available right now. Try again in a moment." `GET /health` is the other answer: `503 { ok: false }` |
+| `internal` | 500 | any other fault in the server. `message` is "Unknown server error" and names nothing about the fault. Not part of `ErrorCode`: a client treats any code it does not know as this |
+| `storage_full` | 507 | the server holds 2 GiB of ciphertext already (`BRIDGE_MAX_STORAGE_BYTES`), or 50000 bridges, or 1000 messages on one bridge; try later |
 
 ## Bridges
 
 ### `POST /bridges`
 
-- Body: `{ "ttlSeconds": 60…259200, "maxViews": 1…10, "mode": "secret" | "chat" }`. `mode` defaults to `secret`: recipients can only read; `chat` lets both sides post.
+- Body: `{ "ttlSeconds", "maxViews", "mode": "secret" | "chat" }`. TTL is from 60 seconds to 3 days (259200 seconds). Views are at most 10. The site offers 10 minutes, 1 hour, 1 day and 3 days, and 1, 2, 3, 5 or 10 views. `mode` defaults to `secret`: recipients can only read; `chat` lets both sides post.
 - Answer: `201 { bridgeId, ownerToken, createdAt, expiresAt, maxViews, mode }`.
 
 ### `GET /bridges/:id` (owner or claim token)
@@ -135,10 +136,10 @@ Recipients receive the `message` event only when the whole file is stored.
 
 ## Files
 
-Files of up to 100 MB (`BRIDGE_MAX_FILE_BYTES`) are cut into chunks of 4 MiB of plaintext (the last one shorter; an empty file is one empty chunk). Each chunk is encrypted on its own:
+A file is at most 100 MiB and is cut into chunks of 4 MiB. The last chunk is shorter; an empty file is one empty chunk. Each chunk is encrypted on its own:
 
 - under a key derived for its file;
-- as `version ‖ suite ‖ flags ‖ AES-256-GCM(chunk)`, 19 bytes larger than the plaintext;
+- as `version ‖ suite ‖ flags ‖ AES-256-GCM(chunk)`, 19 bytes larger than the plaintext (`CHUNK_OVERHEAD`);
 - with an IV that is derived from its index;
 - with additional authenticated data that holds the file's `nonce` (a random value from the encrypted header), the index, the count and the last-chunk flag ([format.md §2.2](format.md#22-a-chunk-envelope)).
 
@@ -153,7 +154,7 @@ Nothing is stored or counted until chunks arrive; an upload nobody finishes is d
 
 ### `PUT /bridges/:id/uploads/:uploadId/chunks/:index`
 
-- Body: the raw encrypted chunk, `Content-Type: application/octet-stream`, at most 4 MiB + 19 bytes.
+- Body: the raw encrypted chunk, `Content-Type: application/octet-stream`, at most 4 MiB plus 19 bytes (`CHUNK_BYTES` plus `CHUNK_OVERHEAD`).
 - Answer: `204`.
 
 Chunks can arrive in any order. Sending an index again replaces it, so a failed request can simply be retried.
@@ -162,7 +163,7 @@ Chunks can arrive in any order. Sending an index again replaces it, so a failed 
 
 Answer: `200` with the raw encrypted chunk, `Cache-Control: no-store`.
 
-Chunk requests have their own rate limit (`BRIDGE_CHUNK_RATE_LIMIT_PER_MINUTE`, 600 by default).
+Chunk requests have their own rate limit: 600 a minute (`BRIDGE_CHUNK_RATE_LIMIT_PER_MINUTE`).
 
 ## Removing messages and bridges
 
@@ -178,6 +179,8 @@ The layout of the deletion mark is in [§5 of the data format](format.md#5-order
 
 ## Notifications
 
+<a id="post-bridgesidpush-owner-or-claim-token--204"></a>
+
 ### `POST /bridges/:id/push` (owner or claim token) → `204`
 
 The native app on either side asks to be notified about the bridge while it is closed.
@@ -185,7 +188,7 @@ The native app on either side asks to be notified about the bridge while it is c
 - Body: `{ "token": <APNs device token, hex>, "env": "sandbox" | "production" }` (`sandbox` for builds from Xcode).
 - The owner hears when someone opens the secret or joins the chat; each side hears of the other side's messages.
 - A notification says only that it happened (“New message — In your secure chat”) and carries `bridgeId` and `event` (`opened`, `message`); never a message, a file name or a key.
-- At most eight devices per bridge (`rate_limited`); the tokens go with the bridge.
+- At most 8 devices per bridge (`MAX_PUSH_PER_BRIDGE`, `rate_limited`); the tokens go with the bridge.
 - A server without APNs settings (see [the self-hosting guide](self-hosting.md)) accepts the call and sends nothing.
 
 ## Events
@@ -223,7 +226,7 @@ A code is a one-time capability, so the pairing is the same commit-then-reveal a
 
 1. **Owner:** `POST /bridges/:id/connect-codes` body `{ "ownerKeyHash": <commitment> }` → `201 { sessionId, code, expiresAt }`.
    - `ownerKeyHash` is the base64url SHA-256 of `passwork-bridge/connect/commit/v2 ‖ 0x00 ‖ ownerPublicKey` (32 bytes, 43 characters); the key itself is not sent yet.
-   - Codes are six letters from `ABCDEFGHJKLMNPQRSTUVWXYZ`, shown as `ABC-DEF`, valid 60 s.
+   - Codes are six letters from `ABCDEFGHJKLMNPQRSTUVWXYZ`, shown as `ABC-DEF`, valid for 60 seconds (`BRIDGE_CONNECT_CODE_TTL_SECONDS`).
    - Refused with `view_limit` when no views are left.
 2. **Guest:** `POST /connect` body `{ "code": "ABC-DEF" }` → `201 { sessionId, pollToken, ownerKeyHash }`.
    - The code is taken by the first device that types it (a second one gets `code_invalid`). The device now holds the owner's commitment and has sent nothing of its own. Spends nothing.
@@ -288,9 +291,9 @@ The headers `X-Push-Token` and `X-Push-Env` come from the native app (never the 
 
 Limits on sleeping apps:
 
-- They do not count toward the 32 devices of a network.
-- At most 8 sleep in one network at a time (the oldest makes way).
-- Notifications are limited: one per pair a minute, six an hour to one app and six an hour caused by one device.
+- They do not count toward the 32 devices on one network (`ROOM_MAX`).
+- At most 8 sleep in one network at a time (the oldest makes way) (`SLEEPERS_PER_ROOM`).
+- Notifications wait 60 seconds between pairs (`PUSH_PAIR_COOLDOWN_MS`) and at most 6 an hour (`PUSH_PER_HOUR`).
 
 An offer that gets no notification is still delivered when the app opens.
 
@@ -306,7 +309,7 @@ Events:
 | `accepted` | `{ offerId }` | the owner |
 | `ready` | `{ offerId, bridgeId, wrappedKey, claimToken }` | the device offered to; one-shot |
 | `closed` | `{ offerId, reason }` — `declined`, `cancelled`, `expired`, `gone`, `view_limit` | both |
-| `full` | `{ message }` | 32 devices on one network already, or 10 000 on the whole server; the stream ends |
+| `full` | `{ message }` | 32 devices on one network (`ROOM_MAX`), or 10000 Nearby devices on the server (`NEARBY_MAX_DEVICES`); the stream ends |
 
 ### Nearby calls
 

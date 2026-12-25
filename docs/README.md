@@ -1,6 +1,10 @@
 # Documentation
 
-Everything written about Bridge lives in this folder: how to run it, how it is built, how it protects what you send, and what each feature must do. The [README](../README.md) at the root of the repository is the short introduction; this page is the index.
+Working on the repository with an assistant: [AGENTS.md](../AGENTS.md). Which file owns a fact is [AGENTS.md](../AGENTS.md) under "Ownership".
+
+## For people
+
+The longer guides live in this folder: how to run it, how it is built, how it protects what you send, and what each feature must do. The short introductions are the [README](../README.md) at the root, [cli/README.md](../cli/README.md), and [apps/apple/README.md](../apps/apple/README.md). This page is the index. Feature behaviour is the table on [Feature specs](specs/README.md). The numbered specs `01`–`14` are the reading order in [AGENTS.md](../AGENTS.md).
 
 **Where to begin**
 
@@ -42,6 +46,8 @@ Everything written about Bridge lives in this folder: how to run it, how it is b
 | [format.md](format.md) | Byte layouts, labels and checks; [test-vectors.json](test-vectors.json) holds the vectors every client must pass. |
 | [decisions/](decisions/README.md) | Why the big, hard-to-reverse choices were made. |
 | [specs/](specs/README.md) | What each feature must do, requirement by requirement. |
+| [templates/feature-spec.md](templates/feature-spec.md) | The shape of a feature spec. The filled example is [download-window.md](specs/features/download-window.md). |
+| [templates/pull-request.md](templates/pull-request.md) | What a pull request says. |
 | [design.md](design.md) | Design tokens and layout rules. |
 | [checklists.md](checklists.md) | What to check before changing a given kind of thing. |
 | [map.md](map.md) | A generated map of components, messages, tokens and routes. |

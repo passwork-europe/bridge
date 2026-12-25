@@ -28,8 +28,8 @@ function Logo(): React.JSX.Element {
 }
 
 /**
- * The header: the brand, then the cases, “Download” (the apps, in a window), the developers page and the
- * source. (The native app has no header: Page.)
+ * The header: the brand, then About (Passwork's Bridge page), “Download” (the apps, in a window),
+ * For developers (Passwork's developer page) and the source. (The native app has no header: Page.)
  */
 /** Two even lines, as on Apple's own site; the button turns them into a cross when the menu is open. */
 function MenuGlyph({ open }: { readonly open: boolean }): React.JSX.Element {
@@ -41,9 +41,12 @@ function MenuGlyph({ open }: { readonly open: boolean }): React.JSX.Element {
   );
 }
 
+const ABOUT_URL = 'https://passwork.pro/bridge/';
+const DEVELOPERS_URL = 'https://passwork.pro/bridge/developers/';
+
 const MENU = [
-  { to: '/cases', title: 'nav.cases' },
-  { to: '/developers', title: 'nav.developers' },
+  { href: ABOUT_URL, title: 'nav.about' },
+  { href: DEVELOPERS_URL, title: 'nav.developers' },
 ] as const;
 
 /** From this width the header's links stand in the header itself; a narrower window has them in the menu (Layout.module.css). */
@@ -72,10 +75,10 @@ function PhoneMenu({ onClose, onDownload }: { readonly onClose: () => void; read
     <nav className={styles.menu} id="phone-menu" aria-label={t('nav.menu')} data-testid="phone-menu">
       <ul className={styles.menuList}>
         {MENU.map((item, index) => (
-          <li key={item.to} style={{ '--i': index } as React.CSSProperties}>
-            <PublicLink to={item.to} className={styles.menuRow} onClick={onClose}>
+          <li key={item.href} style={{ '--i': index } as React.CSSProperties}>
+            <a href={item.href} className={styles.menuRow} onClick={onClose}>
               {t(item.title)}
-            </PublicLink>
+            </a>
           </li>
         ))}
         <li style={{ '--i': MENU.length } as React.CSSProperties}>
@@ -119,9 +122,9 @@ function Header(): React.JSX.Element {
         <span className={styles.by}>{t('nav.byPassworkShort')}</span>
       </PublicLink>
       <nav className={styles.nav} aria-label={t('nav.main')}>
-        <PublicLink to="/cases" className={[styles.navLink, styles.navCases].join(' ')} activeClass={styles.navLinkActive} testId="nav-cases">
-          {t('nav.cases')}
-        </PublicLink>
+        <a href={ABOUT_URL} className={styles.navLink} data-testid="nav-about">
+          {t('nav.about')}
+        </a>
         <button
           type="button"
           className={[styles.navLink, styles.navApp].join(' ')}
@@ -135,9 +138,9 @@ function Header(): React.JSX.Element {
           <DownloadIcon size={20} className={styles.navAppGlyph} />
           <span className={styles.navAppText}>{t('nav.download')}</span>
         </button>
-        <PublicLink to="/developers" className={styles.navLink} activeClass={styles.navLinkActive} testId="nav-developers">
+        <a href={DEVELOPERS_URL} className={styles.navLink} data-testid="nav-developers">
           {t('nav.developers')}
-        </PublicLink>
+        </a>
         {/* in a window too narrow for them (900 px and under) the links above give way to one menu button beside the source */}
         <button
           type="button"

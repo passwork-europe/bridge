@@ -80,7 +80,7 @@ test('on a phone the header has a menu beside the source; elsewhere the links st
   await page.goto('/');
   const button = page.getByTestId('menu-button');
   if (!(await button.isVisible())) {
-    await expect(page.getByTestId('nav-cases')).toBeVisible();
+    await expect(page.getByTestId('nav-about')).toBeVisible();
     return;
   }
   // two plain 48 px targets side by side, glyphs 24 px, each glyph on its centre
@@ -102,8 +102,9 @@ test('on a phone the header has a menu beside the source; elsewhere the links st
   const menu = page.getByRole('navigation', { name: 'Menu' });
   await expect(menu).toBeVisible();
   await expectAccessible(page);
-  await menu.getByRole('link', { name: /For developers/ }).click();
-  await expect(page).toHaveURL(/\/developers$/);
+  await expect(menu.getByRole('link', { name: /For developers/ })).toHaveAttribute('href', 'https://passwork.pro/bridge/developers/');
+  await expect(menu.getByRole('link', { name: /About/ })).toHaveAttribute('href', 'https://passwork.pro/bridge/');
+  await page.keyboard.press('Escape');
   await expect(menu).toBeHidden();
 });
 

@@ -24,7 +24,7 @@ Paths that start with `/` are on the server that served this file.
 - [Source](https://github.com/passwork-europe/bridge): the repository.
 - [passwork-bridge on PyPI](https://pypi.org/project/passwork-bridge/): the command-line client for text. The command is `passwork-bridge`, not `bridge`. Python 3.11 or newer.
 - [API](https://github.com/passwork-europe/bridge/blob/main/docs/api.md): the HTTP contract.
-- [Data format](https://github.com/passwork-europe/bridge/blob/main/docs/format.md): version 3, AES-256-GCM, key only in the link fragment.
+- [Data format](https://github.com/passwork-europe/bridge/blob/main/docs/format.md): version 3. What the link key is, and where a copy goes, is that document.
 - [Test vectors](https://github.com/passwork-europe/bridge/blob/main/docs/test-vectors.json): the vectors every client must match.
 - [Self-hosting](https://github.com/passwork-europe/bridge/blob/main/docs/self-hosting.md): how to run a copy. Reading that page does not approve the copy for a person's secret.
 - [Security policy](https://github.com/passwork-europe/bridge/blob/main/docs/SECURITY.md): how to report a vulnerability.

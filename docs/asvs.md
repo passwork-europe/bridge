@@ -56,7 +56,7 @@ By level:
 | L2 | 183 | 95 | 76 | 11 | 1 |
 | L3 | 92 | 50 | 31 | 8 | 3 |
 
-**Why so much is not applicable.** Bridge has no accounts, passwords, cookies, sessions with a login, identity providers, database, server-side files, WebSocket, GraphQL or WebRTC. What takes their place is small: a random link key that never reaches the server, and random tokens that die with their bridge.
+**Why so much is not applicable.** Bridge has no accounts, passwords, cookies, sessions with a login, identity providers, WebSocket, GraphQL or WebRTC. With MongoDB the server keeps records in MongoDB and file chunks on a disk volume or in a bucket; without MongoDB they stay in the memory of the process. The server never holds the key that opens them. What takes the place of accounts is small: a random link key that never reaches the server, and random tokens that die with their bridge.
 
 ## What the first pass found and fixed (0.32.58)
 
@@ -80,8 +80,8 @@ Each deviation is a decision, and its reason is here.
 
 - **2.4.2 human timing.** The API is public and the command-line client uses it; a check for "human" speed would break that and stop no one patient. Limits per address and caps on everything stored do the work.
 - **5.2.2, 5.4.3, 14.2.8 the server cannot inspect files.** It holds ciphertext without the key, so it cannot check a type, scan for malware or strip metadata. That is the product. What stands in: a received file is only ever saved, never opened or drawn in Bridge's origin; its name is cleaned; the type is trusted for nothing.
-- **6.5.2 the connect code is not hashed.** It lives in MongoDB (in the process, without MongoDB) for 60 seconds, works once, and opens nothing by itself: the owner must confirm the device and both people compare four emoji. A hash of 27 bits would be searched in a moment by anyone who could read the store.
-- **7.3.1, 7.4.5, 7.5.2 tokens as sessions.** A token has no idle timeout: it ends with its bridge (three days at most by default), by its last view, or when the owner ends the bridge. The owner can end the bridge for everyone, not one reader. The operator has no list of bridges and cannot end one. With MongoDB a restart keeps them; wiping the MongoDB volume and the blob store ends all. Without MongoDB a restart ends all. A server that could list or pick bridges would know more than Bridge lets it know.
+- **6.5.2 the connect code is not hashed.** It lives in MongoDB (in the process, without MongoDB) for 60 seconds (`BRIDGE_CONNECT_CODE_TTL_SECONDS`), works once, and opens nothing by itself: the owner must confirm the device and both people compare four emoji. A hash of 27 bits would be searched in a moment by anyone who could read the store.
+- **7.3.1, 7.4.5, 7.5.2 tokens as sessions.** A token has no idle timeout: it ends with its bridge (at most 3 days, `BRIDGE_MAX_TTL_SECONDS`, 259200 seconds), by its last view, or when the owner ends the bridge. The owner can end the bridge for everyone, not one reader. The operator has no list of bridges and cannot end one. With MongoDB a restart keeps them; wiping the MongoDB volume and the blob store ends all. Without MongoDB a restart ends all. A server that could list or pick bridges would know more than Bridge lets it know.
 - **11.2.1 ML-KEM from `@noble/post-quantum`.** The library has no independent audit and Web Crypto has no ML-KEM that works in every browser and in WKWebView. The exchange is hybrid, so P-256 still protects the key if the ML-KEM code is wrong, and known-answer vectors from other implementations are tested ([the post-quantum key exchange](post-quantum.md)).
 - **11.7.1, 13.3.3 no memory encryption, no security module.** The server never holds a key that opens content. In the client the key would sit in the same memory as whatever encrypted it; the measures are keys that cannot be exported and secrets that are dropped early.
 - **12.1.4 no OCSP stapling.** Let's Encrypt ended its OCSP service in 2025; its certificates name no responder.
@@ -127,18 +127,18 @@ Each deviation is a decision, and its reason is here.
 
 | Token | Lives |
 |---|---|
-| Owner token | exactly as long as its bridge: 60 seconds to 3 days (`BRIDGE_MAX_TTL_SECONDS`), ended earlier by the owner |
-| Claim token | the same as the owner token. A bridge gives out as many claim tokens as it has views (1 to 10, `BRIDGE_MAX_VIEWS`) |
-| Poll token | for a connect session (the code's 60 seconds plus 10 minutes) |
+| Owner token | exactly as long as its bridge: 60 seconds to 3 days (`BRIDGE_MIN_TTL_SECONDS` to `BRIDGE_MAX_TTL_SECONDS`, 259200 seconds), ended earlier by the owner |
+| Claim token | the same as the owner token. A bridge gives out as many claim tokens as it has views (at most 10, `BRIDGE_MAX_VIEWS`) |
+| Poll token | for a connect session (the code lives 60 seconds, plus 10 minutes) |
 | Nearby token | for the page's stream |
 
-At most 16 event streams follow one bridge and 64 come from one address.
+A bridge holds at most 16 event streams, an address at most 64, and a stream's backlog is at most 1 MiB.
 
 ### Keys (11.1.1, 11.1.2)
 
 | Key | Made by | Lives in | Used for | Ends |
 |---|---|---|---|---|
-| Link key, 256 bits | the creating device, `crypto.getRandomValues` | the link, the tab, a paired device | only to derive the keys below (HKDF-SHA-256) | with the bridge; never rotated, a new bridge has a new key |
+| Link key (256 bits) | the creating device | the share link after `#`; a browser does not send it. A second device receives it only inside the wrapped key | only to derive other keys | with the bridge; never rotated, a new bridge has a new key |
 | Message key and one key per file, AES-256-GCM | derived on each device | memory, not exportable | sealing and opening | with the page |
 | Exchange keys: ECDH P-256 and ML-KEM-768 pairs | each device, per pairing | memory | one hand-over of the link key | wiped after use or on cancel |
 | APNs key (ES256) | Apple | a file the server's container reads | signing the provider token | replaced on the schedule in "Secrets" |
@@ -172,10 +172,10 @@ No secret is in the repository or in the image.
 
 | Costly work | Limit |
 |---|---|
-| Storing ciphertext | `BRIDGE_MAX_STORAGE_BYTES`, 2 GiB: in the process without MongoDB, and in MongoDB plus the blob store with it; 100 MB a file; 4 unfinished uploads a side; 50 000 bridges; 1 000 messages a bridge |
-| Open event streams | 16 a bridge, 64 an address; a stalled reader is cut at 1 MB of backlog |
-| Connect sessions | 10 000, 30 a bridge |
-| Nearby devices | 10 000, 32 a network |
+| Storing ciphertext | 2 GiB (`BRIDGE_MAX_STORAGE_BYTES`), 64 MiB of text on one bridge, 256 MiB of text across bridges, 50000 bridges. Without `BRIDGE_MONGO_URL` the engine is memory and a restart drops the bridges. With MongoDB, records stay in MongoDB and file bytes stay on disk or in S3; a restart keeps bridges that have not expired |
+| Open event streams | 16 per bridge, 64 per address, 1 MiB of backlog |
+| Connect sessions | 10000 on the server, 30 on one bridge |
+| Nearby devices | 32 on one network, 10000 on the server, 3 open offers per device |
 | Notifications | limited per pair, target and sender |
 
 Repair of orphan ledger rows is batched. A contended write waits, with a cap, instead of holding the request open on MongoDB. No request waits on another service beyond that, so none outlasts a caller's timeout by more than a few seconds. Each limit answers 413, 429, 503 or 507 with a fixed message.
@@ -191,7 +191,7 @@ Repair of orphan ledger rows is batched. A contended write waits, with a cap, in
 
 ### Files (5.1.1)
 
-Any type, up to 100 MB (`BRIDGE_MAX_FILE_BYTES`), cut into 4 MiB chunks sealed on the device; nothing is unpacked anywhere. The server cannot detect a malicious file. A received file is saved under its cleaned name and never opened by Bridge.
+Any type, up to 100 MiB, cut into chunks of 4 MiB sealed on the device; nothing is unpacked anywhere. The server cannot detect a malicious file. A received file is saved under its cleaned name and never opened by Bridge.
 
 ### Logs (16.1.1)
 
@@ -324,11 +324,11 @@ For each chapter: the requirement, its level (L), the verdict, and where the con
 
 | # | L | Verdict | Where, or why |
 |---|---|---|---|
-| 5.1.1 | 2 | pass | `docs/api.md` "Files": any type, 100 MB, 4 MiB chunks; this document, "Files" |
+| 5.1.1 | 2 | pass | `docs/api.md` "Files" (100 MiB, chunks of 4 MiB); this document, "Files" |
 | 5.2.1 | 1 | pass | chunk, file, upload-count and storage limits |
 | 5.2.2 | 1 | deviation | the server holds ciphertext and cannot know a file's type; no decision depends on it (so L1 holds). See deviations |
 | 5.2.3 | 2 | n/a | nothing is unpacked |
-| 5.2.4 | 3 | pass | there are no accounts; the quota is per bridge (1 000 messages, 4 unfinished uploads a side), per address (rates) and for the whole server |
+| 5.2.4 | 3 | pass | there are no accounts; a bridge holds at most 1000 messages, an address is limited to 120 requests a minute, and the server holds at most 2 GiB and 50000 bridges |
 | 5.2.5 | 3 | n/a | nothing is unpacked |
 | 5.2.6 | 3 | n/a | the server opens no image |
 | 5.3.1 | 1 | pass | file chunks are on a disk volume or in S3, never in a folder that is served; without MongoDB they are in memory |
@@ -365,17 +365,17 @@ For each chapter: the requirement, its level (L), the verdict, and where the con
 | 6.3.6 | 3 | n/a | no email |
 | 6.3.7 | 3 | n/a | no credentials to change |
 | 6.3.8 | 3 | pass | a wrong, used or expired code all answer `code_invalid` |
-| 6.4.1 | 1 | pass | a connect code is random (`randomInt`), lives 60 s and works once |
+| 6.4.1 | 1 | pass | a connect code is random (`randomInt`), lives for 60 seconds (`BRIDGE_CONNECT_CODE_TTL_SECONDS`) and works once |
 | 6.4.2 | 1 | n/a | no hints or questions |
 | 6.4.3 | 2 | n/a | no passwords |
 | 6.4.4 | 2 | n/a | no enrolled factors |
 | 6.4.5 | 3 | n/a | nothing to renew |
 | 6.4.6 | 3 | n/a | no administrators |
 | 6.5.1 | 2 | pass | a code is taken by the first device that types it |
-| 6.5.2 | 2 | deviation | the code is kept as it is, in MongoDB or in memory, for its 60 s; see deviations |
+| 6.5.2 | 2 | deviation | the code is kept as it is, in MongoDB or in memory, for 60 seconds (`BRIDGE_CONNECT_CODE_TTL_SECONDS`); see deviations |
 | 6.5.3 | 2 | pass | `crypto.randomInt` |
 | 6.5.4 | 2 | pass | 24^6, about 27 bits |
-| 6.5.5 | 2 | pass | 60 s |
+| 6.5.5 | 2 | pass | 60 seconds (`BRIDGE_CONNECT_CODE_TTL_SECONDS`) |
 | 6.5.6 | 3 | pass | the owner ends a bridge and every token with it (Revoke, End, Delete) |
 | 6.5.7 | 3 | n/a | no biometrics |
 | 6.5.8 | 3 | n/a | no TOTP |
@@ -394,8 +394,8 @@ For each chapter: the requirement, its level (L), the verdict, and where the con
 
 | # | L | Verdict | Where, or why |
 |---|---|---|---|
-| 7.1.1 | 2 | pass | a token lives as long as its bridge, three days at most by default; this document, "Tokens" |
-| 7.1.2 | 2 | pass | readers of a bridge are its views (1 to 10); 16 streams a bridge, 64 an address |
+| 7.1.1 | 2 | pass | a token lives as long as its bridge (at most 3 days, 259200 seconds); this document, "Tokens" |
+| 7.1.2 | 2 | pass | a bridge gives out at most 10 views; streams are 16 per bridge and 64 per address |
 | 7.1.3 | 2 | n/a | no federation |
 | 7.2.1 | 1 | pass | only the server checks tokens |
 | 7.2.2 | 1 | pass | a token is made for each bridge and each reader |
@@ -464,7 +464,7 @@ All 36 requirements (10.1.1 to 10.7.3) are not applicable: Bridge has no OAuth o
 | 11.3.1 | 1 | pass | AES-GCM only |
 | 11.3.2 | 1 | pass | AES-256-GCM |
 | 11.3.3 | 2 | pass | authenticated, and bound to its place by additional data |
-| 11.3.4 | 3 | pass | a random 96-bit IV per text under a key of one bridge (1 000 messages at most); a chunk's IV comes from its index under a key of its own file |
+| 11.3.4 | 3 | pass | a random 96-bit IV per text under a key of one bridge (at most 1000 messages on one bridge); a chunk's IV comes from its index under a key of its own file |
 | 11.3.5 | 3 | n/a | no separate MAC |
 | 11.4.1 | 1 | pass | SHA-256, HKDF-SHA-256 |
 | 11.4.2 | 2 | n/a | no passwords are stored |
@@ -592,7 +592,7 @@ All 12 requirements (17.1.1 to 17.3.2) are not applicable: Bridge has no WebRTC.
 
 ## How to keep it true
 
-- A change that touches a control named here re-checks the rows of its chapter in the same commit, and a row whose answer changes is rewritten.
+- A change that touches a control named here re-checks the rows of its chapter, as `.cursor/rules/docs-with-code.mdc` requires, and a row whose answer changes is rewritten.
 - A new route, header, stored value, outside connection, dependency, log line or secret is read against the chapter that covers it (in the table below) before it is released.
 - "Pass" names where the control is. A control without a test or a place in the code is not a pass.
 - A deviation is a decision: it has a reason in [Deviations, and why](#deviations-and-why). An open item has an owner and a condition ([Open](#open)).

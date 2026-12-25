@@ -26,7 +26,7 @@ These are the only details the server handles besides the ciphertext:
 
 - The network address of your connection, used for rate limits and for Nearby, which finds devices on the same network. It is not part of what you send.
 - The device label the page reports, such as “iPhone · Bridge app”, and an invented name in Nearby.
-- If you allow notifications in the app: your device’s push token. It is kept together with the bridge until the bridge expires or is deleted, and for Nearby for up to 6 hours after you close the app. A notification says that something happened, never what.
+- If you allow notifications in the app: your device’s push token. It is kept together with the bridge until the bridge expires or is deleted, and for Nearby for the asleep time after you close the app. A notification says that something happened, never what.
 
 ## Who else receives data
 
@@ -42,7 +42,9 @@ We process the encrypted data, token hashes, push token, device label and networ
 
 ## How long we keep it
 
-Encrypted data, token hashes and push tokens are erased when the bridge expires (after 3 days at most) or when its owner deletes it. A server restart erases everything, because the data is held in memory only. A network address is held in memory for the one-minute window in which requests are limited and while a device is connected; for Nearby it is held as a hash while the page is open, and for up to 6 hours after an app with notifications is closed. Our access logs contain no network address and no bridge identifier. We keep e-mails you send us only as long as needed to answer and to handle the matter.
+Encrypted data, token hashes and push tokens are erased when the bridge expires (after 3 days at most) or when its owner deletes it. What a restart keeps depends on the storage engine: with MongoDB, bridges that have not expired remain; without it, a restart drops them. A network address is held in memory for the one-minute window in which requests are limited and while a device is connected; for Nearby it is held as a hash while the page is open, and for the Nearby asleep time after an app with notifications is closed. Our access logs contain no network address and no bridge identifier. We keep e-mails you send us only as long as needed to answer and to handle the matter.
+
+The Nearby asleep time is stated in [the API reference](../api.md#nearby-devices-on-the-same-network).
 
 ## On your device
 
@@ -70,4 +72,4 @@ Write to support@passwork.pro. To report a weakness, see SECURITY.md in the repo
 
 We post changes on this page and change the date. If a translation differs from the English text, the English text prevails.
 
-*Last updated: November 17, 2026*
+*Last updated: December 16, 2026*

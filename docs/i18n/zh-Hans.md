@@ -38,7 +38,7 @@ Short, calm, factual, no exclamation marks, no marketing superlatives the Englis
 ## Numbers and units
 
 - Measure words in the message: devices 台 (`# 台设备`), views 次 (`# 次查看`), days 天, hours 小时, minutes 分钟. Only the `other` plural form.
-- Sizes keep the unit with a space as Apple prints them: `100 MB`, `50 KB`, `4 MiB`. Bits: `256 位`.
+- Sizes keep a space before the unit as Apple prints them. Bits keep a space too: `{n} 位`. A file is at most 100 MiB, a text at most 50 KB, and a file travels in chunks of 4 MiB.
 - Relative time: 刚刚, `5 分钟前`, `3 小时前`, `2 天前`. Countdown days: `3 天 01:00:00`.
 - "N of M": `{joined}/{max} 台设备`; "Letter 2 of 6": `第 2 个字母，共 6 个`.
 - Dates, times and sizes produced by code go through `Intl`.
@@ -47,6 +47,7 @@ Short, calm, factual, no exclamation marks, no marketing superlatives the Englis
 
 | English | Chinese | Rejected | Why / source |
 |---|---|---|---|
+| About (header link) | 关于 | 关于我们 | Apple 关于. 关于我们 is a company page. |
 | bridge (the one-time object) | 分享 (删除分享, 分享已过期, 分享链接无效, 创建分享) | 桥, 桥接, Bridge as a common noun | The other languages keep the bridge metaphor, but 桥 as a UI noun reads as a literal calque (此桥已过期) and 桥接 is networking jargon. Mainland file-sharing UIs (Baidu Netdisk, Alibaba Cloud Drive, Feishu) call the shared object 分享: 分享已过期, 取消分享, 分享链接. Where the noun and the verb would meet, the verb is reworded (Share this bridge → 分享给他人; Someone shared a secure chat with you → 有人向你发起了安全聊天). Where the noun stands alone and could be read as the verb, it gets a determiner or a head noun: 该分享的密钥 (not 分享的密钥, "the shared key"), 返回…和该分享, 你创建的分享页面, 在此打开分享 (not 分享在此打开). |
 | Bridge, Bridge by Passwork, Passwork | not translated | — | Brand. |
 | secret (the content) | 机密内容; 机密信息 in the tagline | 秘密, 密文, 保密信息 | Microsoft (Azure Key Vault 机密) and GitHub Chinese docs use 机密; 秘密 is personal, 密文 is reserved for ciphertext. 内容 makes it read naturally in sentences. |
