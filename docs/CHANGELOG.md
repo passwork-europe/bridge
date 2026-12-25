@@ -6,6 +6,8 @@ The history before the first public release is kept privately. Entries on this p
 
 ## Unreleased
 
+- **Header links.** About and For developers in the site header and the phone menu open Passwork's pages in the language chosen on this site. Chinese uses `/zh/`, Japanese `/jp/`, and French, Spanish, German and Portuguese `/fr/`, `/es/`, `/de/` and `/pt/`. Korean, Hindi and Arabic open the English pages. The article a browser with scripts off reads still opens the English pages.
+
 - **Reference check.** The public snapshot may name a path that GitHub does not contain. The check no longer stops when a private directory or file is missing from that snapshot.
 
 ## 0.32.69 — 2026-12-25

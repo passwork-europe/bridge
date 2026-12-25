@@ -2,7 +2,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 
 import { isApp } from '@/lib/app';
-import { tr, useT } from '@/i18n';
+import { tr, useLocale, useT } from '@/i18n';
 import { isEmbedded } from '@/lib/embed';
 import { isOfficialInstance } from '@/lib/instance';
 
@@ -12,6 +12,7 @@ import { ArrowUpRightIcon, BridgeMark, DownloadIcon, GitHubMark } from './Icons'
 import { LanguageMenu } from './LanguagePicker';
 import styles from './Layout.module.css';
 import { AppSettings } from './AppSettings';
+import { portalAboutUrl, portalDevelopersUrl } from './portalLinks';
 import { SOURCE_URL } from './sourceUrl';
 import { PublicLink } from './PublicLink';
 import { ThemeSwitch } from './ThemeSwitch';
@@ -41,13 +42,14 @@ function MenuGlyph({ open }: { readonly open: boolean }): React.JSX.Element {
   );
 }
 
-const ABOUT_URL = 'https://passwork.pro/bridge/';
-const DEVELOPERS_URL = 'https://passwork.pro/bridge/developers/';
-
 const MENU = [
-  { href: ABOUT_URL, title: 'nav.about' },
-  { href: DEVELOPERS_URL, title: 'nav.developers' },
+  { title: 'nav.about' },
+  { title: 'nav.developers' },
 ] as const;
+
+function portalHref(title: (typeof MENU)[number]['title'], locale: string): string {
+  return title === 'nav.about' ? portalAboutUrl(locale) : portalDevelopersUrl(locale);
+}
 
 /** From this width the header's links stand in the header itself; a narrower window has them in the menu (Layout.module.css). */
 const LINKS_IN_HEADER = '(min-width: 901px)';
@@ -59,6 +61,7 @@ const LINKS_IN_HEADER = '(min-width: 901px)';
  */
 function PhoneMenu({ onClose, onDownload }: { readonly onClose: () => void; readonly onDownload: () => void }): React.JSX.Element {
   const t = useT();
+  const locale = useLocale();
   useEffect(() => {
     const onKey = (event: KeyboardEvent): void => {
       if (event.key === 'Escape') onClose();
@@ -75,8 +78,8 @@ function PhoneMenu({ onClose, onDownload }: { readonly onClose: () => void; read
     <nav className={styles.menu} id="phone-menu" aria-label={t('nav.menu')} data-testid="phone-menu">
       <ul className={styles.menuList}>
         {MENU.map((item, index) => (
-          <li key={item.href} style={{ '--i': index } as React.CSSProperties}>
-            <a href={item.href} className={styles.menuRow} onClick={onClose}>
+          <li key={item.title} style={{ '--i': index } as React.CSSProperties}>
+            <a href={portalHref(item.title, locale.code)} className={styles.menuRow} onClick={onClose}>
               {t(item.title)}
             </a>
           </li>
@@ -100,6 +103,7 @@ function PhoneMenu({ onClose, onDownload }: { readonly onClose: () => void; read
 
 function Header(): React.JSX.Element {
   const t = useT();
+  const locale = useLocale();
   const [download, setDownload] = useState(false);
   const [menu, setMenu] = useState(false);
   // the window is widened with the menu open (a tablet is turned): the links are back in the header, and the menu that stood in
@@ -122,7 +126,7 @@ function Header(): React.JSX.Element {
         <span className={styles.by}>{t('nav.byPassworkShort')}</span>
       </PublicLink>
       <nav className={styles.nav} aria-label={t('nav.main')}>
-        <a href={ABOUT_URL} className={styles.navLink} data-testid="nav-about">
+        <a href={portalAboutUrl(locale.code)} className={styles.navLink} data-testid="nav-about">
           {t('nav.about')}
         </a>
         <button
@@ -138,7 +142,7 @@ function Header(): React.JSX.Element {
           <DownloadIcon size={20} className={styles.navAppGlyph} />
           <span className={styles.navAppText}>{t('nav.download')}</span>
         </button>
-        <a href={DEVELOPERS_URL} className={styles.navLink} data-testid="nav-developers">
+        <a href={portalDevelopersUrl(locale.code)} className={styles.navLink} data-testid="nav-developers">
           {t('nav.developers')}
         </a>
         {/* in a window too narrow for them (900 px and under) the links above give way to one menu button beside the source */}

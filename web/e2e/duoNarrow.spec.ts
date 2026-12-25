@@ -181,6 +181,8 @@ async function expectTabsInside(page: Page, label: string): Promise<void> {
 for (const dir of ['ltr', 'rtl'] as const) {
   test(`a window of 561 to 599 pt has the phone's sheets: Settings and Share come up from the bottom, the expiry options span the form (${dir})`, async ({ page }) => {
     // FRAME-OFF-01
+    // four windows, each opening Settings, the expiry options and Share after a new bridge: on the pipeline this runs past a minute
+    test.setTimeout(120_000);
     // the first and the last width of each window
     for (const shell of NARROW.filter((narrow) => narrow.width !== 580)) {
       const label = `${shell.platform} ${String(shell.width)} x ${String(shell.height)}`;

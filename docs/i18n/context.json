@@ -273,7 +273,7 @@
   "developers.groupConnect": "Tab name for the endpoints about the six-letter connect code.",
   "developers.endpointsOf": "Accessible name of the list of endpoints; {group} is the selected tab name (Bridges, Messages and files, Connect code).",
   "developers.themeAuto": "Option of a colour choice for the embedded tool: follow the visitor's system light/dark setting.",
-  "nav.about": "Header and phone-menu link to Passwork's Bridge page at https://passwork.pro/bridge/. Short, like the other header links. Not the Cases page.",
+  "nav.about": "Header and phone-menu link to Passwork's Bridge page. The address follows the language chosen on this site. Short, like the other header links. Not the Cases page.",
   "nav.agents": "Footer link, and a button on the For developers page, to the English guide for an assistant. Short, like nav.developers.",
   "agents.docTitle": "Browser tab title of /agents.",
   "agents.lead": "One line above the English guide. Says the guide itself is in English; do not translate the guide.",

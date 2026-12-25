@@ -84,4 +84,32 @@ describe('the interface language', () => {
     });
     expect(getLocale().code).toBe('fr');
   });
+
+  it('points About and For developers at Passwork in the chosen language', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+    expect(screen.getByTestId('nav-about')).toHaveAttribute('href', 'https://passwork.pro/bridge/');
+    expect(screen.getByTestId('nav-developers')).toHaveAttribute('href', 'https://passwork.pro/bridge/developers/');
+    await user.click(screen.getByTestId('language-menu'));
+    await user.click(within(screen.getByTestId('language-list')).getByText('简体中文'));
+    await waitFor(() => {
+      expect(screen.getByTestId('nav-about')).toHaveAttribute('href', 'https://passwork.pro/zh/bridge/');
+    });
+    expect(screen.getByTestId('nav-developers')).toHaveAttribute('href', 'https://passwork.pro/zh/bridge/developers/');
+    await user.click(screen.getByTestId('language-menu'));
+    await user.click(within(screen.getByTestId('language-list')).getByText('日本語'));
+    await waitFor(() => {
+      expect(screen.getByTestId('nav-about')).toHaveAttribute('href', 'https://passwork.pro/jp/bridge/');
+    });
+    await user.click(screen.getByTestId('language-menu'));
+    await user.click(within(screen.getByTestId('language-list')).getByText('한국어'));
+    await waitFor(() => {
+      expect(screen.getByTestId('nav-about')).toHaveAttribute('href', 'https://passwork.pro/bridge/');
+    });
+    expect(screen.getByTestId('nav-developers')).toHaveAttribute('href', 'https://passwork.pro/bridge/developers/');
+  });
 });
